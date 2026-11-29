@@ -1,15 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
-<title id="title">mpvmx — MISHAD EDITION</title>
-<desc id="desc">The official mpvmx stable launcher mark: a cyan-to-blue-to-purple gradient play symbol with a white M and purple accent on a black background.</desc>
-<rect width="1024" height="1024" fill="#000000"/>
-<path fill-rule="evenodd" d="M300 150 C274 135 240 154 240 188 L240 836 C240 870 274 889 304 870 L822 548 C852 530 852 494 822 476 Z M340 290 L340 734 L700 512 Z" fill="url(#brand-gradient)"/>
-<path fill="#ffffff" d="M390 650 L390 365 C390 348 410 340 424 351 L530 435 L636 351 C651 340 670 350 670 368 L670 650 L600 650 L600 453 L530 509 L460 453 L460 650 Z"/>
-<path fill="#A020F0" d="M370 710 C470 630 575 565 705 510 C620 580 510 652 370 710 Z"/>
+<title id="title">mpvmx app icon</title>
+<desc id="desc">A white M integrated with a cyan, blue and purple play symbol on a dark rounded background.</desc>
 <defs>
-<linearGradient id="brand-gradient" x1="240" y1="150" x2="850" y2="870" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#16DDF4"/>
-<stop offset="0.48" stop-color="#315BFF"/>
-<stop offset="1" stop-color="#A020F0"/>
-</linearGradient>
+  <linearGradient id="play" x1="180" y1="150" x2="850" y2="880" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#16DDF4"/>
+    <stop offset=".48" stop-color="#315BFF"/>
+    <stop offset="1" stop-color="#A020F0"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="350" y1="700" x2="760" y2="480" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#A020F0"/>
+    <stop offset="1" stop-color="#FFB12C"/>
+  </linearGradient>
 </defs>
+<rect width="1024" height="1024" rx="220" fill="#17132B"/>
+<path d="M250 160C250 128 285 110 312 128L835 472C864 491 864 533 835 552L312 896C285 914 250 896 250 864V160Z" fill="url(#play)"/>
+<path d="M390 650V365C390 348 410 340 424 351L530 435L636 351C651 340 670 350 670 368V650H600V453L530 509L460 453V650H390Z" fill="#fff"/>
+<path d="M370 710C470 630 575 565 705 510C620 580 510 652 370 710Z" fill="url(#accent)"/>
 </svg>

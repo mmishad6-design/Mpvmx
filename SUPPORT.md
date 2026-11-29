@@ -1,4 +1,21 @@
-# Getting help with mpvRx
+# mpvmx Support
+
+## Support the project
+
+### Treat Me a Coffee
+
+- **Network:** BNB Smart Chain (BEP-20) only
+- **Wallet:** `0x33D54Fe1bb30657De7214B0581cA6D8fC9e65b8D`
+
+Send only through BNB Smart Chain (BEP-20). Transfers on another network may be permanently lost. No transaction is initiated by the app.
+
+### Community
+
+- **Telegram Channel:** https://t.me/mpvmx — release updates and announcements.
+- **Telegram Group:** https://t.me/mpvmxofficial — discussions and community support.
+- **GitHub:** https://github.com/mmishad6-design
+
+## Getting technical help
 
 ## Start here
 
