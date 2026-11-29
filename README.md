@@ -41,7 +41,7 @@
   </tr>
   <tr>
     <td width="50%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="100%" alt="mpvmx picture in picture"></td>
-    <td width="50%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about-screen.jpg" width="100%" alt="mpvmx about screen and edition information"></td>
+    <td width="50%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/tanjiro-playback.jpg" width="100%" alt="mpvmx video playback"></td>
   </tr>
 </table>
 
