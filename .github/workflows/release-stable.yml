@@ -82,18 +82,6 @@ jobs:
           rm "$standalone"
           cp "$backup"/*.apk "$out"/
 
-      # Keep legacy asset-name aliases so already-installed Stable builds can discover updates.
-      - name: Add legacy updater-compatible asset aliases
-        shell: bash
-        run: |
-          set -euo pipefail
-          out='app/build/outputs/apk/standard/release'
-          for apk in "$out"/app-standard-*.apk; do
-            test -f "$apk"
-            name="${apk##*/app-standard-}"
-            cp "$apk" "$out/mpvRx-standard-$name"
-          done
-
       - name: Verify APKs, signatures, ABIs, and checksums
         shell: bash
         run: |
@@ -135,8 +123,8 @@ jobs:
         run: |
           set -euo pipefail
           out='app/build/outputs/apk/standard/release'
-          old_apk="${RUNNER_TEMP}/mpvmx-stable-3.0.2.2-arm64.apk"
-          curl -fsSL 'https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.2/app-standard-arm64-v8a-release.apk' -o "$old_apk"
+          old_apk="${RUNNER_TEMP}/mpvmx-stable-3.0.2.3-arm64.apk"
+          curl -fsSL 'https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.3/app-standard-arm64-v8a-release.apk' -o "$old_apk"
           apksigner="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)/apksigner"
           old_output="$("$apksigner" verify --print-certs "$old_apk" 2>&1)"
           new_output="$("$apksigner" verify --print-certs "$out/app-standard-arm64-v8a-release.apk" 2>&1)"
@@ -149,7 +137,7 @@ jobs:
           echo "Current APK certificate SHA-256: $new_cert"
           echo "Configured keystore certificate SHA-256: $keystore_cert"
           if [ -z "$old_cert" ] || [ -z "$new_cert" ] || [ "$old_cert" != "$new_cert" ]; then
-            echo "::error::Signing certificate does not match Stable 3.0.2.2. In-place update compatibility is not verified; refusing to publish."
+            echo "::error::Signing certificate does not match Stable 3.0.2.3. In-place update compatibility is not verified; refusing to publish."
             exit 1
           fi
           echo "Signing certificate matches Stable 3.0.2.2."
@@ -157,7 +145,7 @@ jobs:
       - name: Upload Stable APKs as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mpvmx-stable-3.0.2.3-apks
+          name: mpvmx-stable-3.0.2.4-apks
           path: app/build/outputs/apk/standard/release/*
           if-no-files-found: error
           retention-days: 30
@@ -166,8 +154,8 @@ jobs:
         if: inputs.publish_release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.0.2.3
-          name: mpvmx 3.0.2.3 Stable
+          tag_name: v3.0.2.4
+          name: mpvmx 3.0.2.4 Stable
           prerelease: false
           generate_release_notes: true
           files: app/build/outputs/apk/standard/release/*.apk
