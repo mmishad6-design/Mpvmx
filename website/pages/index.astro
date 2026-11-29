@@ -318,7 +318,7 @@ const builds = [
             <div class="release-download-list" id="release-download-list">
               <div class="release-download-placeholder">Loading release statistics…</div>
             </div>
-            <p class="download-stats-footnote">Counts are reported by GitHub for uploaded APK assets. Repeat downloads are counted separately.</p>
+            <p class="download-stats-footnote">Counts are reported by GitHub for uploaded APK assets. Repeat downloads are counted separately. Statistics are cached for up to 15 minutes.</p>
           </div>
         </div>
       </section>
@@ -666,8 +666,8 @@ const builds = [
 
     <script is:inline>
       (() => {
-        const apiUrl = "https://api.github.com/repos/mmishad6-design/Mpvmx/releases?per_page=100";
-        const cacheKey = "mpvmx-release-download-stats-v1";
+        const apiUrl = "/api/download-stats";
+        const cacheKey = "mpvmx-release-download-stats-v2";
         const numberFormat = new Intl.NumberFormat();
         const stats = document.getElementById("download-stats");
         const totalNode = document.getElementById("downloads-total");
@@ -690,7 +690,7 @@ const builds = [
           totalNode.textContent = numberFormat.format(total);
           latestNode.textContent = latest ? numberFormat.format(latest.apkDownloads) : "0";
           latestTagNode.textContent = latest ? `${latest.name || latest.tag_name} · ${latest.tag_name}` : "No published APK release found";
-          updatedNode.textContent = fromCache ? "Showing recently cached GitHub data" : `Updated from GitHub just now · ${withApks.length} releases`;
+          updatedNode.textContent = fromCache ? "Showing recently cached statistics" : `Updated just now · ${withApks.length} releases`;
           listNode.replaceChildren();
 
           if (!withApks.length) {
@@ -730,23 +730,23 @@ const builds = [
           else cached = null;
         } catch { cached = null; }
 
-        fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } })
+        fetch(apiUrl, { headers: { Accept: "application/json" } })
           .then((response) => {
-            if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+            if (!response.ok) throw new Error(`Statistics API returned ${response.status}`);
             return response.json();
           })
-          .then((releases) => {
-            if (!Array.isArray(releases)) throw new Error("Unexpected GitHub response");
-            try { localStorage.setItem(cacheKey, JSON.stringify({ fetchedAt: Date.now(), releases })); } catch {}
-            render(releases);
+          .then((data) => {
+            if (!Array.isArray(data.releases)) throw new Error("Unexpected statistics response");
+            try { localStorage.setItem(cacheKey, JSON.stringify({ fetchedAt: Date.now(), releases: data.releases })); } catch {}
+            render(data.releases);
           })
           .catch(() => {
             if (!cached) {
-              updatedNode.textContent = "Live statistics are temporarily unavailable.";
+              updatedNode.textContent = "Statistics are temporarily unavailable.";
               listNode.replaceChildren();
               const fallback = document.createElement("div");
               fallback.className = "release-download-placeholder";
-              fallback.textContent = "GitHub is temporarily limiting statistics requests. Open the official Releases page to view each APK's download count.";
+              fallback.textContent = "Download statistics could not be loaded right now. Please try again shortly or view the official Releases page.";
               listNode.append(fallback);
               stats.setAttribute("aria-busy", "false");
             }
