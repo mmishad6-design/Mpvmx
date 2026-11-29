@@ -140,7 +140,7 @@ jobs:
             echo "::error::Signing certificate does not match Stable 3.0.2.3. In-place update compatibility is not verified; refusing to publish."
             exit 1
           fi
-          echo "Signing certificate matches Stable 3.0.2.2."
+          echo "Signing certificate matches Stable 3.0.2.3."
 
       - name: Upload Stable APKs as workflow artifact
         uses: actions/upload-artifact@v4
