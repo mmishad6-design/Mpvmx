@@ -71,6 +71,23 @@ mpvmx is a customized community fork of [mpvRx](https://github.com/Riteshp2001/m
 
 Upstream copyright notices, license terms and required attributions are retained. See [CITATION.md](CITATION.md) for project acknowledgments and [LICENSE](LICENSE) for the full GNU Affero General Public License.
 
+## Support mpvmx
+
+### Treat Me a Coffee
+
+If you would like to support continued development, you can send a voluntary donation:
+
+- **Network:** BNB Smart Chain (BEP-20) only
+- **Address:** `0x33D54Fe1bb30657De7214B0581cA6D8fC9e65b8D`
+
+**Network warning:** Send only through BNB Smart Chain (BEP-20). Using another network may cause permanent loss of funds. This project does not initiate transactions.
+
+### Community
+
+- **Telegram Channel:** [@mpvmx](https://t.me/mpvmx) — stable releases and announcements.
+- **Telegram Group:** [@mpvmxofficial](https://t.me/mpvmxofficial) — discussion and community support.
+- **GitHub Profile:** [@mmishad6-design](https://github.com/mmishad6-design)
+
 ## Build from source
 
 ### Requirements
