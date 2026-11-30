@@ -168,7 +168,8 @@ The mpvmx project has multiple web deployment addresses. The primary public webs
 | **Main website (Cloudflare Pages)** | [mpvmx.pages.dev](https://mpvmx.pages.dev) |
 | Cloudflare Pages preview | [mishad.mpvmx.pages.dev](https://mishad.mpvmx.pages.dev) |
 | Additional Cloudflare Pages site | [mishad-mpvmx.pages.dev](https://mishad-mpvmx.pages.dev) |
-| Vercel deployment | [mishad-mpvmx.vercel.app](https://mishad-mpvmx.vercel.app) |
+| Vercel deployment (Mishad) | [mishad-mpvmx.vercel.app](https://mishad-mpvmx.vercel.app) |
+| Vercel deployment (MPVMX) | [mpvmx.vercel.app](https://mpvmx.vercel.app) |
 
 For the official project source, releases and issue tracking, visit the [mpvmx GitHub repository](https://github.com/mmishad6-design/Mpvmx).
 
