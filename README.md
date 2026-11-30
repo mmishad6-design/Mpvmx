@@ -159,6 +159,20 @@ mpvmx brings video playback, music listening and practical player controls toget
   Choose the APK that matches your device: ARM64-v8a is recommended for most modern phones; Universal supports the architectures included in that build.
 </p>
 
+## Websites &amp; Deployments
+
+The mpvmx project has multiple web deployment addresses. The primary public website is the main Cloudflare Pages deployment.
+
+| Purpose | Website |
+| --- | --- |
+| **Main website (Cloudflare Pages)** | [mpvmx.pages.dev](https://mpvmx.pages.dev) |
+| Cloudflare Pages preview | [mishad.mpvmx.pages.dev](https://mishad.mpvmx.pages.dev) |
+| Additional Cloudflare Pages site | [mishad-mpvmx.pages.dev](https://mishad-mpvmx.pages.dev) |
+| Vercel deployment (Mishad) | [mishad-mpvmx.vercel.app](https://mishad-mpvmx.vercel.app) |
+| Vercel deployment (MPVMX) | [mpvmx.vercel.app](https://mpvmx.vercel.app) |
+
+For the official project source, releases and issue tracking, visit the [mpvmx GitHub repository](https://github.com/mmishad6-design/Mpvmx).
+
 ## Project &amp; Credits
 
 **mpvmx — MISHAD EDITION** is a free, open-source Android media player customized and maintained by **Mishad**.
@@ -171,7 +185,6 @@ mpvmx is a customized community fork of [mpvRx](https://github.com/Riteshp2001/m
 - **Official channel:** [@mpvmx](https://t.me/mpvmx)
 - **Community group:** [@mpvmxofficial](https://t.me/mpvmxofficial)
 - **Source code:** [mmishad6-design/Mpvmx](https://github.com/mmishad6-design/Mpvmx)
-- **Website:** [mpvmx](https://mishad.mpvmx.vercel.app)
 - **Upstream project:** [Riteshp2001/mpvRx](https://github.com/Riteshp2001/mpvRx)
 
 Upstream copyright notices, license terms and required attributions are retained. See [CITATION.md](CITATION.md) for acknowledgments and [LICENSE](LICENSE) for the full GNU Affero General Public License.
