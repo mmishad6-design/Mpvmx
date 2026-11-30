@@ -2,6 +2,10 @@
 
 The product site and documentation are built with [Blume](https://useblume.dev/).
 
+## Cloudflare Pages preview alias
+
+This branch is reserved for the `mishad.mpvmx.pages.dev` Pages preview hostname. Keep it in sync with `main` when the production site changes.
+
 ## Requirements
 
 - Node.js 22.19 or newer
@@ -26,19 +30,12 @@ The production site is written to `dist/`.
 
 ## Vercel
 
-Import `Riteshp2001/mpvRx` into Vercel with the repository root as the Root
-Directory. The repository-level `vercel.json` installs this workspace, builds
-Blume, and publishes `website/dist` automatically.
+Import `Riteshp2001/mpvRx` into Vercel with the repository root as the Root Directory. The repository-level `vercel.json` installs this workspace, builds Blume, and publishes `website/dist` automatically.
 
-Do not set Vercel's Root Directory to `website` while using the root
-`vercel.json`; its paths are intentionally relative to the repository root.
-If a deployment says `npm --prefix website ci` cannot find a lockfile, clear
-the Root Directory setting and remove any dashboard command or output-directory
-overrides before redeploying.
+Do not set Vercel's Root Directory to `website` while using the root `vercel.json`; its paths are intentionally relative to the repository root.
+If a deployment says `npm --prefix website ci` cannot find a lockfile, clear the Root Directory setting and remove any dashboard command or output-directory overrides before redeploying.
 
-The production build includes `/docs`, `/api/docs/pages.json`,
-`/api/docs/navigation.json`, `/openapi.json`, `/llms.txt`, and
-`/llms-full.txt`.
+The production build includes `/docs`, `/api/docs/pages.json`, `/api/docs/navigation.json`, `/openapi.json`, `/llms.txt`, and `/llms-full.txt`.
 
 ## Content map
 
