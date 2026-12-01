@@ -3036,23 +3036,23 @@ Veuillez redémarrer l’application pour appliquer toutes les modifications.</s
 
   <!-- Télécommande entre téléphone et téléviseur -->
   <string name="remote_settings_title_tv">Télécommande sur téléphone</string>
-  <string name="remote_settings_summary_tv">Contrôler MPVRX et saisir des liens depuis un téléphone sur le même réseau</string>
+  <string name="remote_settings_summary_tv">Contrôler mpvmx et saisir des liens depuis un téléphone sur le même réseau</string>
   <string name="remote_settings_title_phone">Télécommande TV</string>
-  <string name="remote_settings_summary_phone">Contrôler MPVRX sur votre téléviseur et saisir des liens depuis ce téléphone</string>
+  <string name="remote_settings_summary_phone">Contrôler mpvmx sur votre téléviseur et saisir des liens depuis ce téléphone</string>
   <string name="remote_tv_enable">Autoriser la télécommande par téléphone</string>
-  <string name="remote_tv_enable_summary">Les téléphones du même réseau peuvent demander une association lorsque MPVRX est ouvert. Vous autorisez chaque téléphone ici, sur le téléviseur.</string>
+  <string name="remote_tv_enable_summary">Les téléphones du même réseau peuvent demander une association lorsque mpvmx est ouvert. Vous autorisez chaque téléphone ici, sur le téléviseur.</string>
   <string name="remote_tv_address">Ce téléviseur : %1$s</string>
   <string name="remote_tv_address_unavailable">Connectez ce téléviseur à un réseau pour afficher son adresse.</string>
-  <string name="remote_tv_how_to">Sur votre téléphone, ouvrez MPVRX, allez dans Paramètres &gt; Télécommande TV, puis choisissez ce téléviseur. S’il n’apparaît pas, saisissez l’adresse ci-dessus.</string>
+  <string name="remote_tv_how_to">Sur votre téléphone, ouvrez mpvmx, allez dans Paramètres &gt; Télécommande TV, puis choisissez ce téléviseur. S’il n’apparaît pas, saisissez l’adresse ci-dessus.</string>
   <string name="remote_tv_paired_phones">Téléphones associés</string>
   <string name="remote_tv_no_paired_phones">Aucun téléphone associé pour le moment.</string>
   <string name="remote_tv_remove">Retirer</string>
   <string name="remote_pair_title">Associer ce téléphone ?</string>
-  <string name="remote_pair_message">%1$s souhaite contrôler MPVRX. N’autorisez la connexion que si le téléphone affiche ce code.</string>
+  <string name="remote_pair_message">%1$s souhaite contrôler mpvmx. N’autorisez la connexion que si le téléphone affiche ce code.</string>
   <string name="remote_pair_allow">Autoriser</string>
   <string name="remote_pair_deny">Refuser</string>
   <string name="remote_phone_searching">Recherche de téléviseurs sur ce réseau…</string>
-  <string name="remote_phone_no_tvs">Aucun téléviseur trouvé pour le moment. Ouvrez MPVRX sur le téléviseur ou saisissez l’adresse indiquée dans ses paramètres Télécommande sur téléphone.</string>
+  <string name="remote_phone_no_tvs">Aucun téléviseur trouvé pour le moment. Ouvrez mpvmx sur le téléviseur ou saisissez l’adresse indiquée dans ses paramètres Télécommande sur téléphone.</string>
   <string name="remote_phone_address_label">Adresse du téléviseur</string>
   <string name="remote_phone_connect">Se connecter</string>
   <string name="remote_phone_forget">Oublier</string>
@@ -3077,12 +3077,12 @@ Veuillez redémarrer l’application pour appliquer toutes les modifications.</s
   <string name="remote_phone_fast_forward">Avance rapide</string>
   <string name="remote_phone_volume_down">Baisser le volume</string>
   <string name="remote_phone_volume_up">Augmenter le volume</string>
-  <string name="remote_error_unreachable">Impossible de joindre le téléviseur. Vérifiez que les deux appareils sont sur le même réseau et que MPVRX est ouvert sur le téléviseur.</string>
+  <string name="remote_error_unreachable">Impossible de joindre le téléviseur. Vérifiez que les deux appareils sont sur le même réseau et que mpvmx est ouvert sur le téléviseur.</string>
   <string name="remote_error_denied">Le téléviseur a refusé l’association.</string>
   <string name="remote_error_busy">Le téléviseur affiche déjà une autre demande d’association.</string>
   <string name="remote_error_verification">Impossible de vérifier le téléviseur. Réessayez, ou choisissez Oublier et associez-le à nouveau.</string>
   <string name="remote_error_disconnected">Déconnecté du téléviseur.</string>
-  <string name="remote_error_background">Ouvrez MPVRX sur le téléviseur pour le contrôler.</string>
+  <string name="remote_error_background">Ouvrez mpvmx sur le téléviseur pour le contrôler.</string>
   <string name="remote_error_invalid_address">Saisissez l’adresse affichée sur le téléviseur, par exemple 192.168.1.20:47821.</string>
 
   <!-- Réseau et interface -->

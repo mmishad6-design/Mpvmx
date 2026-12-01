@@ -139,7 +139,7 @@ internal object TvInputDispatcher {
       return
     }
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
-    val clip = ClipData.newPlainText("MPVRX remote", text)
+    val clip = ClipData.newPlainText("mpvmx remote", text)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
     }
