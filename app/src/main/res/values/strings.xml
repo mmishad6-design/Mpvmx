@@ -888,6 +888,10 @@
   <string name="pref_section_portrait_controls">Portrait Controls</string>
   <string name="pref_section_seekbar_style">Seekbar Style</string>
   <string name="pref_section_player_controls_appearance">Appearance</string>
+  <string name="pref_layout_media_format_badges_title">Media format badges</string>
+  <string name="pref_layout_media_format_badges_summary">Show resolution, codecs, HDR, and audio information below the video title.</string>
+  <string name="pref_layout_colorize_media_format_badges_title">Colorize media format badges</string>
+  <string name="pref_layout_colorize_media_format_badges_summary">Use format colors in player and Media Info badges. Turn off for theme-colored symbols and grayscale logos.</string>
   <string name="pref_custom_time_dialog_text">Enter custom hide time in milliseconds</string>
   <string name="pref_custom_time_label">Milliseconds</string>
   <string name="pref_edit_region_content_desc">Edit %1$s</string>
