@@ -191,12 +191,26 @@ Upstream copyright notices, license terms and required attributions are retained
 
 ## Support mpvmx
 
-### Treat Me a Coffee
+### Treat Me a Coffee ☕
 
-- **Network:** BNB Smart Chain (BEP-20) only
-- **Address:** `0x33D54Fe1bb30657De7214B0581cA6D8fC9e65b8D`
+<p align="center">
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=0x33D54Fe1bb30657De7214B0581cA6D8fC9e65b8D" width="220" height="220" alt="Scan to send BNB to mpvmx — Treat Me a Coffee QR code">
+</p>
 
-**Important:** Send only through BNB Smart Chain (BEP-20). Using another network may cause permanent loss of funds. mpvmx does not initiate transactions.
+<p align="center">
+  <strong>Scan the QR code with your wallet app</strong><br>
+  <sub>or copy the address below</sub>
+</p>
+
+> **Network:** BNB Smart Chain (BEP-20) only
+
+**Address — click the copy icon on the code block:**
+
+```text
+0x33D54Fe1bb30657De7214B0581cA6D8fC9e65b8D
+```
+
+> ⚠️ **Important:** Send only through BNB Smart Chain (BEP-20). Using another network may cause permanent loss of funds. mpvmx does not initiate transactions.
 
 ### Community
 
