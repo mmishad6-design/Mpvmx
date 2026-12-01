@@ -201,6 +201,7 @@ internal fun TvPlayerControls(
 
         TvPlayerTopBar(
           title = mediaTitle,
+          onOpenInfo = { onOpenSheet(Sheets.MediaInfo) },
           modifier =
             Modifier
               .align(Alignment.TopStart)
@@ -368,6 +369,7 @@ internal fun TvPlayerControls(
 @Composable
 private fun TvPlayerTopBar(
   title: String?,
+  onOpenInfo: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   var clock by remember { mutableStateOf("") }
@@ -384,7 +386,14 @@ private fun TvPlayerTopBar(
     Row(
       modifier = Modifier.fillMaxWidth(),
       verticalAlignment = Alignment.Top,
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+      TvPlayerButton(
+        icon = Icons.RoundedFilled.Info,
+        contentDescription = stringResource(R.string.ui_media_info),
+        onClick = onOpenInfo,
+        size = 44.dp,
+      )
       Text(
         text = title.orEmpty(),
         style = MaterialTheme.typography.headlineSmall,

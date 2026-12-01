@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -109,6 +110,20 @@ fun TopPlayerControlsPortrait(
                 height = titleHeight,
                 horizontalPadding = 14.dp,
               ) {
+                IconButton(
+                  onClick = {
+                    clickEvent()
+                    onOpenSheet(Sheets.MediaInfo)
+                  },
+                  modifier = Modifier.size(32.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.RoundedFilled.Info,
+                    contentDescription = stringResource(R.string.ui_media_info),
+                    modifier = Modifier.size(20.dp),
+                  )
+                }
+
                 Text(
                   mediaTitle ?: "",
                   maxLines = 1,
@@ -148,6 +163,20 @@ fun TopPlayerControlsPortrait(
                   verticalAlignment = Alignment.CenterVertically,
                   modifier = Modifier.heightIn(min = titleHeight).padding(horizontal = 14.dp, vertical = 4.dp),
                 ) {
+                  IconButton(
+                    onClick = {
+                      clickEvent()
+                      onOpenSheet(Sheets.MediaInfo)
+                    },
+                    modifier = Modifier.size(32.dp),
+                  ) {
+                    Icon(
+                      imageVector = Icons.RoundedFilled.Info,
+                      contentDescription = stringResource(R.string.ui_media_info),
+                      modifier = Modifier.size(20.dp),
+                    )
+                  }
+
                   Text(
                     mediaTitle ?: "",
                     maxLines = 1,
