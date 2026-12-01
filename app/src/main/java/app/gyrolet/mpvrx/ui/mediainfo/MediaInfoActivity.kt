@@ -95,6 +95,7 @@ import app.gyrolet.mpvrx.preferences.AppearancePreferences
 import app.gyrolet.mpvrx.preferences.preference.collectAsState
 import app.gyrolet.mpvrx.ui.icons.Icon
 import app.gyrolet.mpvrx.ui.icons.Icons
+import app.gyrolet.mpvrx.ui.player.controls.components.MediaFormatBadges
 import app.gyrolet.mpvrx.ui.player.resolveLocalPath
 import app.gyrolet.mpvrx.ui.theme.AppConnectedShapeTokens
 import app.gyrolet.mpvrx.ui.theme.AppConnectedControlShapeTokens
@@ -751,6 +752,15 @@ class MediaInfoActivity : AppCompatActivity() {
     val durationLabel = mediaInfo.general.duration.ifBlank { "Unknown" }
     val formatLabel = mediaInfo.general.format.ifBlank { "Unknown" }
 
+    // Logo badge row: the same badges the player strip shows (source, resolution,
+    // codec, HDR/SDR, audio format, channels, subtitles), derived from libmediainfo.
+    val colorizeBadges by appearancePreferences.colorizeMediaFormatBadges.collectAsState()
+    val imageFormatName = imageValue("Format").takeIf { isImageFile && it.isNotBlank() }
+    val formatBadges =
+      remember(mediaInfo, fileName, imageFormatName) {
+        mediaInfo.overviewBadges(fileName, imageFormat = imageFormatName)
+      }
+
     val heroChips =
       remember(mediaInfo, sections) {
         buildList {
@@ -838,6 +848,20 @@ class MediaInfoActivity : AppCompatActivity() {
               overflow = TextOverflow.Ellipsis,
             )
           }
+        }
+      }
+
+      // Logo badge row under the hero card (same badges as the player strip).
+      if (formatBadges.isNotEmpty()) {
+        val badgeBackground = MaterialTheme.colorScheme.surfaceContainerLow
+        Surface(shape = MaterialTheme.shapes.large, color = badgeBackground) {
+          MediaFormatBadges(
+            badges = formatBadges,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            background = badgeBackground,
+            colorize = colorizeBadges,
+            rowSpacing = 8.dp,
+          )
         }
       }
 
