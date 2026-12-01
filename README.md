@@ -1,47 +1,131 @@
-<!-- mpvmx README — visual direction inspired by the upstream project's README layout.
+<!-- mpvmx README — redesigned 2026-12-01.
      All mpvmx branding, wording, screenshots and links below are original to this project. -->
 
-<p align="center">
+<div align="center">
+
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
     <img src=".github/readme/hero-dark.svg" width="840" alt="mpvmx — MISHAD EDITION">
   </picture>
-</p>
 
-<p align="center">
-  <strong>A free, customizable Android media player — made for video and music.</strong><br>
-  <em>Powered by mpv. Customized and maintained by Mishad.</em>
-</p>
+  <h3>A free, customizable Android media player — made for video and music.</h3>
+  <p><em>Powered by mpv. Customized and maintained by Mishad.</em></p>
 
-<p align="center">
-  <a href="https://github.com/mmishad6-design/Mpvmx/releases"><img src="https://img.shields.io/github/v/release/mmishad6-design/Mpvmx?label=Stable%20release&logo=github" alt="Latest stable release"></a>
-  <a href="https://github.com/mmishad6-design/Mpvmx/releases"><img src="https://img.shields.io/github/downloads/mmishad6-design/Mpvmx/total?logo=github" alt="Total downloads"></a>
-  <img src="https://img.shields.io/badge/Android-Player-3DDC84?logo=android&logoColor=white" alt="Android player">
-  <img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue" alt="AGPL license">
-  <a href="https://t.me/mpvmx"><img src="https://img.shields.io/badge/Telegram-Channel-26A5E4?logo=telegram&logoColor=white" alt="Telegram channel"></a>
-</p>
+  <p>
+    <a href="https://github.com/mmishad6-design/Mpvmx/releases"><img src="https://img.shields.io/github/v/release/mmishad6-design/Mpvmx?label=Stable%20release&logo=github" alt="Latest stable release"></a>
+    <a href="https://github.com/mmishad6-design/Mpvmx/releases"><img src="https://img.shields.io/github/downloads/mmishad6-design/Mpvmx/total?logo=github" alt="Total downloads"></a>
+    <a href="https://mpvmx.vercel.app"><img src="https://img.shields.io/badge/Website-mpvmx.vercel.app-7C3AED?logo=vercel&logoColor=white" alt="Website"></a>
+    <img src="https://img.shields.io/badge/Android-Player-3DDC84?logo=android&logoColor=white" alt="Android player">
+    <img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue" alt="AGPL license">
+    <a href="https://t.me/mpvmx"><img src="https://img.shields.io/badge/Telegram-Channel-26A5E4?logo=telegram&logoColor=white" alt="Telegram channel"></a>
+  </p>
+
+  <p>
+    <a href="#download"><strong>⬇️ Download</strong></a> &nbsp;·&nbsp;
+    <a href="#why-mpvmx">Why mpvmx?</a> &nbsp;·&nbsp;
+    <a href="#showcase">Screenshots</a> &nbsp;·&nbsp;
+    <a href="#features">Features</a> &nbsp;·&nbsp;
+    <a href="#support-mpvmx">Support</a>
+  </p>
+
+</div>
+
+---
+
+## Why mpvmx?
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <h4>🎬 Powered by libmpv</h4>
+      Built on the mpv playback engine for broad format and codec support.
+    </td>
+    <td width="33%" align="center">
+      <h4>🚫 No ads. No trackers.</h4>
+      Free and open source — no ads, no trackers, no telemetry.
+    </td>
+    <td width="33%" align="center">
+      <h4>🎨 77+ shaders &amp; HDR</h4>
+      HDR tone mapping, Anime4K upscaling and 77+ shaders on compatible devices.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <h4>🎵 Built-in music player</h4>
+      A dedicated music mode with a sleep timer — 15, 30, 45, 60 minutes or custom.
+    </td>
+    <td width="33%" align="center">
+      <h4>💬 Dual subtitles</h4>
+      Watch with two subtitle tracks at once.
+    </td>
+    <td width="33%" align="center">
+      <h4>🌐 Network playback</h4>
+      Stream from SMB, FTP, SFTP, WebDAV and Jellyfin.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Download
+
+<div align="center">
+
+### 📥 mpvmx Stable — v3.0.2.4
+
+**Latest stable release · 29 November 2026 · Downloaded 1,100+ times**
+
+[![Download APK for Android](https://img.shields.io/badge/Download-APK_for_Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.4/app-standard-arm64-v8a-release.apk)
+
+**[⬇️ Download ARM64-v8a APK (recommended)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.4/app-standard-arm64-v8a-release.apk)** — for most modern Android phones
+
+**[All releases &amp; other APKs](https://github.com/mmishad6-design/Mpvmx/releases)** — including the Universal APK
+
+<sub>ARM64-v8a is recommended for most modern phones. The Universal APK supports the architectures included in that build. Review the <a href="https://github.com/mmishad6-design/Mpvmx/releases/tag/v3.0.2.4">release notes</a> and <a href="CHANGELOG.md">CHANGELOG.md</a> before installing an update.</sub>
+
+</div>
 
 ---
 
 ## Showcase
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player-controls.jpg" width="100%" alt="mpvmx video player controls">
-</p>
-
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/music-player.jpg" width="100%" alt="mpvmx built-in music player">
-</p>
-
 <table>
   <tr>
-    <td width="50%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlist-window.jpg" width="100%" alt="mpvmx playlist window"></td>
-    <td width="50%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapter-navigation.jpg" width="100%" alt="mpvmx chapter navigation"></td>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player-controls.jpg" width="100%" alt="mpvmx video player controls">
+      <br><sub><strong>Video player controls</strong></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/music-player.jpg" width="100%" alt="mpvmx built-in music player">
+      <br><sub><strong>Built-in music player</strong></sub>
+    </td>
   </tr>
   <tr>
-    <td width="50%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="100%" alt="mpvmx picture in picture"></td>
-    <td width="50%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/tanjiro-playback.jpg" width="100%" alt="mpvmx video playback"></td>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlist-window.jpg" width="100%" alt="mpvmx playlist window">
+      <br><sub><strong>Playlist window</strong></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapter-navigation.jpg" width="100%" alt="mpvmx chapter navigation">
+      <br><sub><strong>Chapter navigation</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="100%" alt="mpvmx picture in picture">
+      <br><sub><strong>Picture-in-Picture</strong></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/tanjiro-playback.jpg" width="100%" alt="mpvmx video playback">
+      <br><sub><strong>Video playback</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about-screen.jpg" width="100%" alt="mpvmx about screen">
+      <br><sub><strong>About screen</strong></sub>
+    </td>
   </tr>
 </table>
 
@@ -150,14 +234,6 @@ mpvmx brings video playback, music listening and practical player controls toget
 </p>
 
 ---
-
-## Download
-
-<p align="center">
-  <a href="https://github.com/mmishad6-design/Mpvmx/releases"><strong>Download mpvmx Stable</strong></a>
-  <br>
-  Choose the APK that matches your device: ARM64-v8a is recommended for most modern phones; Universal supports the architectures included in that build.
-</p>
 
 ## Websites &amp; Deployments
 
