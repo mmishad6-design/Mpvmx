@@ -194,7 +194,11 @@ Upstream copyright notices, license terms and required attributions are retained
 ### Treat Me a Coffee ☕
 
 <p align="center">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=0x33D54Fe1bb30657De7214B0581cA6D8fC9e65b8D" width="220" height="220" alt="Scan to send BNB to mpvmx — Treat Me a Coffee QR code">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/treat-coffee-qr-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/readme/treat-coffee-qr-light.svg">
+    <img src=".github/readme/treat-coffee-qr-light.svg" width="280" height="280" alt="Scan to send BNB to mpvmx — Treat Me a Coffee QR code">
+  </picture>
 </p>
 
 <p align="center">
