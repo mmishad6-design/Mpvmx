@@ -87,6 +87,7 @@ import app.gyrolet.mpvrx.ui.browser.cards.mediaSelectionNeighbors
 import app.gyrolet.mpvrx.ui.browser.cards.VideoCardUiConfig
 import app.gyrolet.mpvrx.presentation.components.captureLiquidGlassBackdrop
 import app.gyrolet.mpvrx.ui.browser.components.BrowserBottomBar
+import app.gyrolet.mpvrx.ui.browser.components.BrowserBottomBarAction
 import app.gyrolet.mpvrx.ui.browser.components.rememberBrowserBottomBarBackdrop
 import app.gyrolet.mpvrx.ui.browser.components.BrowserTopBar
 import app.gyrolet.mpvrx.ui.browser.components.mediaItemMotion
@@ -108,6 +109,8 @@ import app.gyrolet.mpvrx.ui.browser.fab.FabScrollHelper
 import app.gyrolet.mpvrx.ui.browser.selection.SelectionManager
 import app.gyrolet.mpvrx.ui.browser.selection.rememberSelectionManager
 import app.gyrolet.mpvrx.ui.browser.states.EmptyState
+import app.gyrolet.mpvrx.ui.browser.playlist.rememberToggleWatchLater
+import app.gyrolet.mpvrx.ui.browser.playlist.toWatchLaterInputs
 import app.gyrolet.mpvrx.ui.browser.states.LoadingState
 import app.gyrolet.mpvrx.ui.components.InlineSearchBar
 import app.gyrolet.mpvrx.ui.icons.Icon
@@ -235,6 +238,7 @@ data class VideoListScreen(
         onOperationComplete = { viewModel.refresh() },
       )
     val selectedVideos = selectionManager.getSelectedItems()
+    val toggleWatchLater = rememberToggleWatchLater()
     val showSelectionInfo = rememberSelectionInfoAction(
       videos = { selectionManager.getSelectedItems() },
       onSingleOpened = { selectionManager.clear() },
@@ -595,6 +599,20 @@ data class VideoListScreen(
         onRenameClick = { renameDialogOpen.value = true },
         onDeleteClick = { deleteDialogOpen.value = true },
         onAddToPlaylistClick = { addToPlaylistDialogOpen.value = true },
+        extraActions =
+          listOf(
+            BrowserBottomBarAction(
+              icon = Icons.RoundedFilled.AccessTime,
+              label = stringResource(R.string.watch_later),
+              onClick = {
+                val items = selectionManager.getSelectedItems()
+                toggleWatchLater(
+                  items.toWatchLaterInputs(),
+                  items.isNotEmpty() && items.all { it.isAudio },
+                ) { selectionManager.clear() }
+              },
+            ),
+          ),
         onPinClick = {
           foldersPreferences.togglePinnedVideos(selectionManager.getSelectedItems().map { it.path })
           selectionManager.clear()

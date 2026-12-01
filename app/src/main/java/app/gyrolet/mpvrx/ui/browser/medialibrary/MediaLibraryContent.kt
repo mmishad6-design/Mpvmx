@@ -80,6 +80,7 @@ import app.gyrolet.mpvrx.ui.browser.MainScreen
 import app.gyrolet.mpvrx.ui.browser.LocalNavigationBarHeight
 import app.gyrolet.mpvrx.presentation.components.captureLiquidGlassBackdrop
 import app.gyrolet.mpvrx.ui.browser.components.BrowserBottomBar
+import app.gyrolet.mpvrx.ui.browser.components.BrowserBottomBarAction
 import app.gyrolet.mpvrx.ui.browser.components.rememberBrowserBottomBarBackdrop
 import app.gyrolet.mpvrx.ui.browser.components.BrowserTopBar
 import app.gyrolet.mpvrx.ui.browser.dialogs.AddToPlaylistDialog
@@ -93,6 +94,8 @@ import app.gyrolet.mpvrx.ui.browser.dialogs.VideoCompressorOverlay
 import app.gyrolet.mpvrx.ui.browser.dialogs.VideoSortDialog
 import app.gyrolet.mpvrx.ui.browser.dialogs.rememberBrowserSortDialogOpen
 import app.gyrolet.mpvrx.ui.browser.playlist.ALL_VIDEOS_PLAYLIST_ID
+import app.gyrolet.mpvrx.ui.browser.playlist.rememberToggleWatchLater
+import app.gyrolet.mpvrx.ui.browser.playlist.toWatchLaterInputs
 import app.gyrolet.mpvrx.ui.browser.selection.rememberSelectionManager
 import app.gyrolet.mpvrx.ui.browser.states.EmptyState
 import app.gyrolet.mpvrx.ui.browser.videolist.VideoListContent
@@ -191,6 +194,7 @@ fun MediaLibraryContent(forceAudio: Boolean = false) {
       onOperationComplete = { viewModel.refresh() },
     )
   val selectedVideos = selectionManager.getSelectedItems()
+  val toggleWatchLater = rememberToggleWatchLater()
   val showSelectionInfo = rememberSelectionInfoAction(
     videos = { selectionManager.getSelectedItems() },
     onSingleOpened = { selectionManager.clear() },
@@ -729,6 +733,20 @@ fun MediaLibraryContent(forceAudio: Boolean = false) {
         onRenameClick = { renameDialogOpen.value = true },
         onDeleteClick = { deleteDialogOpen.value = true },
         onAddToPlaylistClick = { addToPlaylistDialogOpen.value = true },
+        extraActions =
+          listOf(
+            BrowserBottomBarAction(
+              icon = Icons.RoundedFilled.AccessTime,
+              label = stringResource(R.string.watch_later),
+              onClick = {
+                val items = selectionManager.getSelectedItems()
+                toggleWatchLater(
+                  items.toWatchLaterInputs(),
+                  mediaType == MediaLibraryType.Audio,
+                ) { selectionManager.clear() }
+              },
+            ),
+          ),
         showCopy = true,
         showMove = true,
         showDownscale = selectionManager.getSelectedItems().let { items -> items.isNotEmpty() && items.none { it.isAudio } },

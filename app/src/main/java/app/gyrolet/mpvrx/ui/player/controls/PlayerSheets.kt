@@ -25,6 +25,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import app.gyrolet.mpvrx.R
+import app.gyrolet.mpvrx.database.repository.PlaylistRepository
 import app.gyrolet.mpvrx.domain.download.AppDownloadManager
 import app.gyrolet.mpvrx.domain.download.DownloadLocations
 import app.gyrolet.mpvrx.domain.download.DownloadMetadata
@@ -450,6 +451,16 @@ fun PlayerSheets(
       // Read here: an active sleep timer ticks every second, and collecting it in PlayerControls
       // re-ran the entire controls tree on each tick even while this sheet was closed.
       val sleepTimerTimeRemaining by viewModel.remainingTime.composeCollectAsState()
+      val playlistRepository = koinInject<PlaylistRepository>()
+      val watchLaterScope = rememberCoroutineScope()
+      val playbackState by app.gyrolet.mpvrx.ui.player.PlaybackSession.state.composeCollectAsState()
+      val currentPath = playbackState.currentItem?.originalUri.orEmpty()
+      val currentTitle =
+        playbackState.currentItem?.title?.takeIf { it.isNotBlank() }
+          ?: currentPath.substringAfterLast('/')
+      val isWatchLater by remember(playlistRepository, currentPath, isAudioOnly) {
+        playlistRepository.observeIsWatchLater(currentPath, isAudioOnly)
+      }.collectAsState(initial = false)
       MoreSheet(
         remainingTime = sleepTimerTimeRemaining,
         onStartTimer = onStartSleepTimer,
@@ -464,6 +475,19 @@ fun PlayerSheets(
         filtersEnabled = MpvConfigOverride.VIDEO_FILTERS.optionNames.any { it !in configOwnedOptions },
         equalizerEnabled = "af" !in configOwnedOptions,
         anime4KEnabled = MpvConfigControlledFeatures.ANIME4K.none(configOwnedOptions::contains),
+        isWatchLater = isWatchLater,
+        onToggleWatchLater = {
+          if (currentPath.isNotBlank()) {
+            watchLaterScope.launch {
+              val added = playlistRepository.toggleWatchLater(currentPath, currentTitle, isAudioOnly)
+              Toast.makeText(
+                context,
+                if (added) R.string.watch_later_added else R.string.watch_later_removed,
+                Toast.LENGTH_SHORT,
+              ).show()
+            }
+          }
+        },
       )
     }
 

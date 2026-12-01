@@ -754,6 +754,11 @@
   <string name="playlist_m3u_badge">M3U</string>
   <string name="playlist_favorite_songs">Favourite Audio</string>
   <string name="playlist_favorite_videos">Favourite Videos</string>
+  <string name="watch_later">Watch Later</string>
+  <string name="watch_later_add">Add to Watch Later</string>
+  <string name="watch_later_remove">Remove from Watch Later</string>
+  <string name="watch_later_added">Saved to Watch Later</string>
+  <string name="watch_later_removed">Removed from Watch Later</string>
   <string name="playlist_online_badge">Online</string>
   <string name="playlist_xtream_badge">Xtream</string>
   <string name="playlist_xtream_add_action">Add Xtream Codes</string>

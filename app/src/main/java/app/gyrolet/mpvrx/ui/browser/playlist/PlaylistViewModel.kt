@@ -228,6 +228,8 @@ class PlaylistViewModel(
       if (scanLocalFiles) repository.discoverLocalPlaylists(force = forceLocalFiles)
       repository.getOrCreateFavoritesPlaylist(isAudio = false)
       repository.getOrCreateFavoritesPlaylist(isAudio = true)
+      repository.getOrCreateWatchLaterPlaylist(isAudio = false)
+      repository.getOrCreateWatchLaterPlaylist(isAudio = true)
       repository.reclassifyAudioPlaylists()
       val playlistsFromDb = repository.getAllPlaylists()
       _playlistsWithCount.value = loadPlaylistsWithCounts(playlistsFromDb)

@@ -128,6 +128,7 @@ import app.gyrolet.mpvrx.ui.browser.LocalNavigationBarHeight
 import app.gyrolet.mpvrx.ui.browser.MainScreen
 import app.gyrolet.mpvrx.presentation.components.captureLiquidGlassBackdrop
 import app.gyrolet.mpvrx.ui.browser.components.BrowserBottomBar
+import app.gyrolet.mpvrx.ui.browser.components.BrowserBottomBarAction
 import app.gyrolet.mpvrx.ui.browser.components.rememberBrowserBottomBarBackdrop
 import app.gyrolet.mpvrx.ui.browser.components.BrowserTopBar
 import app.gyrolet.mpvrx.ui.browser.components.QueueInsertion
@@ -144,6 +145,8 @@ import app.gyrolet.mpvrx.ui.browser.dialogs.MusicSortDialog
 import app.gyrolet.mpvrx.ui.player.controls.components.MiniAudioVisualizer
 import app.gyrolet.mpvrx.ui.browser.folderlist.FolderListScreen
 import app.gyrolet.mpvrx.ui.browser.playlist.PlaylistDetailScreen
+import app.gyrolet.mpvrx.ui.browser.playlist.rememberToggleWatchLater
+import app.gyrolet.mpvrx.ui.browser.playlist.toWatchLaterInputs
 import app.gyrolet.mpvrx.ui.browser.selection.rememberSelectionManager
 import app.gyrolet.mpvrx.ui.browser.dialogs.rememberSelectionInfoAction
 import app.gyrolet.mpvrx.ui.browser.cards.SelectionIndicator
@@ -306,6 +309,7 @@ fun MusicLibraryContent(
     // Folders tab reuses FolderListScreen, which owns its own selection state.
     MusicTab.FOLDERS -> songSelectionManager
   }
+  val toggleWatchLater = rememberToggleWatchLater()
   val showSongSelectionInfo = rememberSelectionInfoAction(
     videos = { songSelectionManager.getSelectedItems().map { it.toVideo() } },
     onSingleOpened = { songSelectionManager.clear() },
@@ -1291,6 +1295,23 @@ fun MusicLibraryContent(
         showRename = false,
         showDelete = selectedTab == MusicTab.SONGS || selectedTab == MusicTab.PLAYLISTS,
         showAddToPlaylist = selectedTab != MusicTab.PLAYLISTS && selectedTab != MusicTab.FOLDERS,
+        extraActions =
+          if (selectedTab != MusicTab.PLAYLISTS && selectedTab != MusicTab.FOLDERS) {
+            listOf(
+              BrowserBottomBarAction(
+                icon = Icons.RoundedFilled.AccessTime,
+                label = stringResource(R.string.watch_later),
+                onClick = {
+                  toggleWatchLater(
+                    selectedMusicVideos().toWatchLaterInputs(),
+                    true,
+                  ) { activeSelectionManager.clear() }
+                },
+              ),
+            )
+          } else {
+            emptyList()
+          },
         modifier = Modifier.padding(bottom = 0.dp)
       )
     }
