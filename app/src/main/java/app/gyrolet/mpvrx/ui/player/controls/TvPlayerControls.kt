@@ -88,6 +88,7 @@ import app.gyrolet.mpvrx.ui.player.PlaybackSession
 import app.gyrolet.mpvrx.ui.player.PlayerViewModel
 import app.gyrolet.mpvrx.ui.player.Sheets
 import app.gyrolet.mpvrx.ui.player.controls.components.AnimatedPlayPauseIcon
+import app.gyrolet.mpvrx.ui.player.controls.components.PlaybackFormatBadgeRow
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 import kotlin.math.abs
@@ -101,6 +102,7 @@ private object TvPlayerDefaults {
   val PlayButtonSize: Dp = 60.dp
   val ButtonIconSize: Dp = 26.dp
   val ButtonSpacing: Dp = 8.dp
+  val ButtonBackground = Color.White.copy(alpha = 0.12f)
   val SeekBarHitHeight: Dp = 20.dp
   val SeekBarHeight: Dp = 6.dp
   val SeekBarFocusedHeight: Dp = 10.dp
@@ -378,24 +380,30 @@ private fun TvPlayerTopBar(
       delay(60_000L - System.currentTimeMillis() % 60_000L)
     }
   }
-  Row(
-    modifier = modifier,
-    verticalAlignment = Alignment.Top,
-  ) {
-    Text(
-      text = title.orEmpty(),
-      style = MaterialTheme.typography.headlineSmall,
-      fontWeight = FontWeight.SemiBold,
-      color = Color.White,
-      maxLines = 2,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.weight(1f),
-    )
-    Spacer(Modifier.width(24.dp))
-    Text(
-      text = clock,
-      style = MaterialTheme.typography.titleLarge,
-      color = Color.White.copy(alpha = 0.92f),
+  Column(modifier) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      verticalAlignment = Alignment.Top,
+    ) {
+      Text(
+        text = title.orEmpty(),
+        style = MaterialTheme.typography.headlineSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = Color.White,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f),
+      )
+      Spacer(Modifier.width(24.dp))
+      Text(
+        text = clock,
+        style = MaterialTheme.typography.titleLarge,
+        color = Color.White.copy(alpha = 0.92f),
+      )
+    }
+    PlaybackFormatBadgeRow(
+      modifier = Modifier.padding(top = 6.dp),
+      tvButtonBackground = TvPlayerDefaults.ButtonBackground,
     )
   }
 }
