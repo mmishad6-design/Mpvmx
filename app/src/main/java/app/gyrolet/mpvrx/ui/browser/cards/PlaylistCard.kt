@@ -219,8 +219,11 @@ fun PlaylistCard(
 
   val isFavorites =
     playlist.name.equals(PlaylistRepository.FAVORITES_PLAYLIST_NAME, ignoreCase = true)
+  val isWatchLater =
+    playlist.name.equals(PlaylistRepository.WATCH_LATER_PLAYLIST_NAME, ignoreCase = true)
   val displayName =
     when {
+      isWatchLater -> stringResource(R.string.watch_later)
       !isFavorites -> playlist.name
       playlist.isAudio -> stringResource(R.string.playlist_favorite_songs)
       else -> stringResource(R.string.playlist_favorite_videos)
@@ -254,6 +257,7 @@ fun PlaylistCard(
   val secondThumbnailBitmap = remember(resolvedSecondThumbnail, showThumbnails) { resolvedSecondThumbnail?.takeIf { showThumbnails }?.asImageBitmap() }
   val placeholderIcon =
     when {
+      isWatchLater -> Icons.RoundedFilled.AccessTime
       isFavorites && playlist.isAudio -> Icons.RoundedFilled.Favorite
       isFavorites -> Icons.RoundedFilled.Bookmarks
       playlist.isZipPlaylist -> Icons.RoundedFilled.FolderZip
@@ -278,8 +282,8 @@ fun PlaylistCard(
       selectionNeighbors = selectionNeighbors,
       onClick = onClick,
       onLongClick = onLongClick,
-      onRenameClick = if (isFavorites) null else onRenameClick,
-      onDeleteClick = if (isFavorites) null else onDeleteClick,
+      onRenameClick = if (isFavorites || isWatchLater) null else onRenameClick,
+      onDeleteClick = if (isFavorites || isWatchLater) null else onDeleteClick,
       modifier = modifier.tvFocusMemory("playlist:${playlist.id}"),
     )
     return
@@ -366,7 +370,7 @@ fun PlaylistCard(
     customChipContent = customChipRenderer,
     isGridMode = false,
     thumbnail = thumbnailBitmap,
-    placeholderIconSize = if (isFavorites) 32.dp else null,
+    placeholderIconSize = if (isFavorites || isWatchLater) 32.dp else null,
     viewPreferences = viewPreferences,
     listThumbnailSize = if (isAudio) audioCoverArtSize.dp else 72.dp,
   )

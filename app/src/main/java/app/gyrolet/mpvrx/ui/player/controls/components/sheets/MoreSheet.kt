@@ -78,6 +78,8 @@ fun MoreSheet(
   filtersEnabled: Boolean = true,
   equalizerEnabled: Boolean = true,
   anime4KEnabled: Boolean = true,
+  isWatchLater: Boolean = false,
+  onToggleWatchLater: (() -> Unit)? = null,
   modifier: Modifier = Modifier,
 ) {
   val advancedPreferences = koinInject<AdvancedPreferences>()
@@ -145,6 +147,39 @@ fun MoreSheet(
                   onDismissRequest = { isSleepTimerDialogShown = false },
                   onTimeSelect = onStartTimer,
                 )
+              }
+            }
+          }
+          if (onToggleWatchLater != null) {
+            TextButton(onClick = onToggleWatchLater) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
+              ) {
+                Icon(
+                  imageVector = Icons.RoundedFilled.AccessTime,
+                  contentDescription =
+                    stringResource(
+                      if (isWatchLater) R.string.watch_later_remove else R.string.watch_later_add,
+                    ),
+                  tint =
+                    if (isWatchLater) {
+                      MaterialTheme.colorScheme.primary
+                    } else {
+                      LocalContentColor.current
+                    },
+                )
+                if (showActionLabels) {
+                  Text(
+                    text = stringResource(R.string.watch_later),
+                    color =
+                      if (isWatchLater) {
+                        MaterialTheme.colorScheme.primary
+                      } else {
+                        LocalContentColor.current
+                      },
+                  )
+                }
               }
             }
           }

@@ -66,6 +66,7 @@ class PlaylistRepository(
 ) {
   companion object {
     const val FAVORITES_PLAYLIST_NAME = "Favorites"
+    const val WATCH_LATER_PLAYLIST_NAME = "Watch Later"
   }
 
   private val playlistWriteMutex = Mutex()
@@ -93,6 +94,9 @@ class PlaylistRepository(
 
   suspend fun getOrCreateFavoritesPlaylist(isAudio: Boolean = true): PlaylistEntity =
     playlistWriteMutex.withLock { getOrCreateFavoritesPlaylistLocked(isAudio) }
+
+  suspend fun getOrCreateWatchLaterPlaylist(isAudio: Boolean = false): PlaylistEntity =
+    playlistWriteMutex.withLock { getOrCreateWatchLaterPlaylistLocked(isAudio) }
 
   suspend fun createZipPlaylist(uri: Uri): Result<Long> = zipPlaylistMutex.withLock { createZipPlaylistLocked(uri) }
 
@@ -165,8 +169,25 @@ class PlaylistRepository(
     )
   }
 
+  private suspend fun getOrCreateWatchLaterPlaylistLocked(isAudio: Boolean): PlaylistEntity {
+    val existing = playlistDao.getAllPlaylists().find {
+      it.name.equals(WATCH_LATER_PLAYLIST_NAME, ignoreCase = true) && it.isAudio == isAudio
+    }
+    if (existing != null) return existing
+
+    val id = createPlaylist(name = WATCH_LATER_PLAYLIST_NAME, isAudio = isAudio)
+    return getPlaylistById(id.toInt()) ?: PlaylistEntity(
+      id = id.toInt(),
+      name = WATCH_LATER_PLAYLIST_NAME,
+      createdAt = System.currentTimeMillis(),
+      updatedAt = System.currentTimeMillis(),
+      isAudio = isAudio,
+    )
+  }
+
   fun isProtectedPlaylist(playlist: PlaylistEntity): Boolean {
-    return playlist.name.equals(FAVORITES_PLAYLIST_NAME, ignoreCase = true)
+    return playlist.name.equals(FAVORITES_PLAYLIST_NAME, ignoreCase = true) ||
+      playlist.name.equals(WATCH_LATER_PLAYLIST_NAME, ignoreCase = true)
   }
 
   fun observeIsFavorite(filePath: String, isAudio: Boolean = true): Flow<Boolean> =
@@ -200,6 +221,73 @@ class PlaylistRepository(
         false
       } else {
         addItemToPlaylistLocked(favPlaylist.id, cleanPath, fileName)
+      }
+    }
+  }
+
+  fun observeIsWatchLater(filePath: String, isAudio: Boolean = false): Flow<Boolean> =
+    playlistDao.observeAllPlaylists().map { playlists ->
+      if (filePath.isBlank()) return@map false
+      val watchLaterPlaylist = playlists.find { it.name.equals(WATCH_LATER_PLAYLIST_NAME, ignoreCase = true) && it.isAudio == isAudio }
+        ?: return@map false
+      val items = playlistDao.getPlaylistItems(watchLaterPlaylist.id)
+      items.any { isPathMatching(it.filePath, filePath) }
+    }
+
+  suspend fun isWatchLater(filePath: String, isAudio: Boolean = false): Boolean {
+    if (filePath.isBlank()) return false
+    val watchLaterPlaylist = playlistDao.getAllPlaylists().find {
+      it.name.equals(WATCH_LATER_PLAYLIST_NAME, ignoreCase = true) && it.isAudio == isAudio
+    } ?: return false
+    val items = playlistDao.getPlaylistItems(watchLaterPlaylist.id)
+    return items.any { isPathMatching(it.filePath, filePath) }
+  }
+
+  suspend fun toggleWatchLater(filePath: String, fileName: String, isAudio: Boolean = false): Boolean {
+    if (filePath.isBlank()) return false
+    val cleanPath = normalizePlaylistPath(filePath)
+    return playlistWriteMutex.withLock {
+      val watchLaterPlaylist = getOrCreateWatchLaterPlaylistLocked(isAudio)
+      val items = playlistDao.getPlaylistItems(watchLaterPlaylist.id)
+      val existing = items.filter { isPathMatching(it.filePath, cleanPath) }
+      if (existing.isNotEmpty()) {
+        playlistDao.deletePlaylistItems(existing)
+        updatePlaylist(watchLaterPlaylist)
+        false
+      } else {
+        addItemToPlaylistLocked(watchLaterPlaylist.id, cleanPath, fileName)
+      }
+    }
+  }
+
+  /**
+   * Toggles a batch of items in Watch Later, all at once: if every item is already saved it
+   * removes them all, otherwise it adds whichever ones are missing. Returns true when the
+   * items were added, false when they were removed.
+   */
+  suspend fun toggleWatchLater(items: List<PlaylistItemInput>, isAudio: Boolean = false): Boolean {
+    val cleanItems = items.filter { it.filePath.isNotBlank() }
+    if (cleanItems.isEmpty()) return false
+    return playlistWriteMutex.withLock {
+      val watchLaterPlaylist = getOrCreateWatchLaterPlaylistLocked(isAudio)
+      val existing = playlistDao.getPlaylistItems(watchLaterPlaylist.id)
+      val matched =
+        cleanItems.mapNotNull { input ->
+          existing.firstOrNull { isPathMatching(it.filePath, normalizePlaylistPath(input.filePath)) }
+        }
+      if (matched.size == cleanItems.size) {
+        playlistDao.deletePlaylistItems(matched)
+        updatePlaylist(watchLaterPlaylist)
+        false
+      } else {
+        cleanItems
+          .filter { input ->
+            existing.none { isPathMatching(it.filePath, normalizePlaylistPath(input.filePath)) }
+          }
+          .forEach { input ->
+            addItemToPlaylistLocked(watchLaterPlaylist.id, normalizePlaylistPath(input.filePath), input.fileName)
+          }
+        true
       }
     }
   }

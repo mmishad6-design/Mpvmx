@@ -126,6 +126,9 @@ class MusicLibraryViewModel : ViewModel(), KoinComponent {
       playlistRepository.getOrCreateFavoritesPlaylist(isAudio = true)
     }
     viewModelScope.launch {
+      playlistRepository.getOrCreateWatchLaterPlaylist(isAudio = true)
+    }
+    viewModelScope.launch {
       combine(
         browserPreferences.minimumAudioDurationSeconds.changes(),
         foldersPreferences.blacklistedAudioFolders.changes()
