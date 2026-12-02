@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -105,6 +106,20 @@ fun TopLeftPlayerControlsLandscape(
               height = titleHeight,
               horizontalPadding = MaterialTheme.spacing.medium,
             ) {
+              IconButton(
+                onClick = {
+                  clickEvent()
+                  onOpenSheet(Sheets.MediaInfo)
+                },
+                modifier = Modifier.size(32.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.RoundedFilled.Info,
+                  contentDescription = stringResource(R.string.ui_media_info),
+                  modifier = Modifier.size(20.dp),
+                )
+              }
+
               Text(
                 mediaTitle ?: "",
                 maxLines = 1,
@@ -157,6 +172,20 @@ fun TopLeftPlayerControlsLandscape(
                         vertical = 4.dp,
                       ),
                 ) {
+                  IconButton(
+                    onClick = {
+                      clickEvent()
+                      onOpenSheet(Sheets.MediaInfo)
+                    },
+                    modifier = Modifier.size(32.dp),
+                  ) {
+                    Icon(
+                      imageVector = Icons.RoundedFilled.Info,
+                      contentDescription = stringResource(R.string.ui_media_info),
+                      modifier = Modifier.size(20.dp),
+                    )
+                  }
+
                   Text(
                     mediaTitle ?: "",
                     maxLines = 1,

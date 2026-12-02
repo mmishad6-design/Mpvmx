@@ -45,6 +45,7 @@ import app.gyrolet.mpvrx.ui.player.controls.components.sheets.PostProcessingShee
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AspectRatioSheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioTracksSheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioPropertiesSheet
+import app.gyrolet.mpvrx.ui.mediainfo.PlaybackMediaInfoSheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioPropertyItem
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.ChaptersSheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.PlaybackBookmarkEditor
@@ -131,6 +132,7 @@ fun PlayerSheets(
     Sheets.None -> {}
     Sheets.BookmarkEditor -> PlaybackBookmarkEditor(viewModel, { onShowSheet(Sheets.Chapters) }, onDismissRequest)
     Sheets.MusicSleepTimer -> MusicSleepTimerSheet(onDismissRequest)
+    Sheets.MediaInfo -> PlaybackMediaInfoSheet(onDismissRequest)
     Sheets.AudiobookRewind,
     Sheets.AudiobookSleepTimer,
     -> app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudiobookSheet(
