@@ -4,9 +4,19 @@ These notes are written in plain English and focus on what changed for real use.
 
 ## Unreleased
 
+## 3.0.2.5
+
+**Release date:** December 2, 2026
+
 - **Recent-playback markers in Tree mode:** The latest played video now receives the same italic, highlighted title as in other browser views, including Tree list, grid, and search results.
 - **Clearer Liquid Glass player controls:** Removed the extra dark overlay and reduced the edge vignette so subtitles remain easier to read. Text labels match their icons, and hidden regular and custom button backgrounds retain readable content.
 - **Custom OpenAI-compatible AI provider:** Added an API base URL, a separate optional key, manual model IDs, and optional model discovery for Chat Completions. Endpoint errors remain visible without exposing the configured key.
+- **Player format badge strip:** The player title now shows format badges for the video, audio and subtitle tracks, including HDR, Dolby Vision, DTS and SDR, with optional logos and colours.
+- **Media Info badges in the library:** The Media Info screen's Overview tab now shows the same format badge row as the player.
+- **Media Info in the player:** The player title's info button now opens a full Media Info sheet with stream details, chapters and the raw report.
+- **Watch Later playlist:** A built-in Watch Later playlist is now available from the selection bar and the player, alongside Favorites.
+- **TV Remote now says mpvmx:** The phone-to-TV remote screens now use mpvmx branding instead of MPVRX, and the remote buttons stay clear of the mini player.
+- **Redesigned README:** The README has a cleaner layout with the same information, download links and donation section.
 
 ## 3.0.2 — Android TV, Music and Playback Improvements
 
