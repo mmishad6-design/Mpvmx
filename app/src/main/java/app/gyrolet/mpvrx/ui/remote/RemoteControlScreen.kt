@@ -35,6 +35,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,7 @@ import app.gyrolet.mpvrx.remote.RemoteControlStore
 import app.gyrolet.mpvrx.remote.RemoteKey
 import app.gyrolet.mpvrx.remote.RemoteReason
 import app.gyrolet.mpvrx.remote.TvRemoteServer
+import app.gyrolet.mpvrx.ui.browser.LocalNavigationBarHeight
 import app.gyrolet.mpvrx.ui.icons.AppIcon
 import app.gyrolet.mpvrx.ui.icons.Icon
 import app.gyrolet.mpvrx.ui.icons.Icons
@@ -68,6 +70,7 @@ import app.gyrolet.mpvrx.ui.tv.isTelevision
 import app.gyrolet.mpvrx.ui.utils.LocalBackStack
 import app.gyrolet.mpvrx.ui.utils.popSafely
 import app.gyrolet.mpvrx.ui.utils.rememberAppHaptics
+import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
 /** On a TV: lets phones pair with it. On a phone: finds MPVRX TVs and controls them. */
@@ -97,7 +100,14 @@ private fun TvRemoteSettings() {
   ) { padding ->
     LazyColumn(
       modifier = Modifier.fillMaxSize().padding(padding),
-      contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+      // Keep the list clear of the floating music mini-player, like the main settings list.
+      contentPadding =
+        PaddingValues(
+          start = 24.dp,
+          end = 24.dp,
+          top = 16.dp,
+          bottom = 16.dp + LocalNavigationBarHeight.current,
+        ),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       item {
@@ -213,6 +223,9 @@ private fun PhoneRemoteController() {
   }
 }
 
+/** How long the "Looking for TVs…" spinner may run before discovery is treated as settled. */
+private const val SEARCHING_GRACE_MS = 5_000L
+
 @Composable
 private fun TvPicker(
   viewModel: RemoteControlViewModel,
@@ -234,10 +247,28 @@ private fun TvPicker(
   var address by rememberSaveable { mutableStateOf("") }
   var addressError by remember { mutableStateOf(false) }
   val connectToAddress = { addressError = !viewModel.connectToAddress(address) }
+  // Stop the "Looking for TVs…" spinner once discovery yields a result, or after a
+  // short grace period when there is nothing to find — it used to spin forever.
+  var searching by remember { mutableStateOf(true) }
+  LaunchedEffect(tvs) {
+    if (tvs.isNotEmpty()) {
+      searching = false
+    } else {
+      delay(SEARCHING_GRACE_MS)
+      searching = false
+    }
+  }
 
   LazyColumn(
     modifier = modifier,
-    contentPadding = PaddingValues(16.dp),
+    // Keep the picker clear of the floating music mini-player, like the main settings list.
+    contentPadding =
+      PaddingValues(
+        start = 16.dp,
+        end = 16.dp,
+        top = 16.dp,
+        bottom = 16.dp + LocalNavigationBarHeight.current,
+      ),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
     if (failure != null) {
@@ -249,11 +280,13 @@ private fun TvPicker(
         )
       }
     }
-    item {
-      Row(verticalAlignment = Alignment.CenterVertically) {
-        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(stringResource(R.string.remote_phone_searching), style = MaterialTheme.typography.bodyMedium)
+    if (searching) {
+      item {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+          Spacer(modifier = Modifier.width(12.dp))
+          Text(stringResource(R.string.remote_phone_searching), style = MaterialTheme.typography.bodyMedium)
+        }
       }
     }
     if (tvs.isEmpty()) {
@@ -368,7 +401,16 @@ private fun RemotePad(
   }
 
   Column(
-    modifier = modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
+    modifier =
+      modifier
+        .verticalScroll(rememberScrollState())
+        // Keep the Disconnect button clear of the floating music mini-player.
+        .padding(
+          start = 24.dp,
+          end = 24.dp,
+          top = 16.dp,
+          bottom = 16.dp + LocalNavigationBarHeight.current,
+        ),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(20.dp),
   ) {

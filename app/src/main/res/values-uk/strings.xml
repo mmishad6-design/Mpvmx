@@ -3002,23 +3002,23 @@
   <string name="wallpaper_link_failed">Не вдалося завантажити зображення за цим посиланням.</string>
 
   <string name="remote_settings_title_tv">Пульт на телефоні</string>
-  <string name="remote_settings_summary_tv">Керуйте MPVRX і вводьте посилання з телефона в тій самій мережі</string>
+  <string name="remote_settings_summary_tv">Керуйте mpvmx і вводьте посилання з телефона в тій самій мережі</string>
   <string name="remote_settings_title_phone">Пульт для телевізора</string>
-  <string name="remote_settings_summary_phone">Керуйте MPVRX на телевізорі та вводьте посилання з цього телефона</string>
+  <string name="remote_settings_summary_phone">Керуйте mpvmx на телевізорі та вводьте посилання з цього телефона</string>
   <string name="remote_tv_enable">Дозволити керування з телефона</string>
-  <string name="remote_tv_enable_summary">Телефони в тій самій мережі можуть надсилати запити на сполучення, доки MPVRX відкрито. Кожен телефон потрібно схвалити тут, на телевізорі.</string>
+  <string name="remote_tv_enable_summary">Телефони в тій самій мережі можуть надсилати запити на сполучення, доки mpvmx відкрито. Кожен телефон потрібно схвалити тут, на телевізорі.</string>
   <string name="remote_tv_address">Цей телевізор: %1$s</string>
   <string name="remote_tv_address_unavailable">Під\'єднайте цей телевізор до мережі, щоб побачити його адресу.</string>
-  <string name="remote_tv_how_to">На телефоні відкрийте MPVRX, перейдіть до «Налаштування &gt; Пульт для телевізора» та виберіть цей телевізор. Якщо його немає в списку, введіть адресу, вказану вище.</string>
+  <string name="remote_tv_how_to">На телефоні відкрийте mpvmx, перейдіть до «Налаштування &gt; Пульт для телевізора» та виберіть цей телевізор. Якщо його немає в списку, введіть адресу, вказану вище.</string>
   <string name="remote_tv_paired_phones">Сполучені телефони</string>
   <string name="remote_tv_no_paired_phones">Поки що немає сполучених телефонів.</string>
   <string name="remote_tv_remove">Вилучити</string>
   <string name="remote_pair_title">Сполучити телефон як пульт?</string>
-  <string name="remote_pair_message">%1$s хоче керувати MPVRX. Дозволяйте, лише якщо на телефоні показано цей код.</string>
+  <string name="remote_pair_message">%1$s хоче керувати mpvmx. Дозволяйте, лише якщо на телефоні показано цей код.</string>
   <string name="remote_pair_allow">Дозволити</string>
   <string name="remote_pair_deny">Відхилити</string>
   <string name="remote_phone_searching">Пошук телевізорів у цій мережі…</string>
-  <string name="remote_phone_no_tvs">Телевізорів поки що не знайдено. Відкрийте MPVRX на телевізорі або введіть адресу з його налаштувань «Пульт на телефоні».</string>
+  <string name="remote_phone_no_tvs">Телевізорів поки що не знайдено. Відкрийте mpvmx на телевізорі або введіть адресу з його налаштувань «Пульт на телефоні».</string>
   <string name="remote_phone_address_label">Адреса телевізора</string>
   <string name="remote_phone_connect">Під\'єднатися</string>
   <string name="remote_phone_forget">Забути</string>
@@ -3043,12 +3043,12 @@
   <string name="remote_phone_fast_forward">Перемотати вперед</string>
   <string name="remote_phone_volume_down">Зменшити гучність</string>
   <string name="remote_phone_volume_up">Збільшити гучність</string>
-  <string name="remote_error_unreachable">Не вдалося з\'єднатися з телевізором. Переконайтеся, що обидва пристрої в тій самій мережі, а на телевізорі відкрито MPVRX.</string>
+  <string name="remote_error_unreachable">Не вдалося з\'єднатися з телевізором. Переконайтеся, що обидва пристрої в тій самій мережі, а на телевізорі відкрито mpvmx.</string>
   <string name="remote_error_denied">Телевізор відхилив запит на сполучення.</string>
   <string name="remote_error_busy">На телевізорі вже показано інший запит на сполучення.</string>
   <string name="remote_error_verification">Не вдалося перевірити телевізор. Спробуйте ще раз або виберіть «Забути» та сполучіть пристрої знову.</string>
   <string name="remote_error_disconnected">З\'єднання з телевізором розірвано.</string>
-  <string name="remote_error_background">Відкрийте MPVRX на телевізорі, щоб керувати ним.</string>
+  <string name="remote_error_background">Відкрийте mpvmx на телевізорі, щоб керувати ним.</string>
   <string name="remote_error_invalid_address">Введіть адресу, показану на телевізорі, наприклад 192.168.1.20:47821.</string>
   <string name="btn_label_motion_interpolation">Інтерполяція руху</string>
 

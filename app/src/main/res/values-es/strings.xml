@@ -3027,23 +3027,23 @@ Reinicia la aplicación para que se apliquen todos los cambios.</string>
   <string name="wallpaper_link_failed">No se pudo descargar una imagen desde este enlace.</string>
 
   <string name="remote_settings_title_tv">Mando desde el teléfono</string>
-  <string name="remote_settings_summary_tv">Controla MPVRX e introduce enlaces desde un teléfono en la misma red</string>
+  <string name="remote_settings_summary_tv">Controla mpvmx e introduce enlaces desde un teléfono en la misma red</string>
   <string name="remote_settings_title_phone">Mando de TV</string>
-  <string name="remote_settings_summary_phone">Controla MPVRX en el televisor e introduce enlaces desde este teléfono</string>
+  <string name="remote_settings_summary_phone">Controla mpvmx en el televisor e introduce enlaces desde este teléfono</string>
   <string name="remote_tv_enable">Permitir el mando desde el teléfono</string>
-  <string name="remote_tv_enable_summary">Los teléfonos de la misma red pueden solicitar vincularse mientras MPVRX está abierto. Debes aprobar cada teléfono aquí, en el televisor.</string>
+  <string name="remote_tv_enable_summary">Los teléfonos de la misma red pueden solicitar vincularse mientras mpvmx está abierto. Debes aprobar cada teléfono aquí, en el televisor.</string>
   <string name="remote_tv_address">Este televisor: %1$s</string>
   <string name="remote_tv_address_unavailable">Conecta este televisor a una red para ver su dirección.</string>
-  <string name="remote_tv_how_to">En el teléfono, abre MPVRX, ve a Ajustes &gt; Mando de TV y elige este televisor. Si no aparece, introduce la dirección de arriba.</string>
+  <string name="remote_tv_how_to">En el teléfono, abre mpvmx, ve a Ajustes &gt; Mando de TV y elige este televisor. Si no aparece, introduce la dirección de arriba.</string>
   <string name="remote_tv_paired_phones">Teléfonos vinculados</string>
   <string name="remote_tv_no_paired_phones">Todavía no hay teléfonos vinculados.</string>
   <string name="remote_tv_remove">Quitar</string>
   <string name="remote_pair_title">¿Vincular el teléfono como mando?</string>
-  <string name="remote_pair_message">%1$s quiere controlar MPVRX. Permítelo solo si el teléfono muestra este código.</string>
+  <string name="remote_pair_message">%1$s quiere controlar mpvmx. Permítelo solo si el teléfono muestra este código.</string>
   <string name="remote_pair_allow">Permitir</string>
   <string name="remote_pair_deny">Denegar</string>
   <string name="remote_phone_searching">Buscando televisores en esta red…</string>
-  <string name="remote_phone_no_tvs">Todavía no se ha encontrado ningún televisor. Abre MPVRX en el televisor o introduce la dirección que aparece en sus ajustes de Mando desde el teléfono.</string>
+  <string name="remote_phone_no_tvs">Todavía no se ha encontrado ningún televisor. Abre mpvmx en el televisor o introduce la dirección que aparece en sus ajustes de Mando desde el teléfono.</string>
   <string name="remote_phone_address_label">Dirección del televisor</string>
   <string name="remote_phone_connect">Conectar</string>
   <string name="remote_phone_forget">Olvidar</string>
@@ -3068,12 +3068,12 @@ Reinicia la aplicación para que se apliquen todos los cambios.</string>
   <string name="remote_phone_fast_forward">Avance rápido</string>
   <string name="remote_phone_volume_down">Bajar volumen</string>
   <string name="remote_phone_volume_up">Subir volumen</string>
-  <string name="remote_error_unreachable">No se pudo contactar con el televisor. Comprueba que ambos dispositivos estén en la misma red y que MPVRX esté abierto en el televisor.</string>
+  <string name="remote_error_unreachable">No se pudo contactar con el televisor. Comprueba que ambos dispositivos estén en la misma red y que mpvmx esté abierto en el televisor.</string>
   <string name="remote_error_denied">El televisor rechazó la vinculación.</string>
   <string name="remote_error_busy">El televisor ya está mostrando otra solicitud de vinculación.</string>
   <string name="remote_error_verification">No se pudo verificar el televisor. Inténtalo de nuevo o elige Olvidar y vuelve a vincularlo.</string>
   <string name="remote_error_disconnected">Se ha desconectado del televisor.</string>
-  <string name="remote_error_background">Abre MPVRX en el televisor para controlarlo.</string>
+  <string name="remote_error_background">Abre mpvmx en el televisor para controlarlo.</string>
   <string name="remote_error_invalid_address">Introduce la dirección que aparece en el televisor, como 192.168.1.20:47821.</string>
 
   <string name="network_dlna_description_path">Ruta de descripción del dispositivo</string>

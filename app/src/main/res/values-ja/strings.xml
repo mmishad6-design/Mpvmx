@@ -2999,23 +2999,23 @@
   <string name="wallpaper_link_failed">このリンクから画像をダウンロードできませんでした。</string>
 
   <string name="remote_settings_title_tv">スマートフォンリモコン</string>
-  <string name="remote_settings_summary_tv">同じネットワーク上のスマートフォンから MPVRX を操作し、リンクを入力できます</string>
+  <string name="remote_settings_summary_tv">同じネットワーク上のスマートフォンから mpvmx を操作し、リンクを入力できます</string>
   <string name="remote_settings_title_phone">テレビリモコン</string>
-  <string name="remote_settings_summary_phone">このスマートフォンからテレビの MPVRX を操作し、リンクを入力できます</string>
+  <string name="remote_settings_summary_phone">このスマートフォンからテレビの mpvmx を操作し、リンクを入力できます</string>
   <string name="remote_tv_enable">スマートフォンからのリモコン操作を許可</string>
-  <string name="remote_tv_enable_summary">MPVRX を開いている間、同じネットワーク上のスマートフォンからペアリングをリクエストできます。スマートフォンごとに、このテレビで許可してください。</string>
+  <string name="remote_tv_enable_summary">mpvmx を開いている間、同じネットワーク上のスマートフォンからペアリングをリクエストできます。スマートフォンごとに、このテレビで許可してください。</string>
   <string name="remote_tv_address">このテレビ: %1$s</string>
   <string name="remote_tv_address_unavailable">このテレビをネットワークに接続すると、アドレスが表示されます。</string>
-  <string name="remote_tv_how_to">スマートフォンで MPVRX を開き、「設定 &gt; テレビリモコン」からこのテレビを選択してください。一覧にない場合は、上のアドレスを入力してください。</string>
+  <string name="remote_tv_how_to">スマートフォンで mpvmx を開き、「設定 &gt; テレビリモコン」からこのテレビを選択してください。一覧にない場合は、上のアドレスを入力してください。</string>
   <string name="remote_tv_paired_phones">ペアリング済みのスマートフォン</string>
   <string name="remote_tv_no_paired_phones">ペアリング済みのスマートフォンはありません。</string>
   <string name="remote_tv_remove">削除</string>
   <string name="remote_pair_title">スマートフォンをリモコンとしてペアリングしますか？</string>
-  <string name="remote_pair_message">%1$s が MPVRX の操作をリクエストしています。スマートフォンにこのコードが表示されている場合のみ許可してください。</string>
+  <string name="remote_pair_message">%1$s が mpvmx の操作をリクエストしています。スマートフォンにこのコードが表示されている場合のみ許可してください。</string>
   <string name="remote_pair_allow">許可</string>
   <string name="remote_pair_deny">拒否</string>
   <string name="remote_phone_searching">このネットワーク上のテレビを検索中…</string>
-  <string name="remote_phone_no_tvs">テレビが見つかりません。テレビで MPVRX を開くか、テレビの「スマートフォンリモコン」設定に表示されているアドレスを入力してください。</string>
+  <string name="remote_phone_no_tvs">テレビが見つかりません。テレビで mpvmx を開くか、テレビの「スマートフォンリモコン」設定に表示されているアドレスを入力してください。</string>
   <string name="remote_phone_address_label">テレビのアドレス</string>
   <string name="remote_phone_connect">接続</string>
   <string name="remote_phone_forget">登録を解除</string>
@@ -3040,12 +3040,12 @@
   <string name="remote_phone_fast_forward">早送り</string>
   <string name="remote_phone_volume_down">音量を下げる</string>
   <string name="remote_phone_volume_up">音量を上げる</string>
-  <string name="remote_error_unreachable">テレビに接続できませんでした。両方の端末が同じネットワークに接続され、テレビで MPVRX が開いていることを確認してください。</string>
+  <string name="remote_error_unreachable">テレビに接続できませんでした。両方の端末が同じネットワークに接続され、テレビで mpvmx が開いていることを確認してください。</string>
   <string name="remote_error_denied">テレビがペアリングを拒否しました。</string>
   <string name="remote_error_busy">テレビには別のペアリングリクエストが表示されています。</string>
   <string name="remote_error_verification">テレビを認証できませんでした。もう一度試すか、「登録を解除」を選んで再度ペアリングしてください。</string>
   <string name="remote_error_disconnected">テレビとの接続が切れました。</string>
-  <string name="remote_error_background">操作するには、テレビで MPVRX を開いてください。</string>
+  <string name="remote_error_background">操作するには、テレビで mpvmx を開いてください。</string>
   <string name="remote_error_invalid_address">192.168.1.20:47821 のような、テレビに表示されているアドレスを入力してください。</string>
 
   <string name="btn_label_motion_interpolation">フレーム補間</string>
