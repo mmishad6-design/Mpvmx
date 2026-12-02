@@ -64,6 +64,7 @@ import app.gyrolet.mpvrx.ui.player.controls.components.sheets.VideoQualitySheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.VisualizerStyleSheet
 import app.gyrolet.mpvrx.ui.player.setTrackSelectionId
 import app.gyrolet.mpvrx.ui.tv.launchOrInApp
+import app.gyrolet.mpvrx.utils.ShareUtils
 import app.gyrolet.mpvrx.utils.device.DeviceFormFactor
 import dev.vivvvek.seeker.Segment
 import kotlinx.collections.immutable.ImmutableList
@@ -490,6 +491,7 @@ fun PlayerSheets(
             }
           }
         },
+        onShareNowPlaying = { ShareUtils.shareNowPlaying(context, viewModel.currentMediaTitle) },
       )
     }
 
