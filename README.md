@@ -92,39 +92,35 @@
 
 <table>
   <tr>
-    <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player-controls.jpg" width="100%" alt="mpvmx video player controls">
-      <br><sub><strong>Video player controls</strong></sub>
+    <td colspan="2" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player-controls.jpg" width="100%" alt="mpvmx video player — 4K HDR with Dolby Vision badge strip">
+      <br><sub><strong>Video player</strong> — 4K HDR, Dolby Vision, H.265, 5.1 audio and subtitles, with the format badge strip</sub>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlist-window.jpg" width="100%" alt="mpvmx Now Playing queue">
+      <br><sub><strong>Now Playing queue</strong> — see what's up next and reorder it</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapter-navigation.jpg" width="100%" alt="mpvmx chapters and bookmarks">
+      <br><sub><strong>Chapters / Bookmarks</strong> — jump to any chapter</sub>
+    </td>
+  </tr>
+  <tr>
     <td width="50%" align="center">
       <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/music-player.jpg" width="100%" alt="mpvmx built-in music player">
-      <br><sub><strong>Built-in music player</strong></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlist-window.jpg" width="100%" alt="mpvmx playlist window">
-      <br><sub><strong>Playlist window</strong></sub>
+      <br><sub><strong>Music player</strong> — FLAC lossless with a built-in sleep timer</sub>
     </td>
     <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapter-navigation.jpg" width="100%" alt="mpvmx chapter navigation">
-      <br><sub><strong>Chapter navigation</strong></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="100%" alt="mpvmx picture in picture">
-      <br><sub><strong>Picture-in-Picture</strong></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/tanjiro-playback.jpg" width="100%" alt="mpvmx video playback">
-      <br><sub><strong>Video playback</strong></sub>
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about-screen.jpg" width="100%" alt="mpvmx About screen with device info">
+      <br><sub><strong>About</strong> — version, device and engine info</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about-screen.jpg" width="100%" alt="mpvmx about screen">
-      <br><sub><strong>About screen</strong></sub>
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/support-screen.jpg" width="50%" alt="mpvmx Support screen">
+      <br><sub><strong>Support</strong> — Treat Me a Coffee, community and GitHub</sub>
     </td>
   </tr>
 </table>
