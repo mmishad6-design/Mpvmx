@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
- * Android's Open-with entry point for mpvRx-specific configs and text scripts.
+ * Android's Open-with entry point for mpvmx-specific configs and text scripts.
  * It intentionally does not route documents through PlayerActivity or execute imported code.
  */
 package app.gyrolet.mpvrx.ui.editor

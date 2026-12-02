@@ -321,7 +321,7 @@ object ClipExportManager {
     // storage access, fall back to the app's external Movies directory rather than losing output.
     val publicResult =
       runCatching {
-        val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "mpvRx/Clips")
+        val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "mpvmx/Clips")
         check(directory.exists() || directory.mkdirs()) { "Unable to create Movies/mpvmx/Clips" }
         val target = uniqueFile(directory, displayName)
         source.copyTo(target)
