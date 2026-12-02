@@ -1833,7 +1833,7 @@
   <string name="ui_telegram_contact">Telegram: @xyz9825</string>
   <string name="ui_github">GitHub</string>
   <string name="ui_privacy_policy">Privacy policy</string>
-  <string name="privacy_policy_url" translatable="false">https://mpvrx.vercel.app/docs/reference/privacy-and-permissions</string>
+  <string name="privacy_policy_url" translatable="false">https://mpvmx.vercel.app/docs/reference/privacy-and-permissions</string>
   <string name="ui_device_info">Device Info</string>
   <string name="ui_buy_me_a_coffee">Buy Me a Coffee</string>
   <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">If you enjoy mpvmx, consider supporting its development. Every bit helps!</string>
@@ -2227,7 +2227,7 @@
   <string name="lyrics_editor_title">Edit lyrics</string>
   <string name="lyrics_sync_timing">Sync timing</string>
   <string name="lyrics_editor_instructions">Edit lines, select a line, and tap Set time as the song plays. Set time advances to the next line.</string>
-  <string name="lyrics_editor_storage">Saved only in MpvRX. Your audio file is not modified.</string>
+  <string name="lyrics_editor_storage">Saved only in mpvmx. Your audio file is not modified.</string>
   <string name="lyrics_editor_line">Line %1$d</string>
   <string name="lyrics_editor_line_options">Options for lyric line %1$d</string>
   <string name="lyrics_editor_untimed">--:--.---</string>

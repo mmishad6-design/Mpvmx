@@ -323,7 +323,7 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
                   menuExpanded = false
                   SafeClipboard.copyPlainText(
                     context = context,
-                    label = "mpvrx_debug_logs",
+                    label = "mpvmx_debug_logs",
                     text = allCapturedText(),
                   )
                 },
@@ -447,13 +447,13 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
           !hasLoadedOnce && sourceEntries.isEmpty() -> {
             DebugLogMessageState(
               title = "Loading logs…",
-              message = "Reading the current mpvRx process logcat.",
+              message = "Reading the current mpvmx process logcat.",
             )
           }
           readError != null && sourceEntries.isEmpty() -> {
             DebugLogMessageState(
               title = "Unable to read logs",
-              message = "Android did not return the app logcat. mpvRx will keep retrying automatically.\n\n${readError.orEmpty()}",
+              message = "Android did not return the app logcat. mpvmx will keep retrying automatically.\n\n${readError.orEmpty()}",
               isError = true,
             )
           }
@@ -467,7 +467,7 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
                 } else if (isPaused) {
                   "Resume to see the latest captured entries."
                 } else {
-                  "Use mpvRx normally and new app logs will appear here."
+                  "Use mpvmx normally and new app logs will appear here."
                 },
             )
           }
@@ -497,7 +497,7 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
                   onCopy = {
                     SafeClipboard.copyPlainText(
                       context = context,
-                      label = "mpvrx_log_entry",
+                      label = "mpvmx_log_entry",
                       text = formatDebugLogEntry(entry),
                     )
                   },

@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
 
-/** Listens only on Android TV while MPVRX is in the foreground; every new phone is approved on the TV. */
+/** Listens only on Android TV while mpvmx is in the foreground; every new phone is approved on the TV. */
 object TvRemoteServer {
   data class PairingRequest(
     val id: Long,

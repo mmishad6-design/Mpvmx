@@ -192,7 +192,7 @@ internal class GitHubContributorsRepository(
         .url(url.build())
         .header("Accept", "application/vnd.github+json")
         .header("X-GitHub-Api-Version", "2022-11-28")
-        .header("User-Agent", "mpvRx-Android")
+        .header("User-Agent", "mpvmx-Android")
         .build()
       val hasNextPage = client.newCall(request).awaitResponse().use { response ->
         check(response.isSuccessful && response.code != 202) {
@@ -250,7 +250,7 @@ internal class GitHubContributorsRepository(
   )
 
   private companion object {
-    const val API_URL = "https://api.github.com/repos/Riteshp2001/mpvRx"
+    const val API_URL = "https://api.github.com/repos/mmishad6-design/Mpvmx"
     const val PAGE_SIZE = 100
     const val CACHE_TTL_MS = 24L * 60L * 60L * 1_000L
     val contributorOrder = compareByDescending<GitHubContributor> { it.contributions }

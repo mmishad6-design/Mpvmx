@@ -1,7 +1,7 @@
 {
-  "name": "mpvRx Preview Builds",
-  "short_name": "mpvRx Preview",
-  "description": "Official preview APKs for the mpvRx Android media player.",
+  "name": "mpvmx Preview Builds",
+  "short_name": "mpvmx Preview",
+  "description": "Official preview APKs for the mpvmx Android media player.",
   "start_url": "/mpvRx/",
   "scope": "/mpvRx/",
   "display": "standalone",

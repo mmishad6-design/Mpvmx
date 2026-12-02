@@ -156,7 +156,7 @@ class CrashActivity : AppCompatActivity() {
         }
         val text = withContext(Dispatchers.IO) { report.readText() }
         getSystemService(ClipboardManager::class.java)
-          .setPrimaryClip(ClipData.newPlainText("mpvRx crash report", text))
+          .setPrimaryClip(ClipData.newPlainText("mpvmx crash report", text))
       } catch (cancellation: CancellationException) {
         throw cancellation
       } catch (_: Exception) {
@@ -211,7 +211,7 @@ class CrashActivity : AppCompatActivity() {
       val sendIntent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_STREAM, uri)
-        clipData = ClipData.newRawUri("mpvRx crash report", uri)
+        clipData = ClipData.newRawUri("mpvmx crash report", uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
       }
       activity.startActivity(Intent.createChooser(sendIntent, activity.getString(R.string.crash_screen_share)))

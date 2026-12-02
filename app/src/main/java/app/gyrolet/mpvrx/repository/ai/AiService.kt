@@ -93,7 +93,7 @@ class AiService(
   suspend fun fetchSpeechModelsForProvider(provider: AiProvider): Result<List<AiModelInfo>> =
     withContext(Dispatchers.IO) {
       if (provider !in setOf(AiProvider.GROQ, AiProvider.OPENAI, AiProvider.OPENROUTER)) {
-        return@withContext Result.failure(IllegalArgumentException("$provider does not provide speech-to-text in mpvRx"))
+        return@withContext Result.failure(IllegalArgumentException("$provider does not provide speech-to-text in mpvmx"))
       }
       val apiKey = getApiKey(provider)
       if (apiKey.isBlank()) {

@@ -32,7 +32,7 @@
   <string name="pref_liquid_glass_in_hdr_warning_message">リキッドガラスには TextureView による動画描画が必要です。Android はこの方法で描画される HDR 動画を SDR に変換するため、HDR 出力の明るさとコントラストが失われ、再生時のバッテリー消費が増える場合があります。本来の HDR に戻すには、いつでもこの設定をオフにしてください。</string>
   <string name="pref_liquid_glass_in_hdr_warning_confirm">有効にする</string>
   <string name="pref_appearance_system_font_title">システムフォントを使用</string>
-  <string name="pref_appearance_system_font_summary">Google Sansの代わりにAndroidのシステム書体をmpvRx全体で使用します</string>
+  <string name="pref_appearance_system_font_summary">Google Sansの代わりにAndroidのシステム書体をmpvmx全体で使用します</string>
   <string name="pref_appearance_app_font_title">アプリのフォント</string>
   <string name="pref_appearance_app_font_summary">現在：%1$s</string>
   <string name="pref_appearance_app_font_summary_search">内蔵フォント、Androidシステムフォント、またはダウンロード可能なGoogle Fontを選択します</string>
@@ -52,7 +52,7 @@
   <string name="pref_appearance_ui_scale_title">アプリUIの拡大率</string>
   <string name="pref_appearance_ui_scale_summary">アプリのインターフェースを%1$d%%に拡大縮小します。変更を適用するにはアプリを再起動してください。</string>
   <string name="pref_appearance_ui_scale_restart_title">再起動が必要です</string>
-  <string name="pref_appearance_ui_scale_restart_message">新しいアプリUIの拡大率%1$d%%を適用するには、mpvRxを再起動してください。</string>
+  <string name="pref_appearance_ui_scale_restart_message">新しいアプリUIの拡大率%1$d%%を適用するには、mpvmxを再起動してください。</string>
   <string name="pref_appearance_ui_scale_restart_now">今すぐ再起動</string>
   <string name="pref_appearance_unlimited_name_lines_title">名前をすべて表示</string>
   <string name="pref_appearance_unlimited_name_lines_summary">フォルダー名と動画名を省略せずにすべて表示します</string>
@@ -332,7 +332,7 @@
   <string name="pref_app_language_title">言語</string>
   <string name="pref_app_language_system_default">システムのデフォルト</string>
   <string name="pref_app_language_restart_title">再起動が必要です</string>
-  <string name="pref_app_language_restart_message">新しい言語を適用するには mpvRx を再起動してください。</string>
+  <string name="pref_app_language_restart_message">新しい言語を適用するには mpvmx を再起動してください。</string>
   <string name="pref_app_language_restart_now">今すぐ再起動</string>
   <string name="pref_advanced_mpv_conf_storage_location">設定の保存場所を選択</string>
   <string name="pref_advanced_mpv_conf">mpv.confを編集</string>
@@ -530,7 +530,7 @@
   <string name="notification_chapter_counter">チャプター %1$d / %2$d</string>
   <string name="notification_playback_progress">経過 %1$s - 残り %2$s</string>
   <string name="notification_permission_denied">バックグラウンド再生の操作には通知権限が必要です。</string>
-  <string name="notification_permission_disabled">mpvRxの通知が無効です。再生操作を表示するには有効にしてください。</string>
+  <string name="notification_permission_disabled">mpvmxの通知が無効です。再生操作を表示するには有効にしてください。</string>
   <string name="notification_disabled_in_advanced_settings">バックグラウンド再生を使用するには、高度な設定で通知を有効にしてください。</string>
   <string name="pref_advanced_notification_style">通知スタイル</string>
   <!-- Media Info Activity -->
@@ -1278,15 +1278,15 @@
   <string name="ui_playlist_created_successfully">プレイリストを作成しました</string>
   <string name="ui_why_do_i_see_this">なぜこれが表示されるのですか？</string>
   <string name="ui_why_this_permission_is_needed">この権限が必要な理由</string>
-  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">mpvRxがメディアプレーヤーとしての基本機能を提供するには、動画ファイルへのアクセスが必要です。</string>
+  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">mpvmxがメディアプレーヤーとしての基本機能を提供するには、動画ファイルへのアクセスが必要です。</string>
   <string name="ui_the_permission_is_used_exclusively_for">この権限は次の目的にのみ使用されます：</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• 動画ファイルの検出と表示
 • メディアコンテンツの再生
 • 字幕ファイルの読み込み</string>
-  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">mpvRxでは、システムが対応していないものを含む端末上のすべてのメディアおよび字幕ファイルを見つけるために、以前からストレージへのアクセス権限が必要でした。</string>
+  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">mpvmxでは、システムが対応していないものを含む端末上のすべてのメディアおよび字幕ファイルを見つけるために、以前からストレージへのアクセス権限が必要でした。</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">ただし、セキュリティポリシーの変更により、Android 11以降向けのアプリでは同じアクセスを継続するために追加の権限が必要になりました。</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">この権限は端末上のメディア／字幕ファイルの自動検出にのみ使用され、他のアプリが保存した個人データにアクセスすることはありません。</string>
-  <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">mpvRxはオープンソースプロジェクトです。GitHubリポジトリでソースコードと権限の使用方法を確認できます：</string>
+  <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">mpvmxはオープンソースプロジェクトです。GitHubリポジトリでソースコードと権限の使用方法を確認できます：</string>
   <string name="ui_be_rest_assured_your_privacy_is_our_utmost_priority_and_we_neith">ご安心ください。プライバシーを最優先しており、他の目的でファイルにアクセスしたり、サーバーへ転送・保存したりすることはありません。ファイルは端末内に安全に保たれます。</string>
   <string name="ui_app_permissions">アプリの権限</string>
   <string name="ui_permissions_setup_subtitle">主要機能とメディア再生を有効にするために権限を設定します。</string>
@@ -1369,14 +1369,14 @@
   <string name="ui_privacy_policy">プライバシーポリシー</string>
   <string name="ui_device_info">端末情報</string>
   <string name="ui_buy_me_a_coffee">コーヒーをおごる</string>
-  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">mpvRxを気に入っていただけたら、開発支援をご検討ください。どんな支援も助けになります！</string>
+  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">mpvmxを気に入っていただけたら、開発支援をご検討ください。どんな支援も助けになります！</string>
   <string name="ui_upi_id">UPI ID</string>
   <string name="ui_panditritesh2001_okhdfcbank">panditritesh2001@okhdfcbank</string>
   <string name="ui_send_love">応援を送る</string>
   <string name="ui_auto_check_for_updates">アップデートを自動確認</string>
   <string name="ui_check_on_startup">起動時に確認</string>
   <string name="ui_check_for_updates_now">今すぐアップデートを確認</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpvrx">mpvRxで使用している主要なオープンソース依存関係。</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpvrx">mpvmxで使用している主要なオープンソース依存関係。</string>
   <string name="ui_copy_upi_id">UPI IDをコピー</string>
   <string name="ui_already_using_latest_version">すでに最新バージョンです</string>
   <string name="ui_no_upi_app_found">UPIアプリが見つかりません</string>
@@ -1829,7 +1829,7 @@
   <string name="seerr_status_requested">リクエスト済み</string>
   <string name="seerr_approve">承認</string>
   <string name="seerr_decline">拒否</string>
-  <string name="seerr_play_in_jellyfin">mpvRx で再生</string>
+  <string name="seerr_play_in_jellyfin">mpvmx で再生</string>
   <string name="seerr_search_placeholder">Seerr で映画やドラマを検索…</string>
   <string name="ui_release_channel">リリースチャンネル</string>
   <string name="ui_install_stable">安定版をインストール</string>
@@ -1881,7 +1881,7 @@
   <string name="storage_permission_needed_desc">メディアの閲覧と再生にはストレージアクセスを許可してください。</string>
   <string name="storage_permission_grant">アクセスを許可</string>
   <string name="pref_player_web_stream_links_title">ストリーミングサイトのリンクを開く</string>
-  <string name="pref_player_web_stream_links_summary">対応する配信サイトのリンクやテキストで共有されたリンクで mpvRx を候補に表示します。無効にしてもメディアファイルや直接のメディアURLは開けます。</string>
+  <string name="pref_player_web_stream_links_summary">対応する配信サイトのリンクやテキストで共有されたリンクで mpvmx を候補に表示します。無効にしてもメディアファイルや直接のメディアURLは開けます。</string>
 
   <string name="btn_label_scopes">スコープ</string>
   <string name="scopes_title">スコープ</string>
@@ -2289,7 +2289,7 @@
   <string name="oss_anime4k_description">アニメ動画向けのリアルタイム高解像度化・復元シェーダー。</string>
   <string name="oss_hdr_toys_description">HDR トーンマッピング、色域マッピング、伝達関数シェーダー。</string>
   <string name="pref_auto_backup_title">設定の自動バックアップ</string>
-  <string name="pref_auto_backup_summary">mpvRx がバックグラウンドに移動したとき、変更された設定を Configuration/Backup に保存します。最新の 7 件を保持します。</string>
+  <string name="pref_auto_backup_summary">mpvmx がバックグラウンドに移動したとき、変更された設定を Configuration/Backup に保存します。最新の 7 件を保持します。</string>
   <string name="pref_auto_backup_select_folder">先に設定フォルダーを選択してください</string>
   <string name="pref_auto_backup_last_backup">前回のバックアップ: %1$s</string>
   <string name="watch_stats_title">視聴統計</string>
@@ -2304,10 +2304,10 @@
   <string name="watch_stats_reset_confirm">再生統計をすべてリセットしますか？履歴、視聴済みの状態、プレイリストは保持されます。</string>
   <string name="pref_debug_log_size_title">ログサイズ上限</string>
   <string name="pref_debug_log_size_summary">ログ表示と共有診断に最大 %1$d MB を保持します。</string>
-  <string name="onboarding_configuration_title">mpvRx ストレージの設定</string>
+  <string name="onboarding_configuration_title">mpvmx ストレージの設定</string>
   <string name="onboarding_configuration_desc">設定、バックアップ、スクリプト、字幕、ダウンロードに使用する設定フォルダーを選択します。</string>
   <string name="onboarding_configuration_card_title">設定フォルダー</string>
-  <string name="onboarding_configuration_card_desc">mpvRx の設定フォルダーを選択します。ルートまたは Backup にある設定は自動的に復元されます。</string>
+  <string name="onboarding_configuration_card_desc">mpvmx の設定フォルダーを選択します。ルートまたは Backup にある設定は自動的に復元されます。</string>
   <string name="onboarding_configuration_restoring">設定バックアップを確認しています…</string>
   <string name="onboarding_configuration_no_backup">フォルダーを設定しました。ダウンロードは Configuration/Downloads を使用します。</string>
   <string name="onboarding_configuration_restored">%1$s から設定を復元しました。ダウンロードは Configuration/Downloads を使用します。</string>
@@ -2414,9 +2414,9 @@
   <string name="hall_of_fame_tester_badge">テスター</string>
   <string name="hall_of_fame_show_section">表示</string>
   <string name="hall_of_fame_hide_section">非表示</string>
-  <string name="media_widget_name">mpvRx 再生</string>
+  <string name="media_widget_name">mpvmx 再生</string>
   <string name="media_widget_description">音声と動画の再生を操作</string>
-  <string name="media_widget_pill_name">mpvRx ミュージックバー</string>
+  <string name="media_widget_pill_name">mpvmx ミュージックバー</string>
   <string name="media_widget_pill_description">コンパクトな音楽再生コントロール</string>
   <string name="media_widget_empty">再生していません</string>
   <string name="media_widget_audio">音声</string>
@@ -2696,13 +2696,13 @@
   <string name="update_checking_download">ダウンロードした APK を確認中…</string>
   <string name="update_check_failed">更新を確認できませんでした。接続を確認するか、後でもう一度お試しください。</string>
   <string name="update_auto_install">自動でダウンロードしてインストール</string>
-  <string name="update_auto_install_summary">従量制ではないネットワークでダウンロードし、mpvRx を使用していないときにインストールします。Android が承認を求める場合があります。</string>
+  <string name="update_auto_install_summary">従量制ではないネットワークでダウンロードし、mpvmx を使用していないときにインストールします。Android が承認を求める場合があります。</string>
   <string name="update_download_and_install">ダウンロードしてインストール</string>
   <string name="update_background_downloading">アプリの更新をダウンロード中…</string>
   <string name="update_installing">更新をインストール中…</string>
   <string name="update_approval_required">インストールを完了するには Android での承認が必要です。「インストールを確認」をタップしてください。</string>
   <string name="update_confirm_install">インストールを確認</string>
-  <string name="update_install_complete">更新をインストールしました。タップして mpvRx を開きます。</string>
+  <string name="update_install_complete">更新をインストールしました。タップして mpvmx を開きます。</string>
   <string name="update_download_waiting">ネットワークを待機中、またはダウンロードを再試行中…</string>
   <string name="pref_appearance_thumbnail_generator_title">サムネイルの生成方法</string>
   <string name="pref_thumbnail_generator_native">直接抽出</string>
@@ -2733,7 +2733,7 @@
   <string name="jellyfin_open_trailer_error">予告編を開くアプリがありません。</string>
   <string name="no_app_for_action">このデバイスにはこれを開けるアプリがありません。</string>
   <string name="tv_picker_file_exists">同じ名前のファイルがすでに存在します。</string>
-  <string name="tv_picker_no_access">mpvRx はこの場所にアクセスできません。</string>
+  <string name="tv_picker_no_access">mpvmx はこの場所にアクセスできません。</string>
   <string name="jellyfin_libraries">ライブラリ</string>
   <string name="jellyfin_continue_watching">視聴を続ける</string>
   <string name="jellyfin_latest_movies">新着映画</string>
@@ -2741,7 +2741,7 @@
   <string name="jellyfin_top_picks">あなたへのおすすめ</string>
   <string name="jellyfin_top_picks_subtitle">サーバーで人気・話題の作品</string>
   <string name="jellyfin_music_subtitle">アルバムとトラック</string>
-  <string name="jellyfin_connect_message">mpvRx のハードウェアデコードでライブラリを再生できます。トランスコードは不要です。</string>
+  <string name="jellyfin_connect_message">mpvmx のハードウェアデコードでライブラリを再生できます。トランスコードは不要です。</string>
   <string name="jellyfin_empty_folder_message">このフォルダーにはまだメディアがありません。</string>
   <string name="jellyfin_no_results_message">「%1$s」に一致する結果はありません。別のタイトルやカテゴリーをお試しください。</string>
   <string name="jellyfin_filter_all">すべて</string>
@@ -2902,7 +2902,7 @@
   <string name="motion_status_unsupported_build">FongMi ビルドのみ対応</string>
   <string name="motion_status_unsupported_device">Vulkan 1.3（Android 13 以降）が必要です</string>
   <string name="motion_status_needs_renderer">GPU Next + Vulkan が必要です</string>
-  <string name="motion_status_unsupported_libmpv">この mpv ビルドには含まれていません。mpvRx を更新してください。</string>
+  <string name="motion_status_unsupported_libmpv">この mpv ビルドには含まれていません。mpvmx を更新してください。</string>
   <string name="motion_status_config_owned">mpv.conf で設定されています</string>
   <string name="motion_status_renderer_restart">反映するには動画を開き直してください</string>
   <string name="motion_status_needs_display_sync">mpv.conf の video-sync を display-* に設定してください</string>
@@ -2953,7 +2953,7 @@
   <string name="lyrics_editor_title">歌詞を編集</string>
   <string name="lyrics_sync_timing">タイミングを同期</string>
   <string name="lyrics_editor_instructions">行を編集して選択し、曲を再生しながら「時刻を設定」をタップしてください。時刻を設定すると、次の行に進みます。</string>
-  <string name="lyrics_editor_storage">MpvRX 内にのみ保存されます。音声ファイルは変更されません。</string>
+  <string name="lyrics_editor_storage">mpvmx 内にのみ保存されます。音声ファイルは変更されません。</string>
   <string name="lyrics_editor_line">%1$d 行目</string>
   <string name="lyrics_editor_line_options">歌詞の %1$d 行目のオプション</string>
   <string name="lyrics_editor_untimed">--:--.---</string>
