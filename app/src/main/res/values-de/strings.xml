@@ -942,31 +942,6 @@ Bitte starten Sie die App neu, damit alle Änderungen wirksam werden.</string>
   <string name="pref_section_support">Unterstützung</string>
   <string name="pref_section_updates">Aktualisierungen</string>
   <string name="pref_section_system">System</string>
-  <string name="pref_hall_of_fame_title">Ruhmeshalle</string>
-  <string name="pref_hall_of_fame_summary">Entwickler, Mitwirkende und Community</string>
-  <string name="hall_of_fame_original_developer">Ursprünglicher mpvEx-Entwickler</string>
-  <string name="hall_of_fame_maintainer">mpvRx-Betreuer</string>
-  <string name="hall_of_fame_featured_contributors">Besonders gewürdigte Mitwirkende</string>
-  <string name="hall_of_fame_active_title">Aktive Mitwirkende</string>
-  <string name="hall_of_fame_active_period">Commits der letzten 90 Tage</string>
-  <string name="hall_of_fame_feedback_title">Problemmelder und Tester</string>
-  <string name="hall_of_fame_feedback_summary">Problemmeldungen und Community-Feedback</string>
-  <string name="hall_of_fame_all_title">Alle Mitwirkenden</string>
-  <string name="hall_of_fame_all_period">Über die gesamte Projektgeschichte</string>
-  <string name="hall_of_fame_view_profile">%1$s auf GitHub ansehen</string>
-  <string name="hall_of_fame_view_github">Auf GitHub ansehen</string>
-  <plurals name="hall_of_fame_commit_count">
-    <item quantity="one">%1$d Commit</item>
-    <item quantity="other">%1$d Commits</item>
-  </plurals>
-  <plurals name="hall_of_fame_issue_count">
-    <item quantity="one">%1$d gemeldetes Problem</item>
-    <item quantity="other">%1$d gemeldete Probleme</item>
-  </plurals>
-  <plurals name="hall_of_fame_feedback_count">
-    <item quantity="one">%1$d Feedback-Kommentar</item>
-    <item quantity="other">%1$d Feedback-Kommentare</item>
-  </plurals>
   <string name="contributors_loading">Mitwirkende werden geladen...</string>
   <string name="contributors_load_error">Mitwirkende konnten nicht geladen werden</string>
   <string name="contributors_empty">Keine Mitwirkenden gefunden.</string>
@@ -2424,13 +2399,6 @@ Bitte starten Sie die App neu, damit alle Änderungen wirksam werden.</string>
   <string name="folder_blacklist_audio">Audio</string>
   <string name="subtitle_source_search_hint">Untertitelquellen suchen</string>
   <string name="subtitle_sources_load_error">Untertitelquellen konnten nicht geladen werden</string>
-  <string name="hall_of_fame_subtitle">Unsere wichtigsten Mitwirkenden würdigen</string>
-  <string name="hall_of_fame_featured_subtitle">Großartige Menschen, die dieses Projekt verbessern</string>
-  <string name="hall_of_fame_view_all">Alle anzeigen</string>
-  <string name="hall_of_fame_contributor_badge">Mitwirkende</string>
-  <string name="hall_of_fame_tester_badge">Testende</string>
-  <string name="hall_of_fame_show_section">Anzeigen</string>
-  <string name="hall_of_fame_hide_section">Ausblenden</string>
   <string name="media_widget_name">mpvmx-Wiedergabe</string>
   <string name="media_widget_description">Audio- und Videowiedergabe steuern</string>
   <string name="media_widget_pill_name">mpvmx-Musikleiste</string>

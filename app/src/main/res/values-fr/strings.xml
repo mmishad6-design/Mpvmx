@@ -942,31 +942,6 @@ Veuillez redémarrer l’application pour appliquer toutes les modifications.</s
   <string name="pref_section_support">Assistance</string>
   <string name="pref_section_updates">Mises à jour</string>
   <string name="pref_section_system">Système</string>
-  <string name="pref_hall_of_fame_title">Tableau d\'honneur</string>
-  <string name="pref_hall_of_fame_summary">Créateurs, contributeurs et communauté</string>
-  <string name="hall_of_fame_original_developer">Développeur original de mpvEx</string>
-  <string name="hall_of_fame_maintainer">Responsable de mpvRx</string>
-  <string name="hall_of_fame_featured_contributors">Contributeurs à l\'honneur</string>
-  <string name="hall_of_fame_active_title">Contributeurs actifs</string>
-  <string name="hall_of_fame_active_period">Commits des 90 derniers jours</string>
-  <string name="hall_of_fame_feedback_title">Signalements et tests</string>
-  <string name="hall_of_fame_feedback_summary">Rapports de problèmes et retours de la communauté</string>
-  <string name="hall_of_fame_all_title">Tous les contributeurs</string>
-  <string name="hall_of_fame_all_period">Depuis le début du projet</string>
-  <string name="hall_of_fame_view_profile">Voir %1$s sur GitHub</string>
-  <string name="hall_of_fame_view_github">Voir sur GitHub</string>
-  <plurals name="hall_of_fame_commit_count">
-    <item quantity="one">%1$d révision</item>
-    <item quantity="other">%1$d révisions</item>
-  </plurals>
-  <plurals name="hall_of_fame_issue_count">
-    <item quantity="one">%1$d problème signalé</item>
-    <item quantity="other">%1$d problèmes signalés</item>
-  </plurals>
-  <plurals name="hall_of_fame_feedback_count">
-    <item quantity="one">%1$d commentaire</item>
-    <item quantity="other">%1$d commentaires</item>
-  </plurals>
   <string name="contributors_loading">Chargement des contributeurs...</string>
   <string name="contributors_load_error">Impossible de charger les contributeurs</string>
   <string name="contributors_empty">Aucun contributeur trouvé.</string>
@@ -2424,13 +2399,6 @@ Veuillez redémarrer l’application pour appliquer toutes les modifications.</s
   <string name="folder_blacklist_audio">Audio</string>
   <string name="subtitle_source_search_hint">Rechercher des sources de sous-titres</string>
   <string name="subtitle_sources_load_error">Impossible de charger les sources de sous-titres</string>
-  <string name="hall_of_fame_subtitle">À l’honneur, nos principaux contributeurs</string>
-  <string name="hall_of_fame_featured_subtitle">Des personnes formidables qui améliorent ce projet</string>
-  <string name="hall_of_fame_view_all">Tout voir</string>
-  <string name="hall_of_fame_contributor_badge">Contributeur</string>
-  <string name="hall_of_fame_tester_badge">Testeur</string>
-  <string name="hall_of_fame_show_section">Afficher</string>
-  <string name="hall_of_fame_hide_section">Masquer</string>
   <string name="media_widget_name">Lecture mpvmx</string>
   <string name="media_widget_description">Contrôler la lecture audio et vidéo</string>
   <string name="media_widget_pill_name">Barre musicale mpvmx</string>

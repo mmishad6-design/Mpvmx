@@ -942,28 +942,6 @@
   <string name="pref_section_support">支持</string>
   <string name="pref_section_updates">更新</string>
   <string name="pref_section_system">系统</string>
-  <string name="pref_hall_of_fame_title">荣誉堂</string>
-  <string name="pref_hall_of_fame_summary">创作者、贡献者与社区</string>
-  <string name="hall_of_fame_original_developer">mpvEx 原始开发者</string>
-  <string name="hall_of_fame_maintainer">mpvRx 维护者</string>
-  <string name="hall_of_fame_featured_contributors">特别贡献者</string>
-  <string name="hall_of_fame_active_title">活跃贡献者</string>
-  <string name="hall_of_fame_active_period">最近 90 天的提交</string>
-  <string name="hall_of_fame_feedback_title">问题报告者与测试者</string>
-  <string name="hall_of_fame_feedback_summary">问题报告与社区反馈</string>
-  <string name="hall_of_fame_all_title">所有贡献者</string>
-  <string name="hall_of_fame_all_period">项目整个历史中的贡献</string>
-  <string name="hall_of_fame_view_profile">在 GitHub 上查看 %1$s</string>
-  <string name="hall_of_fame_view_github">在 GitHub 上查看</string>
-  <plurals name="hall_of_fame_commit_count">
-    <item quantity="other">%1$d 次提交</item>
-  </plurals>
-  <plurals name="hall_of_fame_issue_count">
-    <item quantity="other">%1$d 个问题报告</item>
-  </plurals>
-  <plurals name="hall_of_fame_feedback_count">
-    <item quantity="other">%1$d 条反馈评论</item>
-  </plurals>
   <string name="contributors_loading">正在加载贡献者...</string>
   <string name="contributors_load_error">无法加载贡献者</string>
   <string name="contributors_empty">未找到贡献者。</string>
@@ -2417,13 +2395,6 @@
   <string name="folder_blacklist_audio">音频</string>
   <string name="subtitle_source_search_hint">搜索字幕来源</string>
   <string name="subtitle_sources_load_error">无法加载字幕来源</string>
-  <string name="hall_of_fame_subtitle">致敬杰出贡献者</string>
-  <string name="hall_of_fame_featured_subtitle">让这个项目变得更好的优秀伙伴</string>
-  <string name="hall_of_fame_view_all">查看全部</string>
-  <string name="hall_of_fame_contributor_badge">贡献者</string>
-  <string name="hall_of_fame_tester_badge">测试者</string>
-  <string name="hall_of_fame_show_section">显示</string>
-  <string name="hall_of_fame_hide_section">隐藏</string>
   <string name="media_widget_name">mpvmx 播放</string>
   <string name="media_widget_description">控制音频和视频播放</string>
   <string name="media_widget_pill_name">mpvmx 音乐胶囊</string>

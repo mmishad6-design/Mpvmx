@@ -1002,37 +1002,6 @@
   <string name="pref_section_support">Підтримка</string>
   <string name="pref_section_updates">Оновлення</string>
   <string name="pref_section_system">Система</string>
-  <string name="pref_hall_of_fame_title">Зала слави</string>
-  <string name="pref_hall_of_fame_summary">Автори, учасники розробки та спільнота</string>
-  <string name="hall_of_fame_original_developer">Оригінальний розробник mpvEx</string>
-  <string name="hall_of_fame_maintainer">Супровідник mpvRx</string>
-  <string name="hall_of_fame_featured_contributors">Визначні учасники</string>
-  <string name="hall_of_fame_active_title">Активні учасники</string>
-  <string name="hall_of_fame_active_period">Коміти за останні 90 днів</string>
-  <string name="hall_of_fame_feedback_title">Тестувальники та автори звітів</string>
-  <string name="hall_of_fame_feedback_summary">Звіти про помилки та відгуки спільноти</string>
-  <string name="hall_of_fame_all_title">Усі учасники</string>
-  <string name="hall_of_fame_all_period">За всю історію проєкту</string>
-  <string name="hall_of_fame_view_profile">Переглянути %1$s на GitHub</string>
-  <string name="hall_of_fame_view_github">Переглянути на GitHub</string>
-  <plurals name="hall_of_fame_commit_count">
-    <item quantity="one">%1$d коміт</item>
-    <item quantity="few">%1$d коміти</item>
-    <item quantity="many">%1$d комітів</item>
-    <item quantity="other">%1$d комітів</item>
-  </plurals>
-  <plurals name="hall_of_fame_issue_count">
-    <item quantity="one">%1$d повідомлення про проблему</item>
-    <item quantity="few">%1$d повідомлення про проблеми</item>
-    <item quantity="many">%1$d повідомлень про проблеми</item>
-    <item quantity="other">%1$d повідомлень про проблеми</item>
-  </plurals>
-  <plurals name="hall_of_fame_feedback_count">
-    <item quantity="one">%1$d звіт</item>
-    <item quantity="few">%1$d звіти</item>
-    <item quantity="many">%1$d звітів</item>
-    <item quantity="other">%1$d звітів</item>
-  </plurals>
   <string name="contributors_loading">Завантаження списку учасників…</string>
   <string name="contributors_load_error">Не вдалося завантажити учасників</string>
   <string name="contributors_empty">Учасників не знайдено.</string>
@@ -2430,13 +2399,6 @@
   <string name="pref_appearance_category_liquid_glass">Рідке скло</string>
   <string name="pref_subtitles_secondary_pinch_zoom">Масштабувати вторинні субтитри жестом</string>
   <string name="pref_subtitles_secondary_pinch_zoom_summary">Під час масштабування основних субтитрів жестом також масштабувати вторинні</string>
-  <string name="hall_of_fame_subtitle">Відзначаємо провідних учасників</string>
-  <string name="hall_of_fame_featured_subtitle">Чудові люди, які роблять цей проєкт кращим</string>
-  <string name="hall_of_fame_view_all">Показати всіх</string>
-  <string name="hall_of_fame_contributor_badge">Учасник</string>
-  <string name="hall_of_fame_tester_badge">Тестувальник</string>
-  <string name="hall_of_fame_show_section">Показати</string>
-  <string name="hall_of_fame_hide_section">Приховати</string>
   <string name="media_widget_pill_name">Музична панель mpvmx</string>
   <string name="media_widget_pill_description">Компактне керування відтворенням музики</string>
   <string name="playlist_open_action">Відкрити список відтворення</string>
