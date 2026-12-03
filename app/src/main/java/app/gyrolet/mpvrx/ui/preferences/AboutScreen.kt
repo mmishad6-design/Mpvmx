@@ -80,6 +80,7 @@ import app.gyrolet.mpvrx.ui.update.UpdateViewModel
 import app.gyrolet.mpvrx.ui.utils.LocalBackStack
 import app.gyrolet.mpvrx.ui.utils.navigateTo
 import app.gyrolet.mpvrx.ui.utils.popSafely
+import app.gyrolet.mpvrx.utils.ShareUtils
 import app.gyrolet.mpvrx.utils.clipboard.SafeClipboard
 import java.util.Locale
 import kotlinx.serialization.Serializable
@@ -325,13 +326,30 @@ object AboutScreen : Screen {
                   context.startActivity(Intent(Intent.ACTION_VIEW, privacyPolicyUrl.toUri()))
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
-                shape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomEnd = 24.dp, bottomStart = 24.dp),
+                shape = RoundedCornerShape(6.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = cs.primary, contentColor = cs.onPrimary),
               ) {
                 Icon(Icons.RoundedFilled.Security, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                   text = stringResource(R.string.ui_privacy_policy),
+                  style = MaterialTheme.typography.titleMedium,
+                  fontWeight = FontWeight.SemiBold,
+                )
+              }
+
+              Spacer(modifier = Modifier.height(app.gyrolet.mpvrx.ui.theme.AppConnectedShapeTokens.spacing))
+
+              Button(
+                onClick = { ShareUtils.shareApp(context) },
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                shape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomEnd = 24.dp, bottomStart = 24.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = cs.primary, contentColor = cs.onPrimary),
+              ) {
+                Icon(Icons.RoundedFilled.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                  text = stringResource(R.string.share_mpvmx),
                   style = MaterialTheme.typography.titleMedium,
                   fontWeight = FontWeight.SemiBold,
                 )

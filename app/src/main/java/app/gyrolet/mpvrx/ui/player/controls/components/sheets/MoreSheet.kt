@@ -80,6 +80,7 @@ fun MoreSheet(
   anime4KEnabled: Boolean = true,
   isWatchLater: Boolean = false,
   onToggleWatchLater: (() -> Unit)? = null,
+  onShareNowPlaying: (() -> Unit)? = null,
   modifier: Modifier = Modifier,
 ) {
   val advancedPreferences = koinInject<AdvancedPreferences>()
@@ -179,6 +180,22 @@ fun MoreSheet(
                         LocalContentColor.current
                       },
                   )
+                }
+              }
+            }
+          }
+          if (onShareNowPlaying != null) {
+            TextButton(onClick = onShareNowPlaying) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
+              ) {
+                Icon(
+                  imageVector = Icons.RoundedFilled.Share,
+                  contentDescription = stringResource(R.string.share_now_playing),
+                )
+                if (showActionLabels) {
+                  Text(text = stringResource(R.string.generic_share))
                 }
               }
             }
