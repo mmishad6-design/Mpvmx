@@ -1,9 +1,9 @@
 ---
 title: Custom command bridge
-description: Call native mpvRx UI, seek, keyboard, and HTTP actions from Lua or JavaScript.
+description: Call native mpvmx UI, seek, keyboard, and HTTP actions from Lua or JavaScript.
 ---
 
-Scripts call native mpvRx actions by writing non-empty strings to `user-data/mpvrx/*`. Command names and enumerated values are case-sensitive.
+Scripts call native mpvmx actions by writing non-empty strings to `user-data/mpvrx/*`. Command names and enumerated values are case-sensitive.
 
 ## Commands
 
@@ -39,24 +39,24 @@ Scripts call native mpvRx actions by writing non-empty strings to `user-data/mpv
   <Tab title="Lua">
 
 ```lua
-local function mpvrx(command, value)
+local function mpvmx(command, value)
     mp.set_property("user-data/mpvrx/" .. command, tostring(value))
 end
 
-mpvrx("show_panel", "video_filters")
-mpvrx("seek_by_with_text", "30|Forward 30 seconds")
+mpvmx("show_panel", "video_filters")
+mpvmx("seek_by_with_text", "30|Forward 30 seconds")
 ```
 
   </Tab>
   <Tab title="JavaScript">
 
 ```javascript
-function mpvrx(command, value) {
+function mpvmx(command, value) {
     mp.set_property("user-data/mpvrx/" + command, String(value));
 }
 
-mpvrx("show_panel", "video_filters");
-mpvrx("seek_by_with_text", "30|Forward 30 seconds");
+mpvmx("show_panel", "video_filters");
+mpvmx("seek_by_with_text", "30|Forward 30 seconds");
 ```
 
   </Tab>
@@ -91,4 +91,4 @@ The response contains `id`, `status`, `body`, `headers`, and optional `error`. U
 - Only HTTP and HTTPS URLs are accepted.
 - Bridge failures use status `0` and a descriptive error.
 
-For complete Lua and JavaScript request/observer examples, see the [full scripting reference on GitHub](https://github.com/Riteshp2001/mpvRx/blob/master/MPVRX_CUSTOM_COMMANDS.md).
+For complete Lua and JavaScript request/observer examples, see the [full scripting reference on GitHub](https://github.com/mmishad6-design/Mpvmx/blob/main/MPVRX_CUSTOM_COMMANDS.md).

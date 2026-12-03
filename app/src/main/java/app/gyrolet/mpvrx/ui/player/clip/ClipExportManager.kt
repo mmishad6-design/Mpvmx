@@ -277,7 +277,7 @@ object ClipExportManager {
         ?.substringBeforeLast('.')
         ?.sanitizeFileName()
         ?.takeIf { it.isNotBlank() }
-        ?: "MPVRX"
+        ?: "MPVMX"
     val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
     return "${base}_clip_$stamp.mp4"
   }
@@ -293,7 +293,7 @@ object ClipExportManager {
         ContentValues().apply {
           put(MediaStore.Video.Media.DISPLAY_NAME, displayName)
           put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-          put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/mpvRx/Clips")
+          put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/mpvmx/Clips")
           put(MediaStore.Video.Media.IS_PENDING, 1)
         }
       val uri =
@@ -321,8 +321,8 @@ object ClipExportManager {
     // storage access, fall back to the app's external Movies directory rather than losing output.
     val publicResult =
       runCatching {
-        val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "mpvRx/Clips")
-        check(directory.exists() || directory.mkdirs()) { "Unable to create Movies/mpvRx/Clips" }
+        val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "mpvmx/Clips")
+        check(directory.exists() || directory.mkdirs()) { "Unable to create Movies/mpvmx/Clips" }
         val target = uniqueFile(directory, displayName)
         source.copyTo(target)
         source.delete()

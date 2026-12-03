@@ -1,9 +1,9 @@
 ---
 title: Lua and JavaScript scripting
-description: Load mpv scripts in mpvRx, organize modules, and create custom player buttons.
+description: Load mpv scripts in mpvmx, organize modules, and create custom player buttons.
 ---
 
-mpvRx loads standard mpv Lua (`.lua`) and JavaScript (`.js`) scripts from the selected configuration folder. JavaScript runs through mpv's runtime, so ES5-compatible syntax is the safest choice.
+mpvmx loads standard mpv Lua (`.lua`) and JavaScript (`.js`) scripts from the selected configuration folder. JavaScript runs through mpv's runtime, so ES5-compatible syntax is the safest choice.
 
 ## Script layout
 
@@ -22,7 +22,7 @@ mpvRx loads standard mpv Lua (`.lua`) and JavaScript (`.js`) scripts from the se
 
 </FileTree>
 
-mpvRx prefers `scripts/` and also supports compatible scripts found at the config root. Lua modules under `script-modules/` are synchronized recursively so scripts can call `require()`.
+mpvmx prefers `scripts/` and also supports compatible scripts found at the config root. Lua modules under `script-modules/` are synchronized recursively so scripts can call `require()`.
 
 <Steps>
   <Step title="Enable scripting">
@@ -64,7 +64,7 @@ mp.register_event("file-loaded", function() {
 
 ## Custom buttons
 
-The Custom Button editor accepts a title, required tap action, optional long-press action, optional startup action, and a Lua or JavaScript language choice. Paste only the action body. mpvRx generates and loads `custombuttons.lua` or `custombuttons.js` and handles script-message registration.
+The Custom Button editor accepts a title, required tap action, optional long-press action, optional startup action, and a Lua or JavaScript language choice. Paste only the action body. mpvmx generates and loads `custombuttons.lua` or `custombuttons.js` and handles script-message registration.
 
 Generated button instances contain internal lifecycle guards. Do not call `is_active_instance()` or `isActiveInstance()` from normal scripts.
 

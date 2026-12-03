@@ -32,7 +32,7 @@
   <string name="pref_liquid_glass_in_hdr_warning_message">液态玻璃需要通过 TextureView 绘制视频。Android 会将以这种方式绘制的 HDR 视频转换为 SDR，因此 HDR 输出会失去额外的亮度和对比度，播放时也可能更耗电。随时关闭此选项即可恢复真正的 HDR。</string>
   <string name="pref_liquid_glass_in_hdr_warning_confirm">仍然启用</string>
   <string name="pref_appearance_system_font_title">使用系统字体</string>
-  <string name="pref_appearance_system_font_summary">在整个 mpvRx 中使用 Android 系统字体，而不是 Google Sans</string>
+  <string name="pref_appearance_system_font_summary">在整个 mpvmx 中使用 Android 系统字体，而不是 Google Sans</string>
   <string name="pref_appearance_app_font_title">应用字体</string>
   <string name="pref_appearance_app_font_summary">当前：%1$s</string>
   <string name="pref_appearance_app_font_summary_search">选择内置字体、Android 系统字体或可下载的 Google Font</string>
@@ -52,7 +52,7 @@
   <string name="pref_appearance_ui_scale_title">应用界面缩放</string>
   <string name="pref_appearance_ui_scale_summary">将应用界面缩放为 %1$d%%。重启应用以应用更改。</string>
   <string name="pref_appearance_ui_scale_restart_title">需要重启</string>
-  <string name="pref_appearance_ui_scale_restart_message">重启 mpvRx 以应用新的 %1$d%% 应用界面缩放。</string>
+  <string name="pref_appearance_ui_scale_restart_message">重启 mpvmx 以应用新的 %1$d%% 应用界面缩放。</string>
   <string name="pref_appearance_ui_scale_restart_now">立即重启</string>
   <string name="pref_appearance_unlimited_name_lines_title">显示完整名称</string>
   <string name="pref_appearance_unlimited_name_lines_summary">完整显示文件夹和视频名称，不截断</string>
@@ -332,7 +332,7 @@
   <string name="pref_app_language_title">语言</string>
   <string name="pref_app_language_system_default">跟随系统</string>
   <string name="pref_app_language_restart_title">需要重启</string>
-  <string name="pref_app_language_restart_message">重启 mpvRx 以应用新语言。</string>
+  <string name="pref_app_language_restart_message">重启 mpvmx 以应用新语言。</string>
   <string name="pref_app_language_restart_now">立即重启</string>
   <string name="pref_advanced_mpv_conf_storage_location">选择配置存储位置</string>
   <string name="pref_advanced_mpv_conf">编辑 mpv.conf</string>
@@ -534,7 +534,7 @@
   <string name="notification_chapter_counter">第 %1$d 章，共 %2$d 章</string>
   <string name="notification_playback_progress">已播放 %1$s - 剩余 %2$s</string>
   <string name="notification_permission_denied">后台播放控制需要通知权限。</string>
-  <string name="notification_permission_disabled">mpvRx 的通知已禁用。请启用通知以显示播放控制。</string>
+  <string name="notification_permission_disabled">mpvmx 的通知已禁用。请启用通知以显示播放控制。</string>
   <string name="notification_disabled_in_advanced_settings">请在高级设置中启用通知以使用后台播放。</string>
   <string name="pref_advanced_notification_style">通知样式</string>
   <!-- Media Info Activity -->
@@ -942,28 +942,6 @@
   <string name="pref_section_support">支持</string>
   <string name="pref_section_updates">更新</string>
   <string name="pref_section_system">系统</string>
-  <string name="pref_hall_of_fame_title">荣誉堂</string>
-  <string name="pref_hall_of_fame_summary">创作者、贡献者与社区</string>
-  <string name="hall_of_fame_original_developer">mpvEx 原始开发者</string>
-  <string name="hall_of_fame_maintainer">mpvRx 维护者</string>
-  <string name="hall_of_fame_featured_contributors">特别贡献者</string>
-  <string name="hall_of_fame_active_title">活跃贡献者</string>
-  <string name="hall_of_fame_active_period">最近 90 天的提交</string>
-  <string name="hall_of_fame_feedback_title">问题报告者与测试者</string>
-  <string name="hall_of_fame_feedback_summary">问题报告与社区反馈</string>
-  <string name="hall_of_fame_all_title">所有贡献者</string>
-  <string name="hall_of_fame_all_period">项目整个历史中的贡献</string>
-  <string name="hall_of_fame_view_profile">在 GitHub 上查看 %1$s</string>
-  <string name="hall_of_fame_view_github">在 GitHub 上查看</string>
-  <plurals name="hall_of_fame_commit_count">
-    <item quantity="other">%1$d 次提交</item>
-  </plurals>
-  <plurals name="hall_of_fame_issue_count">
-    <item quantity="other">%1$d 个问题报告</item>
-  </plurals>
-  <plurals name="hall_of_fame_feedback_count">
-    <item quantity="other">%1$d 条反馈评论</item>
-  </plurals>
   <string name="contributors_loading">正在加载贡献者...</string>
   <string name="contributors_load_error">无法加载贡献者</string>
   <string name="contributors_empty">未找到贡献者。</string>
@@ -1305,15 +1283,15 @@
   <string name="ui_playlist_created_successfully">播放列表创建成功</string>
   <string name="ui_why_do_i_see_this">为什么会看到这个？</string>
   <string name="ui_why_this_permission_is_needed">为什么需要此权限</string>
-  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">mpvRx 需要访问您的视频文件，才能提供媒体播放器的核心功能。</string>
+  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">mpvmx 需要访问您的视频文件，才能提供媒体播放器的核心功能。</string>
   <string name="ui_the_permission_is_used_exclusively_for">此权限仅用于：</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• 查找并显示您的视频文件
 • 播放媒体内容
 • 加载字幕文件</string>
-  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">mpvRx 一直需要存储访问权限，因为这是查找设备上所有媒体和字幕文件所必需的，包括系统不支持的文件。</string>
+  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">mpvmx 一直需要存储访问权限，因为这是查找设备上所有媒体和字幕文件所必需的，包括系统不支持的文件。</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">但是，由于安全政策发生变化，面向 Android 11 及更高版本构建的应用现在需要额外权限才能继续进行相同访问。</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">请注意，此权限仅用于自动发现设备上的媒体/字幕文件，并不会让我们以任何方式访问其他应用存储的私人数据文件。</string>
-  <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">mpvRx 是一个开源项目。您可以访问我们的 GitHub 仓库查看源代码并验证权限的使用方式：</string>
+  <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">mpvmx 是一个开源项目。您可以访问我们的 GitHub 仓库查看源代码并验证权限的使用方式：</string>
   <string name="ui_be_rest_assured_your_privacy_is_our_utmost_priority_and_we_neith">请放心，您的隐私是我们的首要任务。我们不会出于其他目的访问您的文件，也不会将其传输或存储到服务器；文件会安全地保留在您的设备上。</string>
   <string name="ui_app_permissions">应用权限</string>
   <string name="ui_permissions_setup_subtitle">配置权限以启用核心功能和媒体播放。</string>
@@ -1391,19 +1369,17 @@
   <string name="ui_pan_zoom">平移与缩放</string>
   <string name="ui_decrease_zoom">缩小</string>
   <string name="ui_increase_zoom">放大</string>
-  <string name="ui_by_ritesh_pandit">作者：Ritesh Pandit</string>
   <string name="ui_github">GitHub</string>
   <string name="ui_privacy_policy">隐私政策</string>
   <string name="ui_device_info">设备信息</string>
   <string name="ui_buy_me_a_coffee">请我喝咖啡</string>
-  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">如果您喜欢 mpvRx，请考虑支持其开发。每一份支持都有帮助！</string>
+  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">如果您喜欢 mpvmx，请考虑支持其开发。每一份支持都有帮助！</string>
   <string name="ui_upi_id">UPI ID</string>
-  <string name="ui_panditritesh2001_okhdfcbank">panditritesh2001@okhdfcbank</string>
   <string name="ui_send_love">送出支持</string>
   <string name="ui_auto_check_for_updates">自动检查更新</string>
   <string name="ui_check_on_startup">启动时检查</string>
   <string name="ui_check_for_updates_now">立即检查更新</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpvrx">mpvRx 使用的核心开源依赖项。</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpvrx">mpvmx 使用的核心开源依赖项。</string>
   <string name="ui_copy_upi_id">复制 UPI ID</string>
   <string name="ui_already_using_latest_version">已是最新版本</string>
   <string name="ui_no_upi_app_found">未找到 UPI 应用</string>
@@ -1856,7 +1832,7 @@
   <string name="seerr_status_requested">已请求</string>
   <string name="seerr_approve">批准</string>
   <string name="seerr_decline">拒绝</string>
-  <string name="seerr_play_in_jellyfin">在 mpvRx 中播放</string>
+  <string name="seerr_play_in_jellyfin">在 mpvmx 中播放</string>
   <string name="seerr_search_placeholder">在 Seerr 中搜索电影、剧集…</string>
   <string name="ui_release_channel">发布渠道</string>
   <string name="ui_install_stable">安装稳定版</string>
@@ -1908,7 +1884,7 @@
   <string name="storage_permission_needed_desc">授予存储访问权限以浏览和播放媒体。</string>
   <string name="storage_permission_grant">授予访问权限</string>
   <string name="pref_player_web_stream_links_title">打开流媒体网站链接</string>
-  <string name="pref_player_web_stream_links_summary">为支持的流媒体网站链接和以文本分享的链接提供 mpvRx 选项。禁用后仍可打开媒体文件和直接媒体链接。</string>
+  <string name="pref_player_web_stream_links_summary">为支持的流媒体网站链接和以文本分享的链接提供 mpvmx 选项。禁用后仍可打开媒体文件和直接媒体链接。</string>
 
   <string name="btn_label_scopes">示波器</string>
   <string name="scopes_title">示波器</string>
@@ -2299,7 +2275,7 @@
   <string name="oss_anime4k_description">用于动画视频的实时放大和修复着色器。</string>
   <string name="oss_hdr_toys_description">HDR 色调映射、色域映射和传递函数着色器。</string>
   <string name="pref_auto_backup_title">自动备份设置</string>
-  <string name="pref_auto_backup_summary">mpvRx 进入后台时将已更改的设置保存到 Configuration/Backup，并保留最近七份备份。</string>
+  <string name="pref_auto_backup_summary">mpvmx 进入后台时将已更改的设置保存到 Configuration/Backup，并保留最近七份备份。</string>
   <string name="pref_auto_backup_select_folder">请先选择配置文件夹</string>
   <string name="pref_auto_backup_last_backup">上次备份：%1$s</string>
   <string name="watch_stats_title">观看统计</string>
@@ -2314,10 +2290,10 @@
   <string name="watch_stats_reset_confirm">重置所有播放统计？历史记录、观看状态和播放列表将保留。</string>
   <string name="pref_debug_log_size_title">日志大小限制</string>
   <string name="pref_debug_log_size_summary">日志查看器和共享诊断最多保留 %1$d MB。</string>
-  <string name="onboarding_configuration_title">设置 mpvRx 存储</string>
+  <string name="onboarding_configuration_title">设置 mpvmx 存储</string>
   <string name="onboarding_configuration_desc">选择用于设置、备份、脚本、字幕和下载的配置文件夹。</string>
   <string name="onboarding_configuration_card_title">配置文件夹</string>
-  <string name="onboarding_configuration_card_desc">选择 mpvRx 配置文件夹。根目录或 Backup 中的设置会自动恢复。</string>
+  <string name="onboarding_configuration_card_desc">选择 mpvmx 配置文件夹。根目录或 Backup 中的设置会自动恢复。</string>
   <string name="onboarding_configuration_restoring">正在检查设置备份…</string>
   <string name="onboarding_configuration_no_backup">文件夹已配置。下载将使用 Configuration/Downloads。</string>
   <string name="onboarding_configuration_restored">已从 %1$s 恢复设置。下载将使用 Configuration/Downloads。</string>
@@ -2417,16 +2393,9 @@
   <string name="folder_blacklist_audio">音频</string>
   <string name="subtitle_source_search_hint">搜索字幕来源</string>
   <string name="subtitle_sources_load_error">无法加载字幕来源</string>
-  <string name="hall_of_fame_subtitle">致敬杰出贡献者</string>
-  <string name="hall_of_fame_featured_subtitle">让这个项目变得更好的优秀伙伴</string>
-  <string name="hall_of_fame_view_all">查看全部</string>
-  <string name="hall_of_fame_contributor_badge">贡献者</string>
-  <string name="hall_of_fame_tester_badge">测试者</string>
-  <string name="hall_of_fame_show_section">显示</string>
-  <string name="hall_of_fame_hide_section">隐藏</string>
-  <string name="media_widget_name">mpvRx 播放</string>
+  <string name="media_widget_name">mpvmx 播放</string>
   <string name="media_widget_description">控制音频和视频播放</string>
-  <string name="media_widget_pill_name">mpvRx 音乐胶囊</string>
+  <string name="media_widget_pill_name">mpvmx 音乐胶囊</string>
   <string name="media_widget_pill_description">小巧的音乐播放控件</string>
   <string name="media_widget_empty">未在播放</string>
   <string name="media_widget_audio">音频</string>
@@ -2698,13 +2667,13 @@
   <string name="update_checking_download">正在检查已下载的 APK…</string>
   <string name="update_check_failed">无法检查更新。请检查网络连接或稍后重试。</string>
   <string name="update_auto_install">自动下载并安装</string>
-  <string name="update_auto_install_summary">通过不限流量的网络下载，并在 mpvRx 闲置时安装。Android 可能会要求确认。</string>
+  <string name="update_auto_install_summary">通过不限流量的网络下载，并在 mpvmx 闲置时安装。Android 可能会要求确认。</string>
   <string name="update_download_and_install">下载并安装</string>
   <string name="update_background_downloading">正在下载应用更新…</string>
   <string name="update_installing">正在安装更新…</string>
   <string name="update_approval_required">Android 需要您确认才能完成安装。请点按“确认安装”。</string>
   <string name="update_confirm_install">确认安装</string>
-  <string name="update_install_complete">更新已安装。点按以打开 mpvRx。</string>
+  <string name="update_install_complete">更新已安装。点按以打开 mpvmx。</string>
   <string name="update_download_waiting">正在等待网络或重试下载…</string>
   <string name="pref_appearance_thumbnail_generator_title">缩略图生成方式</string>
   <string name="pref_thumbnail_generator_native">直接提取</string>
@@ -2735,7 +2704,7 @@
   <string name="jellyfin_open_trailer_error">没有可打开预告片的应用。</string>
   <string name="no_app_for_action">此设备上没有可以打开此项的应用。</string>
   <string name="tv_picker_file_exists">已存在同名文件。</string>
-  <string name="tv_picker_no_access">mpvRx 无法访问此位置。</string>
+  <string name="tv_picker_no_access">mpvmx 无法访问此位置。</string>
   <string name="jellyfin_libraries">媒体库</string>
   <string name="jellyfin_continue_watching">继续观看</string>
   <string name="jellyfin_latest_movies">最新电影</string>
@@ -2743,7 +2712,7 @@
   <string name="jellyfin_top_picks">为你精选</string>
   <string name="jellyfin_top_picks_subtitle">你服务器上的热门内容</string>
   <string name="jellyfin_music_subtitle">专辑和曲目</string>
-  <string name="jellyfin_connect_message">使用 mpvRx 硬件解码播放你的媒体库，无需转码。</string>
+  <string name="jellyfin_connect_message">使用 mpvmx 硬件解码播放你的媒体库，无需转码。</string>
   <string name="jellyfin_empty_folder_message">此文件夹中还没有媒体。</string>
   <string name="jellyfin_no_results_message">没有与“%1$s”匹配的结果。请尝试其他标题或类别。</string>
   <string name="jellyfin_filter_all">全部</string>
@@ -2903,7 +2872,7 @@
   <string name="motion_status_unsupported_build">仅支持 FongMi 版本</string>
   <string name="motion_status_unsupported_device">需要 Vulkan 1.3（Android 13+）</string>
   <string name="motion_status_needs_renderer">需要 GPU Next + Vulkan</string>
-  <string name="motion_status_unsupported_libmpv">此 mpv 版本不支持。请更新 mpvRx。</string>
+  <string name="motion_status_unsupported_libmpv">此 mpv 版本不支持。请更新 mpvmx。</string>
   <string name="motion_status_config_owned">由 mpv.conf 设置</string>
   <string name="motion_status_renderer_restart">重新打开视频以应用</string>
   <string name="motion_status_needs_display_sync">mpv.conf 中的 video-sync 必须为 display-*</string>
@@ -2954,7 +2923,7 @@
   <string name="lyrics_editor_title">编辑歌词</string>
   <string name="lyrics_sync_timing">同步时间轴</string>
   <string name="lyrics_editor_instructions">编辑歌词行，选中一行，并在歌曲播放时点按“设置时间”。设置时间后会自动跳到下一行。</string>
-  <string name="lyrics_editor_storage">仅保存在 MpvRX 中，不会修改音频文件。</string>
+  <string name="lyrics_editor_storage">仅保存在 mpvmx 中，不会修改音频文件。</string>
   <string name="lyrics_editor_line">第 %1$d 行</string>
   <string name="lyrics_editor_line_options">第 %1$d 行歌词的选项</string>
   <string name="lyrics_editor_untimed">--:--.---</string>

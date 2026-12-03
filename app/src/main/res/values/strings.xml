@@ -1248,38 +1248,6 @@
   <string name="pref_section_support">Support</string>
   <string name="pref_section_updates">Updates</string>
   <string name="pref_section_system">System</string>
-  <string name="pref_hall_of_fame_title">Hall of Fame</string>
-  <string name="pref_hall_of_fame_summary">Creators, contributors and community</string>
-  <string name="hall_of_fame_original_developer">mpvEx original developer</string>
-  <string name="hall_of_fame_maintainer">mpvmx maintainer</string>
-  <string name="hall_of_fame_featured_contributors">Featured contributors</string>
-  <string name="hall_of_fame_active_title">Active contributors</string>
-  <string name="hall_of_fame_active_period">Commits in the last 90 days</string>
-  <string name="hall_of_fame_feedback_title">Issue reporters &amp; testers</string>
-  <string name="hall_of_fame_feedback_summary">Issue reports and community feedback</string>
-  <string name="hall_of_fame_all_title">All contributors</string>
-  <string name="hall_of_fame_all_period">Across the project history</string>
-  <string name="hall_of_fame_view_profile">View %1$s on GitHub</string>
-  <string name="hall_of_fame_view_github">View on GitHub</string>
-  <string name="hall_of_fame_subtitle">Celebrating the top contributors</string>
-  <string name="hall_of_fame_featured_subtitle">Amazing people making this project better</string>
-  <string name="hall_of_fame_view_all">View All</string>
-  <string name="hall_of_fame_contributor_badge">Contributor</string>
-  <string name="hall_of_fame_tester_badge">Tester</string>
-  <string name="hall_of_fame_show_section">Show</string>
-  <string name="hall_of_fame_hide_section">Hide</string>
-  <plurals name="hall_of_fame_commit_count">
-    <item quantity="one">%1$d commit</item>
-    <item quantity="other">%1$d commits</item>
-  </plurals>
-  <plurals name="hall_of_fame_issue_count">
-    <item quantity="one">%1$d issue reported</item>
-    <item quantity="other">%1$d issues reported</item>
-  </plurals>
-  <plurals name="hall_of_fame_feedback_count">
-    <item quantity="one">%1$d feedback comment</item>
-    <item quantity="other">%1$d feedback comments</item>
-  </plurals>
   <string name="contributors_loading">Loading contributors...</string>
   <string name="contributors_load_error">Couldn\'t load contributors</string>
   <string name="contributors_empty">No contributors found.</string>
@@ -1838,7 +1806,7 @@
   <string name="ui_telegram_contact">Telegram: @xyz9825</string>
   <string name="ui_github">GitHub</string>
   <string name="ui_privacy_policy">Privacy policy</string>
-  <string name="privacy_policy_url" translatable="false">https://mpvrx.vercel.app/docs/reference/privacy-and-permissions</string>
+  <string name="privacy_policy_url" translatable="false">https://mpvmx.vercel.app/docs/reference/privacy-and-permissions</string>
   <string name="ui_device_info">Device Info</string>
   <string name="ui_buy_me_a_coffee">Buy Me a Coffee</string>
   <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">If you enjoy mpvmx, consider supporting its development. Every bit helps!</string>
@@ -2232,7 +2200,7 @@
   <string name="lyrics_editor_title">Edit lyrics</string>
   <string name="lyrics_sync_timing">Sync timing</string>
   <string name="lyrics_editor_instructions">Edit lines, select a line, and tap Set time as the song plays. Set time advances to the next line.</string>
-  <string name="lyrics_editor_storage">Saved only in MpvRX. Your audio file is not modified.</string>
+  <string name="lyrics_editor_storage">Saved only in mpvmx. Your audio file is not modified.</string>
   <string name="lyrics_editor_line">Line %1$d</string>
   <string name="lyrics_editor_line_options">Options for lyric line %1$d</string>
   <string name="lyrics_editor_untimed">--:--.---</string>

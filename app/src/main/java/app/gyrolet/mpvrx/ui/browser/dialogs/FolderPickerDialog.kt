@@ -513,7 +513,7 @@ private fun SystemFolderPicker(
     rememberLauncherForActivityResult(OpenDocumentTreeContract()) { uri ->
       if (uri == null) return@rememberLauncherForActivityResult onDismiss()
       val folder = treeDirectory(uri)
-      // Cloud and virtual roots have no storage path to copy into; mpvRx's list stays available.
+      // Cloud and virtual roots have no storage path to copy into; mpvmx's list stays available.
       if (folder != null) onFolderSelected(folder.absolutePath) else onUnavailable()
     }
   var launched by rememberSaveable { mutableStateOf(false) }

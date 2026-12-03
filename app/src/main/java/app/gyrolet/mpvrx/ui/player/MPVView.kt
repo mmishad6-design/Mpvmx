@@ -535,7 +535,7 @@ class MPVView(
     val motionStarts =
       motion.enabled && MotionInterpolation.barrier(context, decoderPreferences) == MotionAvailability.READY &&
         backend.vo == "gpu-next" && useVulkan
-    // A new core starts without mpvRx's motion settings; mpv.conf may still enable it.
+    // A new core starts without mpvmx's motion settings; mpv.conf may still enable it.
     MotionInterpolation.appApplied = motionStarts && !MpvConfigOverridePolicy.isOwnedByMpvConf(MotionInterpolation.OPTION)
     if (motionStarts) {
       MotionInterpolation.displayFpsOverride(context)?.let {

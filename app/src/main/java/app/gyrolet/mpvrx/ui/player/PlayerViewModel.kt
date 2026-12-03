@@ -616,6 +616,9 @@ class PlayerViewModel(
   private var autoCropJob: Job? = null
   private var autoCropReadinessJob: Job? = null
   private var autoCropAnalyzedGeneration = -1L
+  private var hwdecStallWatchdogJob: Job? = null
+  private var stalledHwdecBackup: String? = null
+  private var stalledHwdecGeneration: Long = -1L
   private var autoCropApplied = false
   // Memory-only analysis cache. This is not playback history and does not enable auto-crop.
   private val autoCropResultCache = LruCache<String, AutoCropEdges>(AUTO_CROP_CACHE_CAPACITY)
@@ -3207,7 +3210,9 @@ fun restartFromBeginning() {
     syncplayManager.updateFileInfo(currentSyncplayFileInfo())
     applyEqualizerMpvFilters()
     if (isAudioOnly.value) loadLyricsForCurrentTrack()
+    restoreStalledHwdecIfNeeded(PlaybackSession.state.value.generation)
     scheduleAutoCropAnalysis()
+    watchForStalledHwdecDecoder(PlaybackSession.state.value.generation)
   }
 
   fun updateTorrentState(state: TorrentStreamingState) {
@@ -3641,6 +3646,10 @@ fun restartFromBeginning() {
     const val AUTO_CROP_ACTIVE_SETTLE_MS = 1_000L
     const val AUTO_CROP_METADATA_POLL_MS = 100L
     const val AUTO_CROP_HWDEC_TIMEOUT_MS = 1_500L
+    // A hardware decoder that accepted a stream normally produces the first frame's
+    // dimensions within ~1 s; 3 s leaves room for slow local storage while still
+    // firing well before a remote-key ANR (5 s of main-thread block) can happen.
+    const val HWDEC_STALL_TIMEOUT_MS = 3_000L
     const val AUTO_CROP_ACTIVE_FRAME_TIMEOUT_MS = 2_500L
     const val AUTO_CROP_ACTIVE_FRAME_INTERVAL_MS = 300L
     const val AUTO_SHOW_SKIP_CHIP_DURATION = 10.0
@@ -5352,24 +5361,32 @@ fun restartFromBeginning() {
   fun seekBy(offset: Int) {
     cancelFrameSeek()
     if (offset == 0) return
-    if (PlaybackSession.state.value.currentItem?.audiobook != null) {
-      AudiobookPlayback.seekBy(offset)
-      return
+    // Seeks must never run on the calling thread: on TV that is the main thread (remote
+    // keys), and the property reads + seek command below block on PlaybackSession.nativeLock.
+    // A slow mpv core once held that lock long enough for a remote-key seek to ANR the
+    // player (Mi Box 4, v3.0.2.5). The single-threaded playback dispatcher keeps seeks
+    // ordered behind pause/unpause work; seek-bar feedback is updated synchronously by
+    // the callers (seekFromTvRemote / leftSeek / rightSeek / seekByWithText).
+    viewModelScope.launch(playbackStateDispatcher) {
+      if (PlaybackSession.state.value.currentItem?.audiobook != null) {
+        AudiobookPlayback.seekBy(offset)
+        return@launch
+      }
+      val durationSeconds = PlaybackSession.getPropertyDouble("duration") ?: _preciseDuration.value.toDouble()
+      val currentPos = PlaybackSession.getPropertyDouble("time-pos") ?: _precisePosition.value.toDouble()
+      val reachesEnd = durationSeconds > 0.0 && currentPos + offset >= durationSeconds
+      if (reachesEnd) {
+        // Keep the existing explicit EOF transition when skipping past the final frame.
+        PlaybackSession.command("seek", "100", "absolute-percent+exact")
+      } else {
+        PlaybackSession.command("seek", offset.toString(), "relative")
+      }
+      syncplayManager.updatePlayerState(
+        if (reachesEnd) durationSeconds else (currentPos + offset).coerceAtLeast(0.0),
+        paused ?: false,
+        doSeek = true,
+      )
     }
-    val durationSeconds = PlaybackSession.getPropertyDouble("duration") ?: _preciseDuration.value.toDouble()
-    val currentPos = PlaybackSession.getPropertyDouble("time-pos") ?: _precisePosition.value.toDouble()
-    val reachesEnd = durationSeconds > 0.0 && currentPos + offset >= durationSeconds
-    if (reachesEnd) {
-      // Keep the existing explicit EOF transition when skipping past the final frame.
-      PlaybackSession.command("seek", "100", "absolute-percent+exact")
-    } else {
-      PlaybackSession.command("seek", offset.toString(), "relative")
-    }
-    syncplayManager.updatePlayerState(
-      if (reachesEnd) durationSeconds else (currentPos + offset).coerceAtLeast(0.0),
-      paused ?: false,
-      doSeek = true,
-    )
   }
 
   /** TV scrubbing never consults the phone's touch/double-tap mappings or saved duration. */
@@ -5548,33 +5565,39 @@ fun restartFromBeginning() {
     change: Int,
     showUi: Boolean = false,
   ) {
-    val isAudio = host?.isCurrentMediaKnownAudio() == true || isAudioOnly.value
-    val currentSystemVolume = syncCurrentSystemVolume()
-    val mpvVolume = PlaybackSession.getPropertyInt("volume") ?: 100
-    // Audio playback must not apply gain boost (>100%). Boost is a video-only feature,
-    // so cap the maximum at 100 for audio.
-    val absoluteMaxVolume =
-      if (isAudio) {
-        100
-      } else {
-        volumeBoostCap ?: (audioPreferences.volumeBoostCap.get() + 100)
+    // Volume keys arrive on the main thread, but the mpv volume read/write below block on
+    // PlaybackSession.nativeLock — the same ANR shape as the remote-key seek (Mi Box 4,
+    // v3.0.2.5). Run the whole step on the playback dispatcher; the volume slider UI is
+    // shown synchronously by the caller (PlayerActivity.displayVolumeSlider).
+    viewModelScope.launch(playbackStateDispatcher) {
+      val isAudio = host?.isCurrentMediaKnownAudio() == true || isAudioOnly.value
+      val currentSystemVolume = syncCurrentSystemVolume()
+      val mpvVolume = PlaybackSession.getPropertyInt("volume") ?: 100
+      // Audio playback must not apply gain boost (>100%). Boost is a video-only feature,
+      // so cap the maximum at 100 for audio.
+      val absoluteMaxVolume =
+        if (isAudio) {
+          100
+        } else {
+          volumeBoostCap ?: (audioPreferences.volumeBoostCap.get() + 100)
+        }
+
+      if (currentSystemVolume < maxVolume && mpvVolume > 100) {
+        changeMPVVolumeTo(100)
       }
 
-    if (currentSystemVolume < maxVolume && mpvVolume > 100) {
-      changeMPVVolumeTo(100)
+      if (absoluteMaxVolume > 100 && currentSystemVolume == maxVolume) {
+        if (mpvVolume == 100 && change < 0) {
+          changeVolumeTo(currentSystemVolume + change, showUi)
+        }
+        val finalMPVVolume = (mpvVolume + change).coerceAtLeast(100)
+        if (finalMPVVolume in 100..absoluteMaxVolume) {
+          return@launch changeMPVVolumeTo(finalMPVVolume)
+        }
+      }
+
+      changeVolumeTo(currentSystemVolume + change, showUi)
     }
-
-    if (absoluteMaxVolume > 100 && currentSystemVolume == maxVolume) {
-      if (mpvVolume == 100 && change < 0) {
-        changeVolumeTo(currentSystemVolume + change, showUi)
-      }
-      val finalMPVVolume = (mpvVolume + change).coerceAtLeast(100)
-      if (finalMPVVolume in 100..absoluteMaxVolume) {
-        return changeMPVVolumeTo(finalMPVVolume)
-      }
-    }
-
-    changeVolumeTo(currentSystemVolume + change, showUi)
   }
 
   fun changeVolumePercentTo(volumePercent: Int) {
@@ -5855,6 +5878,82 @@ fun restartFromBeginning() {
     }
     clearAutoCropProperty()
     scheduleAutoCropAnalysis(force = true)
+  }
+
+  /**
+   * A hardware decoder can accept a stream and then never produce a frame. On the
+   * Mi Box 4 a VP9 file whose profile the Amlogic decoder rejects stalls exactly
+   * like this (ffmpeg: "vp9_mediacodec: Unsupported or unknown profile"), wedging
+   * the mpv core so a later property read holds nativeLock forever and a remote
+   * key press ANRs the player. mpv's own hwdec fallback list
+   * ("mediacodec,mediacodec-copy,no") only covers decoders that fail to *open*,
+   * not ones that open and then stall, so watch for the stall and retry this file
+   * in software. Best effort by design: if the core is already wedged, the
+   * property reads below block on nativeLock too — the async remote-key handling
+   * (seekBy / changeVolumeBy on playbackStateDispatcher) is what guarantees no
+   * ANR in that case. Runs on Dispatchers.Default, not playbackStateDispatcher,
+   * so a wedged read here can never stall the ordered seek/pause queue.
+   */
+  private fun watchForStalledHwdecDecoder(generation: Long) {
+    hwdecStallWatchdogJob?.cancel()
+    hwdecStallWatchdogJob =
+      viewModelScope.launch(Dispatchers.Default) {
+        if (MpvConfigOverridePolicy.isOwnedByMpvConf("hwdec")) return@launch
+        val currentItem = PlaybackSession.state.value.currentItem
+        if (currentItem?.audiobook != null || currentItem?.isDefinitelyAudioOnly() == true) return@launch
+        val activeHwdec = PlaybackSession.getPropertyString("hwdec-current").orEmpty()
+        val needsSoftwareFrames =
+          activeHwdec.isNotBlank() &&
+            activeHwdec != "no" &&
+            !activeHwdec.endsWith("-copy") &&
+            activeHwdec !in setOf("crystalhd", "rkmpp")
+        if (!needsSoftwareFrames) return@launch
+        val dimensionsReady =
+          withTimeoutOrNull(HWDEC_STALL_TIMEOUT_MS) {
+            while (currentCoroutineContext().isActive && PlaybackSession.isCurrentGeneration(generation)) {
+              val width = PlaybackSession.getPropertyInt("video-params/w") ?: 0
+              val height = PlaybackSession.getPropertyInt("video-params/h") ?: 0
+              if (width > 0 && height > 0) return@withTimeoutOrNull true
+              delay(AUTO_CROP_METADATA_POLL_MS)
+            }
+            false
+          } == true
+        if (dimensionsReady || !PlaybackSession.isCurrentGeneration(generation)) return@launch
+        // current-tracks/video comes from the demuxer, so its codec is readable
+        // even when the decoder is stuck and video-params/* are unavailable.
+        val videoCodec =
+          PlaybackSession.getPropertyNode("current-tracks/video")
+            ?.asMap()?.get("codec")?.asString()?.trim()?.takeIf(String::isNotEmpty)
+        val hwdecBackup = PlaybackSession.getPropertyString("hwdec")?.takeIf(String::isNotBlank)
+        if (hwdecBackup == null || hwdecBackup == "no") return@launch
+        Log.w(
+          TAG,
+          "Hardware decoder stalled (codec=$videoCodec, hwdec=$activeHwdec); " +
+            "falling back to software decode for generation=$generation",
+        )
+        PlaybackSession.setPropertyString("hwdec", "no")
+        withTimeoutOrNull(AUTO_CROP_HWDEC_TIMEOUT_MS) {
+          while (currentCoroutineContext().isActive && PlaybackSession.isCurrentGeneration(generation)) {
+            if (PlaybackSession.getPropertyString("hwdec-current").orEmpty() in setOf("", "no")) return@withTimeoutOrNull
+            delay(AUTO_CROP_METADATA_POLL_MS)
+          }
+        }
+        if (PlaybackSession.isCurrentGeneration(generation)) {
+          stalledHwdecBackup = hwdecBackup
+          stalledHwdecGeneration = generation
+        }
+      }
+  }
+
+  /** Restores the user's decoder choice when a new file loads after a stalled-decoder fallback. */
+  private fun restoreStalledHwdecIfNeeded(generation: Long) {
+    val backup = stalledHwdecBackup ?: return
+    if (generation == stalledHwdecGeneration) return
+    stalledHwdecBackup = null
+    stalledHwdecGeneration = -1L
+    if (PlaybackSession.getPropertyString("hwdec") == "no") {
+      PlaybackSession.setPropertyString("hwdec", backup)
+    }
   }
 
   private fun scheduleAutoCropAnalysis(force: Boolean = false) {
@@ -6936,7 +7035,7 @@ fun restartFromBeginning() {
           retriever.setDataSource(
             localUrl,
             mapOf(
-              "User-Agent" to "Mozilla/5.0 (Android) mpvRx",
+              "User-Agent" to "Mozilla/5.0 (Android) mpvmx",
               "Accept" to "*/*",
             ),
           )

@@ -26,7 +26,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object PlaybackPerformanceTrace : MPVLib.EventObserver {
   private const val TAG = "PlaybackPerf"
-  private const val TRACE_PREFIX = "mpvRx:"
+  private const val TRACE_PREFIX = "mpvmx:"
   private val sectionStartsNs = ConcurrentHashMap<String, Long>()
 
   fun mark(

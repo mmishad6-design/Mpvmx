@@ -143,7 +143,7 @@ internal const val APK_VARIANT_PLAYSTORE = "playstore"
 /** ABI splits published next to the universal APK, matching the Android ABI names. */
 internal val APK_ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
 
-/** Matches a dash-separated token in an asset name such as `mpvRx-preview-r1969-arm64-v8a.apk`. */
+/** Matches a dash-separated token in an asset name such as `app-standard-arm64-v8a-release.apk`. */
 internal fun String.hasApkAssetToken(token: String): Boolean =
   Regex(
     pattern = "(?:^|-)${Regex.escape(token)}(?:-|\\.apk$)",

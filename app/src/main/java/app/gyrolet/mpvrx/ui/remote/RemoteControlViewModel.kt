@@ -92,7 +92,7 @@ class RemoteControlViewModel(application: Application) : AndroidViewModel(applic
   private val _savedTvs = MutableStateFlow(savedTvList())
   val savedTvs: StateFlow<List<DiscoveredTv>> = _savedTvs.asStateFlow()
 
-  /** The TV's reason for refusing the last command, e.g. MPVRX is not in the foreground there. */
+  /** The TV's reason for refusing the last command, e.g. mpvmx is not in the foreground there. */
   private val _commandFailure = MutableStateFlow<String?>(null)
   val commandFailure: StateFlow<String?> = _commandFailure.asStateFlow()
 
@@ -313,7 +313,7 @@ private fun deviceName(context: Context): String =
   Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() }
     ?: Build.MODEL.orEmpty().ifBlank { "Android phone" }
 
-/** MPVRX TVs advertised on this network; resolution is serialized for the API 26 resolver. */
+/** mpvmx TVs advertised on this network; resolution is serialized for the API 26 resolver. */
 @Suppress("DEPRECATION")
 private fun discoverRemoteTvs(context: Context): Flow<List<DiscoveredTv>> =
   callbackFlow {
