@@ -4,6 +4,14 @@ These notes are written in plain English and focus on what changed for real use.
 
 ## Unreleased
 
+## 3.0.2.6
+
+**Release date:** December 3, 2026
+
+- **Share button:** Share what you're watching or listening to — or share mpvmx itself — from the player and the About screen.
+- **Fixed freezing on VP9 videos:** Videos that froze on Android TV boxes like Mi Box 4 now play, falling back to software decoding when the hardware decoder stalls.
+- **mpvRx references rebranded to mpvmx:** User-visible text, links and labels that still said mpvRx now say mpvmx, and the Hall of Fame screen was removed.
+
 ## 3.0.2.5
 
 **Release date:** December 2, 2026
