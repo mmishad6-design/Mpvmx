@@ -1822,6 +1822,16 @@
   <string name="ui_update_channels_summary">Stable releases, nightly previews, or experimental CI builds.</string>
   <string name="update_experimental_build_format">Exp. r%1$d</string>
   <string name="update_whats_new">What’s New</string>
+  <string name="whats_new_title">What’s New in %1$s</string>
+  <string name="whats_new_view_changelog">View full changelog</string>
+  <string name="whats_new_3_0_2_5_badge_strip">Format badges in the player — HDR, Dolby Vision, DTS and SDR</string>
+  <string name="whats_new_3_0_2_5_media_info_badges">The same format badges now show on the Media Info screen</string>
+  <string name="whats_new_3_0_2_5_media_info_player">Media Info is now one tap away inside the player</string>
+  <string name="whats_new_3_0_2_5_watch_later">New built-in Watch Later playlist</string>
+  <string name="whats_new_3_0_2_5_tv_remote">TV Remote screens now say mpvmx</string>
+  <string name="whats_new_3_0_2_5_readme">A cleaner README with the same download and donation links</string>
+  <string name="whats_new_3_0_2_6_share">Share button — share what you\'re watching or listening to, or share mpvmx itself</string>
+  <string name="whats_new_3_0_2_6_vp9_fix">Fixed freezing on VP9 videos on Android TV boxes like Mi Box 4</string>
   <string name="update_no_release_notes">No release notes provided.</string>
   <string name="update_ready_to_install">Ready to Install</string>
   <string name="update_available">Update Available</string>

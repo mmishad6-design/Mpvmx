@@ -9,6 +9,7 @@
 
 package app.gyrolet.mpvrx
 
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
@@ -134,6 +135,8 @@ import app.gyrolet.mpvrx.utils.storage.FileTypeUtils
 import app.gyrolet.mpvrx.ui.update.UpdateSheet
 import app.gyrolet.mpvrx.ui.update.UpdateUiState
 import app.gyrolet.mpvrx.ui.update.UpdateViewModel
+import app.gyrolet.mpvrx.ui.whatsnew.WhatsNewContent
+import app.gyrolet.mpvrx.ui.whatsnew.WhatsNewDialog
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -147,6 +150,23 @@ import org.koin.android.ext.android.inject
 
 private const val RENDERER_NOTICE_PREFERENCES = "renderer_build_notice"
 private const val NON_VULKAN_NOTICE_SHOWN = "non_vulkan_notice_shown"
+private const val WHATS_NEW_PREFERENCES = "mpvrx_prefs"
+private const val WHATS_NEW_LAST_SHOWN_VERSION = "whats_new_last_shown_version"
+
+/**
+ * True when this install was updated to the current version, rather than
+ * freshly installed. What's New never shipped before, so existing users
+ * have no stored version — install time tells an update apart from a
+ * fresh install.
+ */
+private fun Context.wasUpdatedToCurrentVersion(): Boolean {
+  return try {
+    val info = packageManager.getPackageInfo(packageName, 0)
+    info.lastUpdateTime > info.firstInstallTime
+  } catch (_: Exception) {
+    false
+  }
+}
 
 /**
  * Main entry point for the application
@@ -221,6 +241,37 @@ open class MainActivity : AppCompatActivity() {
           !BuildConfig.MPV_SUPPORTS_VULKAN &&
             !rendererNoticePreferences.getBoolean(NON_VULKAN_NOTICE_SHOWN, false),
         )
+      }
+      // What's New: show once after an update to a version that has
+      // highlights. A stored version that differs from the current one
+      // means the user updated. No stored version means either a fresh
+      // install — which stays silent — or an install from before this
+      // feature existed, which shows once when updated (see
+      // wasUpdatedToCurrentVersion). Dismissing records the version, so
+      // it never appears twice for the same version.
+      val whatsNewPreferences =
+        remember { getSharedPreferences(WHATS_NEW_PREFERENCES, MODE_PRIVATE) }
+      val currentVersionName = BuildConfig.VERSION_NAME
+      var showWhatsNew by remember {
+        val lastShownVersion =
+          whatsNewPreferences.getString(WHATS_NEW_LAST_SHOWN_VERSION, null)
+        mutableStateOf(
+          WhatsNewContent.highlightsFor(currentVersionName) != null &&
+            if (lastShownVersion == null) {
+              // First run with this feature: show once for an update,
+              // stay silent for a fresh install.
+              wasUpdatedToCurrentVersion()
+            } else {
+              lastShownVersion != currentVersionName
+            },
+        )
+      }
+      LaunchedEffect(Unit) {
+        if (whatsNewPreferences.getString(WHATS_NEW_LAST_SHOWN_VERSION, null) == null &&
+          WhatsNewContent.highlightsFor(currentVersionName) == null
+        ) {
+          whatsNewPreferences.edit().putString(WHATS_NEW_LAST_SHOWN_VERSION, currentVersionName).apply()
+        }
       }
       val deviceSupportsVulkan = remember { VulkanCapabilities.isDeviceSupported(this@MainActivity) }
 
@@ -351,6 +402,18 @@ open class MainActivity : AppCompatActivity() {
                     Text(getString(R.string.generic_ok))
                   }
                 },
+              )
+            }
+            if (showWhatsNew) {
+              val highlights = WhatsNewContent.highlightsFor(currentVersionName).orEmpty()
+              val dismissWhatsNew = {
+                whatsNewPreferences.edit().putString(WHATS_NEW_LAST_SHOWN_VERSION, currentVersionName).apply()
+                showWhatsNew = false
+              }
+              WhatsNewDialog(
+                versionName = currentVersionName,
+                highlights = highlights,
+                onDismiss = dismissWhatsNew,
               )
             }
 
