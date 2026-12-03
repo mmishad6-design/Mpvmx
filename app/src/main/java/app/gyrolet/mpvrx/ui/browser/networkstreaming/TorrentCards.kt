@@ -545,7 +545,7 @@ fun TorrentResumeCard(
         }
       }
 
-      // Bottom-end file size badge (mpvRx style)
+      // Bottom-end file size badge (mpvmx style)
       if (entry.fileSize > 0L) {
         Box(
           modifier =

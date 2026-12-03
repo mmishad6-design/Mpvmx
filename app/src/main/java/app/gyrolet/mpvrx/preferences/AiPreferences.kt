@@ -55,7 +55,7 @@ private class DisabledPreference(
 class AiPreferences(
   preferenceStore: PreferenceStore,
 ) {
-  // Play requires in-app reporting of AI output, which mpvRx does not provide.
+  // Play requires in-app reporting of AI output, which mpvmx does not provide.
   val enabled: Preference<Boolean> =
     if (BuildConfig.IS_PLAY_STORE_BUILD) {
       DisabledPreference("ai_enabled")

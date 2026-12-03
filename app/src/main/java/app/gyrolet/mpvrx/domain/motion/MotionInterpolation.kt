@@ -55,7 +55,7 @@ enum class MotionAvailability(
   /** Only FongMi's mpv carries the GPU motion core. */
   UNSUPPORTED_BUILD(R.string.motion_status_unsupported_build, true),
 
-  /** The motion core runs on mpvRx's Vulkan renderer, which needs Vulkan 1.3 (Android 13+). */
+  /** The motion core runs on mpvmx's Vulkan renderer, which needs Vulkan 1.3 (Android 13+). */
   UNSUPPORTED_DEVICE(R.string.motion_status_unsupported_device, true),
 
   /** GPU Next and Vulkan must both be selected in the Decoder settings. */
@@ -146,7 +146,7 @@ object MotionInterpolation {
     if (!preferences.hdrScreenOutput.get()) preferences.hdrScreenOutput.set(true)
   }
 
-  /** Whether mpvRx switched the motion core on in the current mpv core, as opposed to mpv.conf. */
+  /** Whether mpvmx switched the motion core on in the current mpv core, as opposed to mpv.conf. */
   @Volatile var appApplied: Boolean = false
 
   @Volatile private var deviceSupported: Boolean? = null

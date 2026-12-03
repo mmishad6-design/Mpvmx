@@ -73,7 +73,7 @@ import app.gyrolet.mpvrx.ui.utils.rememberAppHaptics
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
-/** On a TV: lets phones pair with it. On a phone: finds MPVRX TVs and controls them. */
+/** On a TV: lets phones pair with it. On a phone: finds mpvmx TVs and controls them. */
 @Serializable
 object RemoteControlScreen : Screen {
   @Composable

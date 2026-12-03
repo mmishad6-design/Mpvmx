@@ -106,7 +106,7 @@ class MpvRxSubtitleHubRepository(
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
-        Log.e(TAG, "mpvRx SubtitleHub search failed", e)
+        Log.e(TAG, "mpvmx SubtitleHub search failed", e)
         Result.failure(e)
       }
     }
@@ -142,7 +142,7 @@ class MpvRxSubtitleHubRepository(
           Result.success(fileStore.save(response.body.bytes(), subtitle, mediaTitle))
         }
       } catch (e: Exception) {
-        Log.e(TAG, "mpvRx SubtitleHub download failed", e)
+        Log.e(TAG, "mpvmx SubtitleHub download failed", e)
         Result.failure(e)
       }
     }
@@ -855,10 +855,10 @@ class MpvRxSubtitleHubRepository(
     }
 
   private companion object {
-    const val TAG = "mpvRxSubtitleHub"
+    const val TAG = "mpvmxSubtitleHub"
     const val MAX_CONCURRENT_PROVIDER_REQUESTS = 4
     const val USER_AGENT =
-      "Mozilla/5.0 (Linux; Android 14; mpvRx) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Mobile Safari/537.36"
+      "Mozilla/5.0 (Linux; Android 14; mpvmx) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Mobile Safari/537.36"
     const val SUBTITLECAT_BASE_URL = "https://www.subtitlecat.com/"
     const val MOVIESUBTITLES_ORG_BASE_URL = "https://www.moviesubtitles.org/"
     const val MOVIESUBTITLESRT_BASE_URL = "https://moviesubtitlesrt.com/"

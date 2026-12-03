@@ -7,7 +7,7 @@ Start with automatic hardware decoding and the default renderer. Advanced proces
 
 ## Render backend
 
-mpvRx can select between OpenGL and Vulkan paths and between mpv's `gpu` and `gpu-next` output behavior. Driver quality varies by device.
+mpvmx can select between OpenGL and Vulkan paths and between mpv's `gpu` and `gpu-next` output behavior. Driver quality varies by device.
 
 :::tip[Compatibility first]
 If a video fails, stutters, or shows corruption, remove custom shaders and decoder overrides before switching the entire build variant.
@@ -26,7 +26,7 @@ Correct output depends on the source metadata, display capability, Android compo
 
 ## Anime4K
 
-Seven presets are available: Off, A, B, C, A+, B+, and C+. Device-oriented quality choices provide Fast, Balanced, and High tiers. mpvRx can disable Anime4K for high-resolution content and lower its quality under thermal pressure.
+Seven presets are available: Off, A, B, C, A+, B+, and C+. Device-oriented quality choices provide Fast, Balanced, and High tiers. mpvmx can disable Anime4K for high-resolution content and lower its quality under thermal pressure.
 
 Anime4K is most useful for compatible animated sources at lower resolutions. It is not a universal sharpness switch.
 
@@ -56,7 +56,7 @@ can erase intentional texture or add visible noise.
 uses the frame itself as the surrounding composition. Settings include sample
 count, blur, intensity, saturation, warmth, vignette, and dither/noise.
 
-mpvRx caches compiled shader configurations and reduces the effective sample
+mpvmx caches compiled shader configurations and reduces the effective sample
 budget under thermal pressure. Adjust one parameter at a time; sample count and
 blur radius usually have the largest performance impact.
 

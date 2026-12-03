@@ -236,7 +236,7 @@ class MotionInterpolationController(
     MotionInterpolation.appApplied = true
   }
 
-  /** Undoes only what mpvRx applied, restoring the sync mode that was active before it. */
+  /** Undoes only what mpvmx applied, restoring the sync mode that was active before it. */
   private fun stop() {
     setOption(MotionInterpolation.OPTION, "0")
     // Null when startup applied it before this controller existed; then the app default applies.

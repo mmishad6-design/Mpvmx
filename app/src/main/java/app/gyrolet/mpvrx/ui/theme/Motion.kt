@@ -49,7 +49,7 @@ import app.gyrolet.mpvrx.preferences.preference.collectAsState
 import org.koin.compose.koinInject
 
 /**
- * mpvRx motion policy — respects system reduce-motion accessibility setting.
+ * mpvmx motion policy — respects system reduce-motion accessibility setting.
  * Spatial feedback is removed when Android animations are disabled.
  */
 @Stable

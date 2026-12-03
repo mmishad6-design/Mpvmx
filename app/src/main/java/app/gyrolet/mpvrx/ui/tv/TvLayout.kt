@@ -41,7 +41,7 @@ internal fun <I> ActivityResultLauncher<I>.canLaunch(
 ): Boolean = runCatching { contract.createIntent(context, input).resolveActivity(context.packageManager) != null }
   .getOrDefault(false)
 
-/** TVs open the system picker when they have one; phones, and TVs without one, use mpvRx's own. */
+/** TVs open the system picker when they have one; phones, and TVs without one, use mpvmx's own. */
 internal fun <I> ActivityResultLauncher<I>.launchOrInApp(
   context: Context,
   input: I,

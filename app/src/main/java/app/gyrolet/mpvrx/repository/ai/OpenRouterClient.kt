@@ -147,8 +147,8 @@ class OpenRouterClient(
             .Builder()
             .url("$BASE_URL/chat/completions")
             .header("Authorization", "Bearer $apiKey")
-            .header("HTTP-Referer", "https://mpvrx.app")
-            .header("X-OpenRouter-Title", "mpvRx")
+            .header("HTTP-Referer", "https://mpvmx.vercel.app")
+            .header("X-OpenRouter-Title", "mpvmx")
             .post(requestBody.toRequestBody(JSON_MEDIA_TYPE))
             .build()
 
