@@ -243,7 +243,10 @@ open class MainActivity : AppCompatActivity() {
         )
       }
       // What's New: show once after an update to a version that has
-      // highlights. A stored version that differs from the current one
+      // highlights. The current version is the base version (preview
+      // suffix stripped), so preview builds show the base version's
+      // highlights and the dialog can be tested before a stable release.
+      // A stored version that differs from the current one
       // means the user updated. No stored version means either a fresh
       // install — which stays silent — or an install from before this
       // feature existed, which shows once when updated (see
@@ -251,7 +254,7 @@ open class MainActivity : AppCompatActivity() {
       // it never appears twice for the same version.
       val whatsNewPreferences =
         remember { getSharedPreferences(WHATS_NEW_PREFERENCES, MODE_PRIVATE) }
-      val currentVersionName = BuildConfig.VERSION_NAME
+      val currentVersionName = WhatsNewContent.baseVersionName(BuildConfig.VERSION_NAME)
       var showWhatsNew by remember {
         val lastShownVersion =
           whatsNewPreferences.getString(WHATS_NEW_LAST_SHOWN_VERSION, null)

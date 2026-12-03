@@ -32,11 +32,18 @@ import app.gyrolet.mpvrx.presentation.components.AppDialogTextButton as TextButt
  *
  * Add a new entry here when a release ships user-facing changes. Versions
  * without an entry never show the dialog, so a version bump with nothing
- * to announce stays silent — and experimental builds, which carry a version
- * suffix on top of the base version name, don't show notes for the base
- * version either.
+ * to announce stays silent.
  */
 object WhatsNewContent {
+  /**
+   * Base version without the build-type suffix preview, experimental and
+   * debug builds carry (e.g. "3.0.2.5-beta.r79" -> "3.0.2.5"), so What's
+   * New works — and can be tested — on preview builds too. Stable builds
+   * have no suffix and pass through unchanged.
+   */
+  fun baseVersionName(versionName: String): String =
+    versionName.replace(Regex("-(beta\\.r\\d+|exp\\.r\\d+|\\d+)$"), "")
+
   /** Bullet-point string resources for [versionName], or null when there is nothing to show. */
   fun highlightsFor(versionName: String): List<Int>? =
     when (versionName) {
