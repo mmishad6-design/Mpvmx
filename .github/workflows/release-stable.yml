@@ -81,9 +81,9 @@ jobs:
           mkdir -p "$backup"
           cp "$out"/*.apk "$backup"/
           ./gradlew assembleStandardRelease -PtargetAbi=arm64-v8a --stacktrace --no-daemon --max-workers=2
-          standalone="$out/app-standard-release.apk"
+          standalone="$out/mpvMx-standard-release.apk"
           test -s "$standalone"
-          cp "$standalone" "$out/app-standard-arm64-v8a-standalone-stable.apk"
+          cp "$standalone" "$out/mpvMx-standard-arm64-v8a-standalone-stable.apk"
           rm "$standalone"
           cp "$backup"/*.apk "$out"/
 
@@ -99,7 +99,7 @@ jobs:
             echo "::error::Expected 4 ABI APKs, 1 universal APK, and 1 standalone ARM64 APK; found $count."
             exit 1
           fi
-          test -s "$out/app-standard-arm64-v8a-standalone-stable.apk" || { echo "::error::Standalone ARM64 APK is missing."; exit 1; }
+          test -s "$out/mpvMx-standard-arm64-v8a-standalone-stable.apk" || { echo "::error::Standalone ARM64 APK is missing."; exit 1; }
           for abi in armeabi-v7a arm64-v8a x86 x86_64; do
             if ! find "$out" -maxdepth 1 -type f -name "*${abi}*.apk" | grep -q .; then
               echo "::error::Missing APK for $abi"
@@ -132,7 +132,7 @@ jobs:
           curl -fsSL 'https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.5/app-standard-arm64-v8a-release.apk' -o "$old_apk"
           apksigner="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)/apksigner"
           old_output="$("$apksigner" verify --print-certs "$old_apk" 2>&1)"
-          new_output="$("$apksigner" verify --print-certs "$out/app-standard-arm64-v8a-release.apk" 2>&1)"
+          new_output="$("$apksigner" verify --print-certs "$out/mpvMx-standard-arm64-v8a-release.apk" 2>&1)"
           printf '%s\n' "$old_output" | grep -i 'certificate.*SHA-256 digest' || true
           printf '%s\n' "$new_output" | grep -i 'certificate.*SHA-256 digest' || true
           old_cert="$(printf '%s\n' "$old_output" | awk 'tolower($0) ~ /certificate.*sha-256 digest/ {sub(/^.*digest:[[:space:]]*/, ""); gsub(/[^[:xdigit:]]/, ""); print tolower($0); exit}')"
