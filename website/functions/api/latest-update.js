@@ -40,6 +40,35 @@ function toRelease(release) {
   };
 }
 
+// NOTE: do NOT take the first match from the GitHub list — the API does not
+// return releases in newest-first order (verified live 2026-12-04: r98 was
+// listed before r104). Pick the highest version / build number instead.
+function stableParts(tag) {
+  return String(tag || "")
+    .replace(/^v/i, "")
+    .split(".")
+    .map((part) => Number(part) || 0);
+}
+
+function compareStable(a, b) {
+  const length = Math.max(a.length, b.length);
+  for (let i = 0; i < length; i++) {
+    const diff = (a[i] || 0) - (b[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+function previewBuildNumber(tag) {
+  const match = /r(\d+)/i.exec(String(tag || ""));
+  return match ? Number(match[1]) : -1;
+}
+
+function isPreviewTag(tag) {
+  const lower = String(tag || "").toLowerCase();
+  return lower.startsWith("mpvmx-preview-r") || lower.startsWith("preview-r");
+}
+
 export async function onRequestGet(context) {
   try {
     const headers = {
@@ -70,15 +99,25 @@ export async function onRequestGet(context) {
     }
 
     const live = releases.filter((release) => !release.draft);
-    const stable = live.find((release) => !release.prerelease) || null;
-    const preview =
-      live.find(
-        (release) =>
-          release.prerelease &&
-          typeof release.tag_name === "string" &&
-          (release.tag_name.toLowerCase().startsWith("mpvmx-preview-r") ||
-            release.tag_name.toLowerCase().startsWith("preview-r")),
-      ) || null;
+    let stable = null;
+    let stableKey = null;
+    let preview = null;
+    let previewNumber = -1;
+    for (const release of live) {
+      if (!release.prerelease) {
+        const key = stableParts(release.tag_name);
+        if (!stable || compareStable(key, stableKey) > 0) {
+          stable = release;
+          stableKey = key;
+        }
+      } else if (isPreviewTag(release.tag_name)) {
+        const build = previewBuildNumber(release.tag_name);
+        if (build > previewNumber) {
+          preview = release;
+          previewNumber = build;
+        }
+      }
+    }
 
     return Response.json(
       {
