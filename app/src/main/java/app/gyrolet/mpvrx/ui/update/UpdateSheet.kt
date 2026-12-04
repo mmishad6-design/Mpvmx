@@ -117,7 +117,12 @@ fun UpdateSheet(
           }
         }
         if (state.checkError) {
-          Text(stringResource(R.string.update_check_failed), color = MaterialTheme.colorScheme.error)
+          Text(
+            stringResource(
+              if (state.checkErrorRateLimited) R.string.update_check_rate_limited else R.string.update_check_failed,
+            ),
+            color = MaterialTheme.colorScheme.error,
+          )
           TextButton(onClick = onRetryCheck, enabled = !state.isDownloading) {
             Text(stringResource(R.string.ui_retry))
           }

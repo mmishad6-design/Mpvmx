@@ -482,12 +482,14 @@ object AboutScreen : Screen {
                   color = cs.outline,
                 )
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                  AppUpdateChannel.entries.forEachIndexed { index, channel ->
+                  // Experimental is hidden: mpvmx has no experimental feed.
+                  val channels = AppUpdateChannel.entries.filter { it.isSelectable }
+                  channels.forEachIndexed { index, channel ->
                     SegmentedButton(
                       modifier = Modifier.weight(1f),
                       selected = updateChannel == channel,
                       onClick = { updateViewModel.setUpdateChannel(channel) },
-                      shape = SegmentedButtonDefaults.itemShape(index, AppUpdateChannel.entries.size),
+                      shape = SegmentedButtonDefaults.itemShape(index, channels.size),
                       colors = themedSegmentedButtonColors(),
                       contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
                       icon = {},

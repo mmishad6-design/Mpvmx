@@ -17,6 +17,7 @@ import app.gyrolet.mpvrx.BuildConfig
 import app.gyrolet.mpvrx.domain.update.AppUpdateChannel
 import app.gyrolet.mpvrx.domain.update.Asset
 import app.gyrolet.mpvrx.domain.update.Release
+import app.gyrolet.mpvrx.domain.update.UpdateCheckError
 import app.gyrolet.mpvrx.domain.update.UpdateManager
 import app.gyrolet.mpvrx.domain.update.UpdateInstaller
 import app.gyrolet.mpvrx.domain.update.UpdateStage
@@ -40,6 +41,8 @@ data class UpdateUiState(
   val asset: Asset? = null,
   val checking: Boolean = false,
   val checkError: Boolean = false,
+  /** The last check failed because the update service rate-limited us (HTTP 403/429). */
+  val checkErrorRateLimited: Boolean = false,
   val noUpdate: Boolean = false,
   val selecting: Boolean = false,
   val isDownloading: Boolean = false,
@@ -66,15 +69,22 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
   private val _updateChannel = MutableStateFlow(
     prefs.getString(UPDATE_CHANNEL_KEY, null)?.let(AppUpdateChannel::fromStoredValue)
       ?: when {
-        BuildConfig.IS_EXPERIMENTAL_BUILD -> AppUpdateChannel.EXPERIMENTAL
+        // Experimental has no mpvmx feed, so experimental builds fall back to
+        // Stable: a newer stable is still a valid upgrade path for them.
         BuildConfig.IS_PREVIEW_BUILD -> AppUpdateChannel.PREVIEW
         else -> AppUpdateChannel.STABLE
       },
   )
   val updateChannel = _updateChannel.asStateFlow()
+  // True when a newer release is available. Drives the dot on the Home
+  // top-bar update button; set only by silent/manual checks, never by
+  // showing the sheet. A failed check leaves the last known value alone.
+  private val _hasUpdateAvailable = MutableStateFlow(false)
+  val hasUpdateAvailable = _hasUpdateAvailable.asStateFlow()
   private val _uiState = MutableStateFlow(UpdateUiState())
   val uiState = _uiState.asStateFlow()
   private var checkJob: Job? = null
+  private var badgeCheckJob: Job? = null
   private var selectionJob: Job? = null
 
   init {
@@ -92,6 +102,8 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
   }
 
   fun setUpdateChannel(channel: AppUpdateChannel) {
+    // Experimental is not selectable: it has no mpvmx feed.
+    if (!channel.isSelectable) return
     if (!BuildConfig.ENABLE_UPDATE_FEATURE || busy() || _uiState.value.awaitingApproval || channel == _updateChannel.value) return
     stopChecking()
     prefs.edit().putString(UPDATE_CHANNEL_KEY, channel.name).apply()
@@ -127,6 +139,34 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     else checkForUpdate(manual = true)
   }
 
+  /**
+   * Silent check for the Home top-bar dot: never opens the sheet, never
+   * reports "no update" — it only flips [hasUpdateAvailable]. A manual tap
+   * on the button still goes through [checkForUpdate] with the sheet.
+   */
+  fun refreshUpdateAvailable() {
+    if (!BuildConfig.ENABLE_UPDATE_FEATURE) return
+    // Don't re-fetch the badge within 15 minutes of a successful check: the
+    // feed is cached that long server-side anyway, and it keeps a shared-IP
+    // rate limit from being spent on silent checks.
+    if (System.currentTimeMillis() - prefs.getLong(LAST_SUCCESSFUL_CHECK_KEY, 0L) < BADGE_CHECK_DEDUPE_MS) return
+    badgeCheckJob?.cancel()
+    val channel = _updateChannel.value
+    badgeCheckJob = viewModelScope.launch {
+      try {
+        val release = updateManager.checkForUpdate(channel, forceShow = false)
+        ensureActive()
+        if (channel != _updateChannel.value) return@launch
+        recordSuccessfulCheck()
+        _hasUpdateAvailable.value = release != null && updateManager.selectUpdateAsset(release) != null
+      } catch (cancellation: CancellationException) {
+        throw cancellation
+      } catch (_: Exception) {
+        // Transient failure (e.g. no network): keep the last known value.
+      }
+    }
+  }
+
   fun checkForUpdate(manual: Boolean = false) {
     if (!BuildConfig.ENABLE_UPDATE_FEATURE) return
     if (busy() || _uiState.value.awaitingApproval || _uiState.value.selecting) {
@@ -136,7 +176,7 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     if (!manual && _uiState.value.visible) return
     checkJob?.cancel()
     val channel = _updateChannel.value
-    if (manual) _uiState.update { it.copy(visible = true, checking = true, checkError = false, noUpdate = false) }
+    if (manual) _uiState.update { it.copy(visible = true, checking = true, checkError = false, checkErrorRateLimited = false, noUpdate = false) }
     checkJob = viewModelScope.launch {
       try {
         val release = updateManager.checkForUpdate(channel, forceShow = manual)
@@ -144,15 +184,23 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         if (channel != _updateChannel.value || busy()) return@launch
         val asset = release?.let(updateManager::selectUpdateAsset)
         if (release != null && asset != null) {
+          recordSuccessfulCheck()
+          _hasUpdateAvailable.value = true
           _uiState.value = UpdateUiState(visible = true, release = release, asset = asset, selecting = true)
           val file = updateManager.getApkFile(release)
           ensureActive()
           _uiState.update { it.copy(readyToInstall = file != null, selecting = false) }
         } else if (manual) {
-          _uiState.update { it.copy(checking = false, noUpdate = true) }
+          recordSuccessfulCheck()
+          _hasUpdateAvailable.value = false
+          _uiState.update { it.copy(checking = false, noUpdate = true, checkErrorRateLimited = false) }
         }
       } catch (cancellation: CancellationException) {
         throw cancellation
+      } catch (rateLimited: UpdateCheckError.RateLimited) {
+        // Retrying right away would fail the same way; say so instead of the generic error.
+        if (manual) _uiState.update { it.copy(checking = false, selecting = false, checkError = true, checkErrorRateLimited = true) }
+        else _uiState.update { it.copy(selecting = false) }
       } catch (_: Exception) {
         if (manual) _uiState.update { it.copy(checking = false, selecting = false, checkError = true) }
         else _uiState.update { it.copy(selecting = false) }
@@ -225,6 +273,7 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
   fun ignoreVersion() {
     if (busy() || _uiState.value.awaitingApproval) return
     _uiState.value.release?.let { updateManager.ignoreVersion(it.updateKey, _updateChannel.value) }
+    _hasUpdateAvailable.value = false
     dismiss()
   }
 
@@ -235,12 +284,18 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
 
   private fun busy() = _uiState.value.isDownloading || _uiState.value.isInstalling
 
+  private fun recordSuccessfulCheck() {
+    prefs.edit().putLong(LAST_SUCCESSFUL_CHECK_KEY, System.currentTimeMillis()).apply()
+  }
+
   private fun applyTask(task: UpdateTaskState) {
     if (task.stage == UpdateStage.COMPLETE) {
+      _hasUpdateAvailable.value = false
       _uiState.value = UpdateUiState()
       return
     }
     val release = task.release ?: return
+    _hasUpdateAvailable.value = true
     _uiState.update { current ->
       current.copy(
         visible = current.visible || !task.automatic,
@@ -266,5 +321,7 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
   private companion object {
     const val UPDATE_CHECK_STARTUP_DELAY_MS = 1500L
     const val UPDATE_CHANNEL_KEY = "app_update_channel"
+    const val LAST_SUCCESSFUL_CHECK_KEY = "last_successful_update_check_at"
+    const val BADGE_CHECK_DEDUPE_MS = 15 * 60 * 1000L
   }
 }
