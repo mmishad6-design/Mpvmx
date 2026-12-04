@@ -1,16 +1,16 @@
 import { defineConfig } from "blume";
 
 export default defineConfig({
-  title: "mpvmx — MISHAD EDITION",
+  title: "mpvMx — MISHAD EDITION",
   description:
-    "mpvmx is a free, open-source Android media player customized by Mishad. Enjoy video and music playback, subtitles, streaming, playback controls, and a built-in music sleep timer.",
+    "mpvMx is a free, open-source Android media player customized by Mishad. Enjoy video and music playback, subtitles, streaming, playback controls, and a built-in music sleep timer.",
   logo: {
     href: "/",
     image: "/images/icon.svg",
-    text: "mpvmx",
+    text: "mpvMx",
   },
   banner: {
-    content: "mpvmx — MISHAD EDITION",
+    content: "mpvMx — MISHAD EDITION",
     link: {
       href: "https://github.com/mmishad6-design/Mpvmx/releases/latest",
       text: "Download Stable",
@@ -26,14 +26,14 @@ export default defineConfig({
     ],
     cta: {
       href: "https://github.com/mmishad6-design/Mpvmx/releases/latest",
-      label: "Download mpvmx",
+      label: "Download mpvMx",
     },
     repo: true,
   },
   search: {
     provider: "orama",
     popular: [
-      { href: "/docs/getting-started/installation", icon: "download", label: "Install mpvmx" },
+      { href: "/docs/getting-started/installation", icon: "download", label: "Install mpvMx" },
       { href: "/docs/playback/controls-and-gestures", icon: "gamepad-2", label: "Player controls" },
       { href: "/docs/customization/custom-commands", icon: "terminal", label: "Scripting API" },
     ],
@@ -43,7 +43,7 @@ export default defineConfig({
     llmsTxt: {
       enabled: true,
       details:
-        "mpvmx (MISHAD EDITION) is a free, open-source Android media player customized by Mishad and based on the mpvRx project. These docs cover installation, video and music playback, subtitles, streaming, configuration, and scripting.",
+        "mpvMx (MISHAD EDITION) is a free, open-source Android media player customized by Mishad and based on the mpvRx project. These docs cover installation, video and music playback, subtitles, streaming, configuration, and scripting.",
     },
   },
   deployment: {
@@ -66,13 +66,13 @@ export default defineConfig({
         muted: "#b8afd0",
       },
       titles: {
-        "/": "mpvmx — MISHAD EDITION | Android Media Player",
+        "/": "mpvMx — MISHAD EDITION | Android Media Player",
       },
     },
     software: {
       applicationCategory: "MultimediaApplication",
       license: "AGPL-3.0-or-later",
-      name: "mpvmx — MISHAD EDITION",
+      name: "mpvMx — MISHAD EDITION",
       operatingSystem: "Android",
       price: 0,
       sameAs: [

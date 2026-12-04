@@ -36,6 +36,6 @@ object NetworkUserAgent {
         }
     }
 
-    return "mpvmx/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE}; ${Build.MANUFACTURER} ${Build.MODEL})"
+    return "mpvMx/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE}; ${Build.MANUFACTURER} ${Build.MODEL})"
   }
 }

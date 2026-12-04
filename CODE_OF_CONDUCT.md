@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Mpvmx welcomes people with different backgrounds, experience levels, and ways of contributing. Everyone should be able to ask questions, report problems, and discuss changes without harassment or personal attacks.
+mpvMx welcomes people with different backgrounds, experience levels, and ways of contributing. Everyone should be able to ask questions, report problems, and discuss changes without harassment or personal attacks.
 
 ## Expected behavior
 
@@ -23,11 +23,11 @@ Disagreement and criticism are welcome when expressed constructively. A rejected
 
 ## Scope
 
-This policy applies to this repository's issues, pull requests, reviews, and other project-managed spaces. It also applies when someone is explicitly representing Mpvmx in a public space.
+This policy applies to this repository's issues, pull requests, reviews, and other project-managed spaces. It also applies when someone is explicitly representing mpvMx in a public space.
 
 ## Reporting a concern
 
-Contact the [Mpvmx project maintainer](https://github.com/mmishad6-design) through GitHub. If the concern requires privacy, ask for a private reporting channel rather than posting sensitive details publicly.
+Contact the [mpvMx project maintainer](https://github.com/mmishad6-design) through GitHub. If the concern requires privacy, ask for a private reporting channel rather than posting sensitive details publicly.
 
 Include relevant links, a brief account of what happened, and any immediate concerns. Do not include names, sensitive evidence, or private information in a public issue. You can also use GitHub's built-in reporting tools for conduct on GitHub.
 

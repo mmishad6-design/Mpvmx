@@ -19,7 +19,7 @@ The PIN and normalized recovery answer are stored as salted hashes. Choose an an
 
 Long-press or double-tap the top-bar title in Folders, Tree, or Library mode to open the Secure Folder PIN gate. In Tree mode, this also works inside a folder. A single tap still switches the app theme. These shortcuts are available on the normal title bar, not while searching or selecting items.
 
-After setup, enter the PIN to unlock. Biometric authentication can be enabled when Android reports a supported enrolled method. Android handles the biometric prompt; mpvmx does not receive biometric data.
+After setup, enter the PIN to unlock. Biometric authentication can be enabled when Android reports a supported enrolled method. Android handles the biometric prompt; mpvMx does not receive biometric data.
 
 When biometric unlock is enabled and available, opening Secure Folder shows the system authentication prompt first, without opening the PIN keyboard. Successful authentication opens the folder directly. Cancelling the prompt or an authentication error reveals the PIN entry and automatically opens its keyboard, with the biometric retry button below. If biometrics are disabled or unavailable, PIN entry appears immediately.
 
@@ -44,5 +44,5 @@ The Secure Folder row can be hidden from Settings after confirmation. The title 
 The recovery flow verifies the stored security answer before allowing a replacement PIN. The existing PIN remains valid until the new PIN is successfully saved, so abandoning recovery cannot leave the folder open for a new setup.
 
 :::warning
-If both PIN and recovery answer are lost, mpvmx cannot derive them from their hashes. Keep device backups and do not treat Secure Folder as the only copy of important media.
+If both PIN and recovery answer are lost, mpvMx cannot derive them from their hashes. Keep device backups and do not treat Secure Folder as the only copy of important media.
 :::

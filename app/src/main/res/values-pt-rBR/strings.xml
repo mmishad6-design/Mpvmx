@@ -32,7 +32,7 @@
   <string name="pref_liquid_glass_in_hdr_warning_message">O vidro líquido exige que o vídeo seja desenhado por meio de TextureView. O Android converte para SDR o vídeo HDR desenhado dessa forma, então a saída HDR perde o brilho e o contraste extras, e a reprodução pode consumir mais bateria. Desative esta opção a qualquer momento para restaurar o HDR real.</string>
   <string name="pref_liquid_glass_in_hdr_warning_confirm">Ativar mesmo assim</string>
   <string name="pref_appearance_system_font_title">Usar fonte do sistema</string>
-  <string name="pref_appearance_system_font_summary">Usar a fonte do sistema Android em todo o mpvmx no lugar da Google Sans</string>
+  <string name="pref_appearance_system_font_summary">Usar a fonte do sistema Android em todo o mpvMx no lugar da Google Sans</string>
   <string name="pref_appearance_app_font_title">Fonte do aplicativo</string>
   <string name="pref_appearance_app_font_summary">Atual: %1$s</string>
   <string name="pref_appearance_app_font_summary_search">Escolha a fonte integrada, a fonte do sistema Android ou uma fonte para baixar do Google Fonts</string>
@@ -52,7 +52,7 @@
   <string name="pref_appearance_ui_scale_title">Escala da interface do app</string>
   <string name="pref_appearance_ui_scale_summary">Escalar a interface do app para %1$d%%. Reinicie o app para aplicar as alterações.</string>
   <string name="pref_appearance_ui_scale_restart_title">É necessário reiniciar</string>
-  <string name="pref_appearance_ui_scale_restart_message">Reinicie o mpvmx para aplicar a nova escala da interface de %1$d%%.</string>
+  <string name="pref_appearance_ui_scale_restart_message">Reinicie o mpvMx para aplicar a nova escala da interface de %1$d%%.</string>
   <string name="pref_appearance_ui_scale_restart_now">Reiniciar agora</string>
   <string name="pref_appearance_unlimited_name_lines_title">Mostrar nomes completos</string>
   <string name="pref_appearance_unlimited_name_lines_summary">Mostrar nomes completos de pastas e vídeos sem truncamento</string>
@@ -332,7 +332,7 @@ Próximo: NEXT</string>
   <string name="pref_app_language_title">Idioma</string>
   <string name="pref_app_language_system_default">Padrão do sistema</string>
   <string name="pref_app_language_restart_title">É necessário reiniciar</string>
-  <string name="pref_app_language_restart_message">Reinicie o mpvmx para aplicar o novo idioma.</string>
+  <string name="pref_app_language_restart_message">Reinicie o mpvMx para aplicar o novo idioma.</string>
   <string name="pref_app_language_restart_now">Reiniciar agora</string>
   <string name="pref_advanced_mpv_conf_storage_location">Escolher local de armazenamento da configuração</string>
   <string name="pref_advanced_mpv_conf">Editar mpv.conf</string>
@@ -531,7 +531,7 @@ Próximo: NEXT</string>
   <string name="notification_chapter_counter">Capítulo %1$d de %2$d</string>
   <string name="notification_playback_progress">%1$s decorridos - %2$s restantes</string>
   <string name="notification_permission_denied">A permissão de notificações é necessária para os controles de reprodução em segundo plano.</string>
-  <string name="notification_permission_disabled">As notificações estão desativadas para o mpvmx. Ative-as para mostrar os controles de reprodução.</string>
+  <string name="notification_permission_disabled">As notificações estão desativadas para o mpvMx. Ative-as para mostrar os controles de reprodução.</string>
   <string name="notification_disabled_in_advanced_settings">Ative as notificações nas configurações avançadas para usar a reprodução em segundo plano.</string>
   <string name="pref_advanced_notification_style">Estilo da notificação</string>
   <!-- Media Info Activity -->
@@ -1264,15 +1264,15 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="ui_playlist_created_successfully">Playlist criada com sucesso</string>
   <string name="ui_why_do_i_see_this">Por que estou vendo isso?</string>
   <string name="ui_why_this_permission_is_needed">Por que esta permissão é necessária</string>
-  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">O mpvmx precisa acessar seus arquivos de vídeo para oferecer sua funcionalidade principal como player de mídia.</string>
+  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">O mpvMx precisa acessar seus arquivos de vídeo para oferecer sua funcionalidade principal como player de mídia.</string>
   <string name="ui_the_permission_is_used_exclusively_for">A permissão é usada exclusivamente para:</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• Descobrir e exibir seus arquivos de vídeo
 • Reproduzir conteúdo de mídia
 • Carregar arquivos de legenda</string>
-  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">O mpvmx sempre exigiu permissão de acesso ao armazenamento, pois ela é essencial para localizar todos os arquivos de mídia e legenda no dispositivo, inclusive os não compatíveis com o sistema.</string>
+  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">O mpvMx sempre exigiu permissão de acesso ao armazenamento, pois ela é essencial para localizar todos os arquivos de mídia e legenda no dispositivo, inclusive os não compatíveis com o sistema.</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">No entanto, devido a uma mudança na política de segurança, apps criados para Android 11 ou superior agora precisam de uma permissão adicional para continuar com o mesmo acesso.</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">Esta permissão é usada apenas para descobrir automaticamente arquivos de mídia e legenda no dispositivo e não permite que acessemos de forma alguma os dados privados armazenados por outros apps.</string>
-  <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">O mpvmx é um projeto de código aberto. Você pode revisar o código-fonte e verificar como as permissões são usadas em nosso repositório do GitHub:</string>
+  <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">O mpvMx é um projeto de código aberto. Você pode revisar o código-fonte e verificar como as permissões são usadas em nosso repositório do GitHub:</string>
   <string name="ui_be_rest_assured_your_privacy_is_our_utmost_priority_and_we_neith">Fique tranquilo: sua privacidade é nossa maior prioridade. Não acessamos seus arquivos para outros fins nem os transferimos ou armazenamos em nossos servidores. Eles permanecem seguros no dispositivo.</string>
   <string name="ui_app_permissions">Permissões do aplicativo</string>
   <string name="ui_permissions_setup_subtitle">Configure as permissões para ativar os recursos principais e a reprodução de mídia.</string>
@@ -1354,13 +1354,13 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="ui_privacy_policy">Política de privacidade</string>
   <string name="ui_device_info">Informações do dispositivo</string>
   <string name="ui_buy_me_a_coffee">Pague-me um café</string>
-  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">Se você gosta do mpvmx, considere apoiar o desenvolvimento. Toda ajuda conta!</string>
+  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">Se você gosta do mpvMx, considere apoiar o desenvolvimento. Toda ajuda conta!</string>
   <string name="ui_upi_id">ID UPI</string>
   <string name="ui_send_love">Enviar carinho</string>
   <string name="ui_auto_check_for_updates">Verificar atualizações automaticamente</string>
   <string name="ui_check_on_startup">Verificar ao iniciar</string>
   <string name="ui_check_for_updates_now">Verificar atualizações agora</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpvrx">Principais dependências de código aberto usadas pelo mpvmx.</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpvrx">Principais dependências de código aberto usadas pelo mpvMx.</string>
   <string name="ui_copy_upi_id">Copiar ID UPI</string>
   <string name="ui_already_using_latest_version">Você já está usando a versão mais recente</string>
   <string name="ui_no_upi_app_found">Nenhum app UPI encontrado</string>
@@ -1814,7 +1814,7 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="seerr_status_requested">Solicitado</string>
   <string name="seerr_approve">Aprovar</string>
   <string name="seerr_decline">Recusar</string>
-  <string name="seerr_play_in_jellyfin">Reproduzir no mpvmx</string>
+  <string name="seerr_play_in_jellyfin">Reproduzir no mpvMx</string>
   <string name="seerr_search_placeholder">Pesquisar filmes e séries no Seerr…</string>
   <string name="ui_release_channel">Canal de lançamento</string>
   <string name="ui_install_stable">Instalar versão estável</string>
@@ -1866,7 +1866,7 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="storage_permission_needed_desc">Conceda acesso ao armazenamento para navegar e reproduzir suas mídias.</string>
   <string name="storage_permission_grant">Conceder acesso</string>
   <string name="pref_player_web_stream_links_title">Abrir links de sites de streaming</string>
-  <string name="pref_player_web_stream_links_summary">Oferecer o mpvmx para links de sites de streaming compatíveis e links compartilhados como texto. Arquivos e URLs diretas de mídia continuam disponíveis quando a opção está desativada.</string>
+  <string name="pref_player_web_stream_links_summary">Oferecer o mpvMx para links de sites de streaming compatíveis e links compartilhados como texto. Arquivos e URLs diretas de mídia continuam disponíveis quando a opção está desativada.</string>
 
   <string name="btn_label_scopes">Escopos</string>
   <string name="scopes_title">Escopos</string>
@@ -2283,7 +2283,7 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="oss_anime4k_description">Shaders de ampliação e restauração em tempo real para vídeos animados.</string>
   <string name="oss_hdr_toys_description">Shaders de mapeamento de tons HDR, gama e funções de transferência.</string>
   <string name="pref_auto_backup_title">Backup automático das configurações</string>
-  <string name="pref_auto_backup_summary">Salva as configurações alteradas em Configuration/Backup quando o mpvmx vai para segundo plano. Os sete backups mais recentes são mantidos.</string>
+  <string name="pref_auto_backup_summary">Salva as configurações alteradas em Configuration/Backup quando o mpvMx vai para segundo plano. Os sete backups mais recentes são mantidos.</string>
   <string name="pref_auto_backup_select_folder">Selecione primeiro uma pasta de configuração</string>
   <string name="pref_auto_backup_last_backup">Último backup: %1$s</string>
   <string name="watch_stats_title">Estatísticas de reprodução</string>
@@ -2298,10 +2298,10 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="watch_stats_reset_confirm">Redefinir todas as estatísticas de reprodução? Seu histórico, status de visualização e playlists serão mantidos.</string>
   <string name="pref_debug_log_size_title">Limite do tamanho dos logs</string>
   <string name="pref_debug_log_size_summary">Mantém até %1$d MB no visualizador e nos diagnósticos compartilhados.</string>
-  <string name="onboarding_configuration_title">Configurar armazenamento do mpvmx</string>
+  <string name="onboarding_configuration_title">Configurar armazenamento do mpvMx</string>
   <string name="onboarding_configuration_desc">Escolha a pasta de configuração usada para ajustes, backups, scripts, legendas e downloads.</string>
   <string name="onboarding_configuration_card_title">Pasta de configuração</string>
-  <string name="onboarding_configuration_card_desc">Selecione a pasta de configuração do mpvmx. Ajustes na raiz ou em Backup serão restaurados automaticamente.</string>
+  <string name="onboarding_configuration_card_desc">Selecione a pasta de configuração do mpvMx. Ajustes na raiz ou em Backup serão restaurados automaticamente.</string>
   <string name="onboarding_configuration_restoring">Verificando backups de ajustes…</string>
   <string name="onboarding_configuration_no_backup">Pasta configurada. Os downloads usarão Configuration/Downloads.</string>
   <string name="onboarding_configuration_restored">Ajustes restaurados de %1$s. Os downloads usarão Configuration/Downloads.</string>
@@ -2404,9 +2404,9 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="folder_blacklist_audio">Áudio</string>
   <string name="subtitle_source_search_hint">Pesquisar fontes de legendas</string>
   <string name="subtitle_sources_load_error">Não foi possível carregar as fontes de legendas</string>
-  <string name="media_widget_name">Reprodução do mpvmx</string>
+  <string name="media_widget_name">Reprodução do mpvMx</string>
   <string name="media_widget_description">Controlar a reprodução de áudio e vídeo</string>
-  <string name="media_widget_pill_name">Barra de música do mpvmx</string>
+  <string name="media_widget_pill_name">Barra de música do mpvMx</string>
   <string name="media_widget_pill_description">Controles compactos de reprodução de música</string>
   <string name="media_widget_empty">Nada em reprodução</string>
   <string name="media_widget_audio">Áudio</string>
@@ -2693,13 +2693,13 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="update_checking_download">Verificando o APK baixado…</string>
   <string name="update_check_failed">Não foi possível verificar atualizações. Verifique a conexão ou tente mais tarde.</string>
   <string name="update_auto_install">Baixar e instalar automaticamente</string>
-  <string name="update_auto_install_summary">Baixe em redes sem limite de dados e instale quando o mpvmx não estiver em uso. O Android pode pedir sua aprovação.</string>
+  <string name="update_auto_install_summary">Baixe em redes sem limite de dados e instale quando o mpvMx não estiver em uso. O Android pode pedir sua aprovação.</string>
   <string name="update_download_and_install">Baixar e instalar</string>
   <string name="update_background_downloading">Baixando atualização do aplicativo…</string>
   <string name="update_installing">Instalando atualização…</string>
   <string name="update_approval_required">O Android precisa da sua aprovação para concluir a instalação. Toque em Confirmar instalação.</string>
   <string name="update_confirm_install">Confirmar instalação</string>
-  <string name="update_install_complete">Atualização instalada. Toque para abrir o mpvmx.</string>
+  <string name="update_install_complete">Atualização instalada. Toque para abrir o mpvMx.</string>
   <string name="update_download_waiting">Aguardando a rede ou tentando baixar novamente…</string>
   <string name="pref_appearance_thumbnail_generator_title">Gerador de miniaturas</string>
   <string name="pref_thumbnail_generator_native">Extração direta</string>
@@ -2730,7 +2730,7 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="jellyfin_open_trailer_error">Nenhum aplicativo disponível para abrir trailers.</string>
   <string name="no_app_for_action">Nenhum aplicativo neste dispositivo consegue abrir isto.</string>
   <string name="tv_picker_file_exists">Já existe um arquivo com este nome.</string>
-  <string name="tv_picker_no_access">O mpvmx não pode acessar este local.</string>
+  <string name="tv_picker_no_access">O mpvMx não pode acessar este local.</string>
   <string name="jellyfin_libraries">Bibliotecas</string>
   <string name="jellyfin_continue_watching">Continuar assistindo</string>
   <string name="jellyfin_latest_movies">Filmes recentes</string>
@@ -2738,7 +2738,7 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="jellyfin_top_picks">Escolhas para você</string>
   <string name="jellyfin_top_picks_subtitle">Popular e em alta no seu servidor</string>
   <string name="jellyfin_music_subtitle">Álbuns e faixas</string>
-  <string name="jellyfin_connect_message">Assista à sua biblioteca com a decodificação por hardware do mpvmx, sem transcodificação.</string>
+  <string name="jellyfin_connect_message">Assista à sua biblioteca com a decodificação por hardware do mpvMx, sem transcodificação.</string>
   <string name="jellyfin_empty_folder_message">Ainda não há mídia nesta pasta.</string>
   <string name="jellyfin_no_results_message">Nada corresponde a “%1$s”. Tente outro título ou categoria.</string>
   <string name="jellyfin_filter_all">Tudo</string>
@@ -2896,7 +2896,7 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="motion_status_unsupported_build">Apenas na versão FongMi</string>
   <string name="motion_status_unsupported_device">Requer Vulkan 1.3 (Android 13 ou superior)</string>
   <string name="motion_status_needs_renderer">Requer GPU Next + Vulkan</string>
-  <string name="motion_status_unsupported_libmpv">Indisponível nesta compilação do mpv. Atualize o mpvmx.</string>
+  <string name="motion_status_unsupported_libmpv">Indisponível nesta compilação do mpv. Atualize o mpvMx.</string>
   <string name="motion_status_config_owned">Definido pelo mpv.conf</string>
   <string name="motion_status_renderer_restart">Reabra o vídeo para aplicar</string>
   <string name="motion_status_needs_display_sync">A opção video-sync do mpv.conf deve ser display-*</string>
@@ -2946,7 +2946,7 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="lyrics_editor_title">Editar letra</string>
   <string name="lyrics_sync_timing">Ajustar sincronização</string>
   <string name="lyrics_editor_instructions">Edite as linhas, selecione uma delas e toque em Marcar tempo enquanto a música toca. Essa ação seleciona a próxima linha.</string>
-  <string name="lyrics_editor_storage">Salvo apenas no mpvmx. Seu arquivo de áudio não é alterado.</string>
+  <string name="lyrics_editor_storage">Salvo apenas no mpvMx. Seu arquivo de áudio não é alterado.</string>
   <string name="lyrics_editor_line">Linha %1$d</string>
   <string name="lyrics_editor_line_options">Opções da linha %1$d da letra</string>
   <string name="lyrics_editor_untimed">--:--.---</string>
@@ -2990,23 +2990,23 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="wallpaper_link_invalid">Digite um link de imagem http ou https.</string>
   <string name="wallpaper_link_failed">Não foi possível baixar uma imagem deste link.</string>
   <string name="remote_settings_title_tv">Controle pelo celular</string>
-  <string name="remote_settings_summary_tv">Controle o mpvmx e digite links a partir de um celular na mesma rede</string>
+  <string name="remote_settings_summary_tv">Controle o mpvMx e digite links a partir de um celular na mesma rede</string>
   <string name="remote_settings_title_phone">Controle da TV</string>
-  <string name="remote_settings_summary_phone">Controle o mpvmx na sua TV e digite links a partir deste celular</string>
+  <string name="remote_settings_summary_phone">Controle o mpvMx na sua TV e digite links a partir deste celular</string>
   <string name="remote_tv_enable">Permitir controle pelo celular</string>
-  <string name="remote_tv_enable_summary">Celulares na mesma rede podem solicitar pareamento enquanto o mpvmx estiver aberto. Você aprova cada celular aqui na TV.</string>
+  <string name="remote_tv_enable_summary">Celulares na mesma rede podem solicitar pareamento enquanto o mpvMx estiver aberto. Você aprova cada celular aqui na TV.</string>
   <string name="remote_tv_address">Esta TV: %1$s</string>
   <string name="remote_tv_address_unavailable">Conecte esta TV a uma rede para ver o endereço.</string>
-  <string name="remote_tv_how_to">No celular, abra o mpvmx, vá a Configurações &gt; Controle da TV e escolha esta TV. Se ela não aparecer, digite o endereço acima.</string>
+  <string name="remote_tv_how_to">No celular, abra o mpvMx, vá a Configurações &gt; Controle da TV e escolha esta TV. Se ela não aparecer, digite o endereço acima.</string>
   <string name="remote_tv_paired_phones">Celulares pareados</string>
   <string name="remote_tv_no_paired_phones">Nenhum celular pareado ainda.</string>
   <string name="remote_tv_remove">Remover</string>
   <string name="remote_pair_title">Parear controle pelo celular?</string>
-  <string name="remote_pair_message">%1$s quer controlar o mpvmx. Permita apenas se o celular mostrar este código.</string>
+  <string name="remote_pair_message">%1$s quer controlar o mpvMx. Permita apenas se o celular mostrar este código.</string>
   <string name="remote_pair_allow">Permitir</string>
   <string name="remote_pair_deny">Negar</string>
   <string name="remote_phone_searching">Procurando TVs nesta rede…</string>
-  <string name="remote_phone_no_tvs">Nenhuma TV encontrada ainda. Abra o mpvmx na TV ou digite o endereço mostrado nas configurações de Controle pelo celular.</string>
+  <string name="remote_phone_no_tvs">Nenhuma TV encontrada ainda. Abra o mpvMx na TV ou digite o endereço mostrado nas configurações de Controle pelo celular.</string>
   <string name="remote_phone_address_label">Endereço da TV</string>
   <string name="remote_phone_connect">Conectar</string>
   <string name="remote_phone_forget">Esquecer</string>
@@ -3031,12 +3031,12 @@ Reinicie o aplicativo para que todas as alterações entrem em vigor.</string>
   <string name="remote_phone_fast_forward">Avançar</string>
   <string name="remote_phone_volume_down">Diminuir volume</string>
   <string name="remote_phone_volume_up">Aumentar volume</string>
-  <string name="remote_error_unreachable">Não foi possível acessar a TV. Verifique se os dois dispositivos estão na mesma rede e se o mpvmx está aberto na TV.</string>
+  <string name="remote_error_unreachable">Não foi possível acessar a TV. Verifique se os dois dispositivos estão na mesma rede e se o mpvMx está aberto na TV.</string>
   <string name="remote_error_denied">A TV recusou o pareamento.</string>
   <string name="remote_error_busy">A TV já está exibindo outra solicitação de pareamento.</string>
   <string name="remote_error_verification">Não foi possível verificar a TV. Tente novamente ou selecione Esquecer e faça o pareamento de novo.</string>
   <string name="remote_error_disconnected">Desconectado da TV.</string>
-  <string name="remote_error_background">Abra o mpvmx na TV para controlá-la.</string>
+  <string name="remote_error_background">Abra o mpvMx na TV para controlá-la.</string>
   <string name="remote_error_invalid_address">Digite o endereço mostrado na TV, como 192.168.1.20:47821.</string>
   <string name="btn_label_motion_interpolation">Interpolação de movimento</string>
   <string name="network_dlna_description_path">Caminho da descrição do dispositivo</string>

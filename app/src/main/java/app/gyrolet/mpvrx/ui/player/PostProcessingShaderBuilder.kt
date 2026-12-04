@@ -135,7 +135,7 @@ object NaturalColorsShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Natural Colours (mpvmx)
+//!DESC Natural Colours (mpvMx)
 
 #define PP_LUMA   ${f(p.naturalLuma)}
 #define PP_CHROMA ${f(p.naturalChroma)}
@@ -165,7 +165,7 @@ object LevelsShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Levels (mpvmx)
+//!DESC Levels (mpvMx)
 
 #define PP_IN_BLACK   ${f(p.levelsInputBlack)}
 #define PP_IN_WHITE   ${f(p.levelsInputWhite)}
@@ -188,7 +188,7 @@ object SharpenShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Sharpen (mpvmx)
+//!DESC Sharpen (mpvMx)
 
 #define PP_AMOUNT ${f(p.sharpenAmount)}
 
@@ -210,7 +210,7 @@ object BloomShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Bloom (mpvmx)
+//!DESC Bloom (mpvMx)
 
 #define PP_RADIUS ${f(p.bloomRadius)}
 #define PP_AMOUNT ${f(p.bloomAmount)}
@@ -244,7 +244,7 @@ object DenoiseShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Denoise (mpvmx)
+//!DESC Denoise (mpvMx)
 
 #define PP_STRENGTH ${f(p.denoiseStrength)}
 #define PP_RADIUS   ${f(p.denoiseRadius)}
@@ -284,7 +284,7 @@ object CelShadingShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Cel Shading (mpvmx)
+//!DESC Cel Shading (mpvMx)
 
 #define PP_BANDS             ${f(p.celBands)}
 #define PP_BAND_CONTRAST     ${f(p.celBandContrast)}
@@ -342,7 +342,7 @@ object FilmicCurveShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Filmic Curve (mpvmx)
+//!DESC Filmic Curve (mpvMx)
 
 #define PP_EXPOSURE ${f(p.filmicExposure)}
 #define PP_TOE      ${f(p.filmicToe)}
@@ -364,7 +364,7 @@ object BlurShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Blur (mpvmx)
+//!DESC Blur (mpvMx)
 
 #define PP_RADIUS       ${f(p.blurRadius)}
 #define PP_STRENGTH     ${f(p.blurStrength)}
@@ -415,7 +415,7 @@ object CartoonSoftShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Cartoon Soft (mpvmx)
+//!DESC Cartoon Soft (mpvMx)
 
 #define PP_EDGE       ${f(p.cartoonSoftEdgeStrength)}
 #define PP_SHADOW     ${f(p.cartoonSoftShadowGuard)}
@@ -459,7 +459,7 @@ object ChromaticAberrationShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Chromatic Aberration (mpvmx)
+//!DESC Chromatic Aberration (mpvMx)
 
 #define PP_STRENGTH ${f(p.caStrength)}
 #define PP_FALLOFF  ${f(p.caFalloff)}
@@ -483,7 +483,7 @@ object DebandShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Deband (mpvmx)
+//!DESC Deband (mpvMx)
 
 #define PP_THRESHOLD ${f(p.debandThreshold)}
 #define PP_RADIUS    ${f(p.debandRadius)}
@@ -527,7 +527,7 @@ object FilmGrainShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Film Grain (mpvmx)
+//!DESC Film Grain (mpvMx)
 
 #define PP_INTENSITY ${f(p.grainIntensity)}
 #define PP_SIZE      ${f(p.grainSize)}
@@ -557,7 +557,7 @@ object ScanlinesShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Scanlines (mpvmx)
+//!DESC Scanlines (mpvMx)
 
 #define PP_DENSITY    ${f(p.scanlinesDensity)}
 #define PP_INTENSITY  ${f(p.scanlinesIntensity)}
@@ -582,7 +582,7 @@ object SplitToningShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Split Toning (mpvmx)
+//!DESC Split Toning (mpvMx)
 
 #define PP_SHADOW_HUE          ${f(p.splitShadowHue)}
 #define PP_SHADOW_STRENGTH     ${f(p.splitShadowStrength)}
@@ -612,7 +612,7 @@ object VignetteShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC Vignette (mpvmx)
+//!DESC Vignette (mpvMx)
 
 #define PP_STRENGTH ${f(p.vignetteStrength)}
 #define PP_ASPECT   ${f(p.vignetteAspect)}
@@ -633,7 +633,7 @@ object WhiteBalanceShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC White Balance (mpvmx)
+//!DESC White Balance (mpvMx)
 
 #define PP_TEMPERATURE ${f(p.wbTemperature)}
 #define PP_TINT        ${f(p.wbTint)}
@@ -671,7 +671,7 @@ object CRTShaderBuilder {
   fun build(p: PostProcessingParams): String = """
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC CRT (mpvmx)
+//!DESC CRT (mpvMx)
 
 #define PP_DENSITY    ${f(p.crtDensity)}
 #define PP_ROLL_SPEED ${f(p.crtRollSpeed)}

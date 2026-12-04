@@ -1,12 +1,12 @@
-<!-- mpvmx README — redesigned 2026-12-01.
-     All mpvmx branding, wording, screenshots and links below are original to this project. -->
+<!-- mpvMx README — redesigned 2026-12-01.
+     All mpvMx branding, wording, screenshots and links below are original to this project. -->
 
 <div align="center">
 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
-    <img src=".github/readme/hero-dark.svg" width="840" alt="mpvmx — MISHAD EDITION">
+    <img src=".github/readme/hero-dark.svg" width="840" alt="mpvMx — MISHAD EDITION">
   </picture>
 
   <h3>A free, customizable Android media player — made for video and music.</h3>
@@ -23,7 +23,7 @@
 
   <p>
     <a href="#download"><strong>⬇️ Download</strong></a> &nbsp;·&nbsp;
-    <a href="#why-mpvmx">Why mpvmx?</a> &nbsp;·&nbsp;
+    <a href="#why-mpvmx">Why mpvMx?</a> &nbsp;·&nbsp;
     <a href="#showcase">Screenshots</a> &nbsp;·&nbsp;
     <a href="#features">Features</a> &nbsp;·&nbsp;
     <a href="#support-mpvmx">Support</a>
@@ -33,7 +33,7 @@
 
 ---
 
-## Why mpvmx?
+## Why mpvMx?
 
 <table>
   <tr>
@@ -72,7 +72,7 @@
 
 <div align="center">
 
-### 📥 mpvmx Stable — v3.0.2.6
+### 📥 mpvMx Stable — v3.0.2.6
 
 **Latest stable release · 3 December 2026 · Downloaded 1,100+ times**
 
@@ -93,33 +93,33 @@
 <table>
   <tr>
     <td colspan="2" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player-controls.jpg" width="100%" alt="mpvmx video player — 4K HDR with Dolby Vision badge strip">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player-controls.jpg" width="100%" alt="mpvMx video player — 4K HDR with Dolby Vision badge strip">
       <br><sub><strong>Video player</strong> — 4K HDR, Dolby Vision, H.265, 5.1 audio and subtitles, with the format badge strip</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlist-window.jpg" width="100%" alt="mpvmx Now Playing queue">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlist-window.jpg" width="100%" alt="mpvMx Now Playing queue">
       <br><sub><strong>Now Playing queue</strong> — see what's up next and reorder it</sub>
     </td>
     <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapter-navigation.jpg" width="100%" alt="mpvmx chapters and bookmarks">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapter-navigation.jpg" width="100%" alt="mpvMx chapters and bookmarks">
       <br><sub><strong>Chapters / Bookmarks</strong> — jump to any chapter</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/music-player.jpg" width="100%" alt="mpvmx built-in music player">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/music-player.jpg" width="100%" alt="mpvMx built-in music player">
       <br><sub><strong>Music player</strong> — FLAC lossless with a built-in sleep timer</sub>
     </td>
     <td width="50%" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about-screen.jpg" width="100%" alt="mpvmx About screen with device info">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about-screen.jpg" width="100%" alt="mpvMx About screen with device info">
       <br><sub><strong>About</strong> — version, device and engine info</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/support-screen.jpg" width="50%" alt="mpvmx Support screen">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/support-screen.jpg" width="50%" alt="mpvMx Support screen">
       <br><sub><strong>Support</strong> — Treat Me a Coffee, community and GitHub</sub>
     </td>
   </tr>
@@ -129,7 +129,7 @@
 
 ## Features
 
-mpvmx brings video playback, music listening and practical player controls together in one Android app. Expand a section to explore what is included.
+mpvMx brings video playback, music listening and practical player controls together in one Android app. Expand a section to explore what is included.
 
 <details>
 <summary>
@@ -158,7 +158,7 @@ mpvmx brings video playback, music listening and practical player controls toget
 | Dedicated music mode | A focused interface for listening to audio. |
 | Playback controls | Control music playback from the built-in player. |
 | Music sleep timer | Choose 15, 30, 45 or 60 minutes, or set a custom duration. |
-| Automatic pause | When the timer ends, mpvmx pauses music playback automatically. |
+| Automatic pause | When the timer ends, mpvMx pauses music playback automatically. |
 | Designed for listening | The music sleep timer affects music playback; it is not a general video sleep timer. |
 
 </details>
@@ -218,7 +218,7 @@ mpvmx brings video playback, music listening and practical player controls toget
 
 | Feature | Details |
 | --- | --- |
-| Release updates | Check releases published in the official mpvmx GitHub repository. |
+| Release updates | Check releases published in the official mpvMx GitHub repository. |
 | ARM64-v8a | Recommended APK for most modern Android phones. |
 | Universal APK | A single APK for supported device architectures. |
 | Release notes | Review release notes before installing an update. |
@@ -233,7 +233,7 @@ mpvmx brings video playback, music listening and practical player controls toget
 
 ## Websites &amp; Deployments
 
-The mpvmx project has multiple web deployment addresses. The primary public website is the main Cloudflare Pages deployment.
+The mpvMx project has multiple web deployment addresses. The primary public website is the main Cloudflare Pages deployment.
 
 | Purpose | Website |
 | --- | --- |
@@ -243,25 +243,25 @@ The mpvmx project has multiple web deployment addresses. The primary public webs
 | Vercel deployment (Mishad) | [mishad-mpvmx.vercel.app](https://mishad-mpvmx.vercel.app) |
 | Vercel deployment (MPVMX) | [mpvmx.vercel.app](https://mpvmx.vercel.app) |
 
-For the official project source, releases and issue tracking, visit the [mpvmx GitHub repository](https://github.com/mmishad6-design/Mpvmx).
+For the official project source, releases and issue tracking, visit the [mpvMx GitHub repository](https://github.com/mmishad6-design/Mpvmx).
 
 ## Project &amp; Credits
 
-**mpvmx — MISHAD EDITION** is a free, open-source Android media player customized and maintained by **Mishad**.
+**mpvMx — MISHAD EDITION** is a free, open-source Android media player customized and maintained by **Mishad**.
 
-mpvmx is a customized community fork of [mpvRx](https://github.com/Riteshp2001/mpvRx), which provides the upstream project foundation. The mpv project and its contributors are also acknowledged in the source and license notices. This repository contains the mpvmx-specific identity, customizations and additions.
+mpvMx is a customized community fork of [mpvRx](https://github.com/Riteshp2001/mpvRx), which provides the upstream project foundation. The mpv project and its contributors are also acknowledged in the source and license notices. This repository contains the mpvMx-specific identity, customizations and additions.
 
 - **Edition:** MISHAD EDITION
 - **Designed &amp; customized by:** Mishad
 - **Contact:** [Telegram @xyz9825](https://t.me/xyz9825)
-- **Official channel:** [@mpvmx](https://t.me/mpvmx)
+- **Official channel:** [@mpvMx](https://t.me/mpvmx)
 - **Community group:** [@mpvmxofficial](https://t.me/mpvmxofficial)
 - **Source code:** [mmishad6-design/Mpvmx](https://github.com/mmishad6-design/Mpvmx)
 - **Upstream project:** [Riteshp2001/mpvRx](https://github.com/Riteshp2001/mpvRx)
 
 Upstream copyright notices, license terms and required attributions are retained. See [CITATION.md](CITATION.md) for acknowledgments and [LICENSE](LICENSE) for the full GNU Affero General Public License.
 
-## Support mpvmx
+## Support mpvMx
 
 ### Treat Me a Coffee ☕
 
@@ -269,7 +269,7 @@ Upstream copyright notices, license terms and required attributions are retained
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/treat-coffee-qr-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/treat-coffee-qr-light.svg">
-    <img src=".github/readme/treat-coffee-qr-light.svg" width="280" height="280" alt="Scan to send BNB to mpvmx — Treat Me a Coffee QR code">
+    <img src=".github/readme/treat-coffee-qr-light.svg" width="280" height="280" alt="Scan to send BNB to mpvMx — Treat Me a Coffee QR code">
   </picture>
 </p>
 
@@ -286,7 +286,7 @@ Upstream copyright notices, license terms and required attributions are retained
 0x33D54Fe1bb30657De7214B0581cA6D8fC9e65b8D
 ```
 
-> ⚠️ **Important:** Send only through BNB Smart Chain (BEP-20). Using another network may cause permanent loss of funds. mpvmx does not initiate transactions.
+> ⚠️ **Important:** Send only through BNB Smart Chain (BEP-20). Using another network may cause permanent loss of funds. mpvMx does not initiate transactions.
 
 ### Community
 
@@ -306,7 +306,7 @@ For automated builds and release artifacts, visit [GitHub Actions](https://githu
 
 ## License
 
-mpvmx is distributed under **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**. See [LICENSE](LICENSE).
+mpvMx is distributed under **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**. See [LICENSE](LICENSE).
 
 ---
 

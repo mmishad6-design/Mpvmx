@@ -1,4 +1,4 @@
-# mpvmx Support
+# mpvMx Support
 
 ## Support the project
 
