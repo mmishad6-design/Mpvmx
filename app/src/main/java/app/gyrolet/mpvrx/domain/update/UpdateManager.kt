@@ -11,6 +11,7 @@ package app.gyrolet.mpvrx.domain.update
 
 import android.content.Context
 import android.os.Build
+import android.util.Log
 import androidx.core.content.pm.PackageInfoCompat
 import app.gyrolet.mpvrx.BuildConfig
 import app.gyrolet.mpvrx.network.awaitResponse
@@ -31,6 +32,18 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.Request
+
+/** Typed failure of an update check, so the UI can tell a rate limit from a dead network. */
+sealed class UpdateCheckError(message: String) : IOException(message) {
+  /** GitHub (or the feed) refused the check: HTTP 403 / 429. Retrying soon will fail the same way. */
+  class RateLimited(val code: Int) : UpdateCheckError("Update check rate limited (HTTP $code)")
+
+  /** No route to the server at all (offline, DNS, TLS, timeout). */
+  class Network(cause: Throwable) : UpdateCheckError("Update check failed: ${cause.message}")
+
+  /** The server answered with an unexpected status. */
+  class Server(val code: Int) : UpdateCheckError("Update check failed (HTTP $code)")
+}
 
 /** Signals that the resuming attempt must be abandoned and retried without a Range header. */
 private object RetryWithoutRangeSignal : IOException("Stored partial is not resumable")
@@ -58,12 +71,7 @@ class UpdateManager(
     // must never be offered another app's build. Until mpvmx publishes its
     // own experimental feed, experimental checks always report "no update".
     if (channel == AppUpdateChannel.EXPERIMENTAL) return null
-    val release =
-      when (channel) {
-        AppUpdateChannel.STABLE -> getLatestRelease(STABLE_RELEASE_URL)
-        AppUpdateChannel.PREVIEW -> getLatestPreviewRelease(PREVIEW_RELEASE_URL)
-        AppUpdateChannel.EXPERIMENTAL -> null
-      } ?: return null
+    val release = getChannelRelease(channel) ?: return null
     if (selectUpdateAsset(release) == null) {
       return null
     }
@@ -146,26 +154,86 @@ class UpdateManager(
       .apply()
   }
 
+  /**
+   * The channel's latest release, preferring the Cloudflare feed
+   * (`mpvmx.pages.dev/api/latest-update`): the feed fetches GitHub server-side
+   * with a token (5,000 requests/hour) and caches for 15 minutes, so the app
+   * never depends on GitHub's unauthenticated limit (60/hour per shared IP).
+   * If the feed is down or unparsable, fall back to the GitHub API — a Pages
+   * outage degrades to the old behaviour instead of a hard failure.
+   */
+  private suspend fun getChannelRelease(channel: AppUpdateChannel): Release? {
+    runCatching { fetchFeedRelease(channel) }
+      .onFailure { error -> Log.w(TAG, "Update feed unavailable, falling back to GitHub API", error) }
+      .getOrNull()
+      ?.let { return it }
+    return when (channel) {
+      AppUpdateChannel.STABLE -> getLatestRelease(STABLE_RELEASE_URL)
+      AppUpdateChannel.PREVIEW -> getLatestPreviewRelease(PREVIEW_RELEASE_URL)
+      AppUpdateChannel.EXPERIMENTAL -> null
+    }
+  }
+
+  private suspend fun fetchFeedRelease(channel: AppUpdateChannel): Release? =
+    withContext(Dispatchers.IO) {
+      val request = Request.Builder().url(UPDATE_FEED_URL).header("Cache-Control", "no-cache").build()
+      client.newCall(request).awaitResponse().use { response ->
+        if (!response.isSuccessful) throw IOException("Update feed returned HTTP ${response.code}")
+        val feed = json.decodeFromString<UpdateFeed>(response.body.string())
+        when (channel) {
+          AppUpdateChannel.STABLE -> feed.stable
+          AppUpdateChannel.PREVIEW -> feed.preview
+          AppUpdateChannel.EXPERIMENTAL -> null
+        }
+      }
+    }
+
+  private fun httpError(response: okhttp3.Response): UpdateCheckError =
+    if (response.code == 403 || response.code == 429) {
+      UpdateCheckError.RateLimited(response.code)
+    } else {
+      UpdateCheckError.Server(response.code)
+    }
+
   /** GitHub exposes prereleases through the releases collection, not /releases/latest. */
   private suspend fun getLatestPreviewRelease(url: String): Release? =
     withContext(Dispatchers.IO) {
       val request = Request.Builder().url(url).header("Cache-Control", "no-cache").build()
-      client.newCall(request).awaitResponse().use { response ->
-        if (!response.isSuccessful) throw IOException("Unexpected code $response")
-        json.decodeFromString<List<Release>>(response.body.string())
-          .firstOrNull { it.prerelease && !it.draft && it.isPreview }
+      try {
+        client.newCall(request).awaitResponse().use { response ->
+          if (!response.isSuccessful) throw httpError(response)
+          // NOTE: the GitHub list is not newest-first (r98 was listed before
+          // r104 live), so take the highest build number, not the first match.
+          json.decodeFromString<List<Release>>(response.body.string())
+            .filter { it.prerelease && !it.draft && it.isPreview }
+            .maxByOrNull { it.previewBuildNumber ?: -1 }
+        }
+      } catch (error: UpdateCheckError) {
+        Log.w(TAG, "GitHub preview check failed", error)
+        throw error
+      } catch (error: IOException) {
+        Log.w(TAG, "GitHub preview check failed", error)
+        throw UpdateCheckError.Network(error)
       }
     }
 
   private suspend fun getLatestRelease(url: String, allowMissing: Boolean = false): Release? =
     withContext(Dispatchers.IO) {
       val request = Request.Builder().url(url).header("Cache-Control", "no-cache").build()
-      client.newCall(request).awaitResponse().use { response ->
-        // The channel becomes available after the first successful signed CI publication.
-        if (allowMissing && response.code == 404) return@withContext null
-        if (!response.isSuccessful) throw IOException("Unexpected code $response")
-        val responseBody = response.body.string()
-        json.decodeFromString<Release>(responseBody)
+      try {
+        client.newCall(request).awaitResponse().use { response ->
+          // The channel becomes available after the first successful signed CI publication.
+          if (allowMissing && response.code == 404) return@withContext null
+          if (!response.isSuccessful) throw httpError(response)
+          val responseBody = response.body.string()
+          json.decodeFromString<Release>(responseBody)
+        }
+      } catch (error: UpdateCheckError) {
+        Log.w(TAG, "GitHub stable check failed", error)
+        throw error
+      } catch (error: IOException) {
+        Log.w(TAG, "GitHub stable check failed", error)
+        throw UpdateCheckError.Network(error)
       }
     }
 
@@ -456,6 +524,8 @@ class UpdateManager(
   }
 
   private companion object {
+    const val TAG = "UpdateManager"
+    const val UPDATE_FEED_URL = "https://mpvmx.pages.dev/api/latest-update"
     const val STABLE_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/Mpvmx/releases/latest"
     const val PREVIEW_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/Mpvmx/releases?per_page=20"
     // No EXPERIMENTAL_RELEASE_URL: mpvmx has no experimental feed, and the

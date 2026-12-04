@@ -105,6 +105,17 @@ data class Release(
   }
 }
 
+/**
+ * The Cloudflare feed (`mpvmx.pages.dev/api/latest-update`): both channels in
+ * one call, fetched server-side with a token. Either side may be null when
+ * that channel has no release yet.
+ */
+@Serializable
+data class UpdateFeed(
+  @SerialName("stable") val stable: Release? = null,
+  @SerialName("preview") val preview: Release? = null,
+)
+
 @Serializable
 data class Asset(
   @SerialName("browser_download_url") val downloadUrl: String,

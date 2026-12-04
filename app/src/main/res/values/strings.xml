@@ -3015,6 +3015,7 @@
   <string name="update_install_permission">Allow this app to install updates in Android settings, then tap Install again.</string>
   <string name="update_checking_download">Checking downloaded APK…</string>
   <string name="update_check_failed">Could not check for updates. Check your connection or try again later.</string>
+  <string name="update_check_rate_limited">GitHub is rate-limiting update checks right now. Try again in a little while.</string>
   <string name="update_auto_install">Automatically download and install</string>
   <string name="update_auto_install_summary">Download over unmetered networks and install when mpvmx is idle. Android may ask for approval.</string>
   <string name="update_download_and_install">Download and install</string>
