@@ -66,15 +66,22 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
   private val _updateChannel = MutableStateFlow(
     prefs.getString(UPDATE_CHANNEL_KEY, null)?.let(AppUpdateChannel::fromStoredValue)
       ?: when {
-        BuildConfig.IS_EXPERIMENTAL_BUILD -> AppUpdateChannel.EXPERIMENTAL
+        // Experimental has no mpvmx feed, so experimental builds fall back to
+        // Stable: a newer stable is still a valid upgrade path for them.
         BuildConfig.IS_PREVIEW_BUILD -> AppUpdateChannel.PREVIEW
         else -> AppUpdateChannel.STABLE
       },
   )
   val updateChannel = _updateChannel.asStateFlow()
+  // True when a newer release is available. Drives the dot on the Home
+  // top-bar update button; set only by silent/manual checks, never by
+  // showing the sheet. A failed check leaves the last known value alone.
+  private val _hasUpdateAvailable = MutableStateFlow(false)
+  val hasUpdateAvailable = _hasUpdateAvailable.asStateFlow()
   private val _uiState = MutableStateFlow(UpdateUiState())
   val uiState = _uiState.asStateFlow()
   private var checkJob: Job? = null
+  private var badgeCheckJob: Job? = null
   private var selectionJob: Job? = null
 
   init {
@@ -92,6 +99,8 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
   }
 
   fun setUpdateChannel(channel: AppUpdateChannel) {
+    // Experimental is not selectable: it has no mpvmx feed.
+    if (!channel.isSelectable) return
     if (!BuildConfig.ENABLE_UPDATE_FEATURE || busy() || _uiState.value.awaitingApproval || channel == _updateChannel.value) return
     stopChecking()
     prefs.edit().putString(UPDATE_CHANNEL_KEY, channel.name).apply()
@@ -127,6 +136,29 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     else checkForUpdate(manual = true)
   }
 
+  /**
+   * Silent check for the Home top-bar dot: never opens the sheet, never
+   * reports "no update" — it only flips [hasUpdateAvailable]. A manual tap
+   * on the button still goes through [checkForUpdate] with the sheet.
+   */
+  fun refreshUpdateAvailable() {
+    if (!BuildConfig.ENABLE_UPDATE_FEATURE) return
+    badgeCheckJob?.cancel()
+    val channel = _updateChannel.value
+    badgeCheckJob = viewModelScope.launch {
+      try {
+        val release = updateManager.checkForUpdate(channel, forceShow = false)
+        ensureActive()
+        if (channel != _updateChannel.value) return@launch
+        _hasUpdateAvailable.value = release != null && updateManager.selectUpdateAsset(release) != null
+      } catch (cancellation: CancellationException) {
+        throw cancellation
+      } catch (_: Exception) {
+        // Transient failure (e.g. no network): keep the last known value.
+      }
+    }
+  }
+
   fun checkForUpdate(manual: Boolean = false) {
     if (!BuildConfig.ENABLE_UPDATE_FEATURE) return
     if (busy() || _uiState.value.awaitingApproval || _uiState.value.selecting) {
@@ -144,11 +176,13 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         if (channel != _updateChannel.value || busy()) return@launch
         val asset = release?.let(updateManager::selectUpdateAsset)
         if (release != null && asset != null) {
+          _hasUpdateAvailable.value = true
           _uiState.value = UpdateUiState(visible = true, release = release, asset = asset, selecting = true)
           val file = updateManager.getApkFile(release)
           ensureActive()
           _uiState.update { it.copy(readyToInstall = file != null, selecting = false) }
         } else if (manual) {
+          _hasUpdateAvailable.value = false
           _uiState.update { it.copy(checking = false, noUpdate = true) }
         }
       } catch (cancellation: CancellationException) {
@@ -225,6 +259,7 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
   fun ignoreVersion() {
     if (busy() || _uiState.value.awaitingApproval) return
     _uiState.value.release?.let { updateManager.ignoreVersion(it.updateKey, _updateChannel.value) }
+    _hasUpdateAvailable.value = false
     dismiss()
   }
 
@@ -237,10 +272,12 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
 
   private fun applyTask(task: UpdateTaskState) {
     if (task.stage == UpdateStage.COMPLETE) {
+      _hasUpdateAvailable.value = false
       _uiState.value = UpdateUiState()
       return
     }
     val release = task.release ?: return
+    _hasUpdateAvailable.value = true
     _uiState.update { current ->
       current.copy(
         visible = current.visible || !task.automatic,

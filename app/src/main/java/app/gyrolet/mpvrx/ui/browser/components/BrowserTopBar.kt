@@ -174,6 +174,10 @@ fun BrowserTopBar(
   onSelectAll: (() -> Unit)? = null,
   onInvertSelection: (() -> Unit)? = null,
   onDeselectAll: (() -> Unit)? = null,
+  // Home update check: shown immediately left of the search icon, with a
+  // dot only while a newer release is available. Null hides the button.
+  onUpdateClick: (() -> Unit)? = null,
+  hasUpdateAvailable: Boolean = false,
   preSearchActions: @Composable RowScope.() -> Unit = { },
   postSearchActions: @Composable RowScope.() -> Unit = { },
   additionalActions: @Composable RowScope.() -> Unit = { },
@@ -250,6 +254,8 @@ fun BrowserTopBar(
         onSearchClick = onSearchClick,
         onRequestClick = onRequestClick,
         onSettingsClick = onSettingsClick,
+        onUpdateClick = onUpdateClick,
+        hasUpdateAvailable = hasUpdateAvailable,
         preSearchActions = preSearchActions,
         postSearchActions = postSearchActions,
         additionalActions = additionalActions,
@@ -278,6 +284,8 @@ private fun NormalTopBar(
   onSearchClick: (() -> Unit)?,
   onRequestClick: (() -> Unit)? = null,
   onSettingsClick: (() -> Unit)?,
+  onUpdateClick: (() -> Unit)? = null,
+  hasUpdateAvailable: Boolean = false,
   preSearchActions: @Composable RowScope.() -> Unit = { },
   postSearchActions: @Composable RowScope.() -> Unit = { },
   additionalActions: @Composable RowScope.() -> Unit,
@@ -483,6 +491,40 @@ private fun NormalTopBar(
             modifier = Modifier.size(24.dp),
             tint = MaterialTheme.colorScheme.secondary.onWallpaper(),
           )
+        }
+      }
+      // Update check, immediately left of search. Plain most of the time;
+      // a small dot appears only while a newer release is available.
+      if (onUpdateClick != null) {
+        Box(modifier = Modifier.padding(horizontal = 2.dp)) {
+          IconButton(
+            onClick = onUpdateClick,
+            modifier = Modifier.browserTopBarFocus(),
+          ) {
+            Icon(
+              Icons.RoundedFilled.SystemUpdate,
+              contentDescription =
+                stringResource(
+                  if (hasUpdateAvailable) {
+                    app.gyrolet.mpvrx.R.string.update_available
+                  } else {
+                    app.gyrolet.mpvrx.R.string.ui_check_for_updates_now
+                  },
+                ),
+              modifier = Modifier.size(24.dp),
+              tint = MaterialTheme.colorScheme.secondary.onWallpaper(),
+            )
+          }
+          if (hasUpdateAvailable) {
+            Box(
+              modifier =
+                Modifier
+                  .align(Alignment.TopEnd)
+                  .padding(top = 9.dp, end = 9.dp)
+                  .size(9.dp)
+                  .background(MaterialTheme.colorScheme.primary, CircleShape),
+            )
+          }
         }
       }
       if (onSearchClick != null) {

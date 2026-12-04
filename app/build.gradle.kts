@@ -145,7 +145,10 @@ android {
     create("standard") {
       dimension = "distribution"
       buildConfigField("boolean", "IS_PLAY_STORE_BUILD", "false")
-      buildConfigField("boolean", "ENABLE_UPDATE_FEATURE", "false")
+      // In-app updates are on for standard only: the Play Store forbids
+      // self-updating APKs, and stable/preview releases publish app-standard-*
+      // assets only, so noVulkan/fongmi could never match an update asset.
+      buildConfigField("boolean", "ENABLE_UPDATE_FEATURE", "true")
       buildConfigField("String", "UPDATE_APK_VARIANT", "\"standard\"")
       buildConfigField("boolean", "SCOPED_STORAGE_ONLY", "false")
       buildConfigField("boolean", "MPV_SUPPORTS_VULKAN", "true")

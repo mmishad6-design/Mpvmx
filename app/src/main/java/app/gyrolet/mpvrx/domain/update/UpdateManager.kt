@@ -53,11 +53,17 @@ class UpdateManager(
       return null
     }
 
+    // The Experimental channel has no mpvmx feed. Its old URL pointed at
+    // upstream mpvRx (riteshp2001.github.io/mpvRx/experimental.json) and must
+    // never be fetched: an experimental build must never be offered an
+    // upstream build. Until mpvmx publishes its own experimental feed,
+    // experimental checks always report "no update".
+    if (channel == AppUpdateChannel.EXPERIMENTAL) return null
     val release =
       when (channel) {
         AppUpdateChannel.STABLE -> getLatestRelease(STABLE_RELEASE_URL)
         AppUpdateChannel.PREVIEW -> getLatestPreviewRelease(PREVIEW_RELEASE_URL)
-        AppUpdateChannel.EXPERIMENTAL -> getLatestRelease(EXPERIMENTAL_RELEASE_URL, allowMissing = true)
+        AppUpdateChannel.EXPERIMENTAL -> null
       } ?: return null
     if (selectUpdateAsset(release) == null) {
       return null
@@ -453,7 +459,8 @@ class UpdateManager(
   private companion object {
     const val STABLE_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/Mpvmx/releases/latest"
     const val PREVIEW_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/Mpvmx/releases?per_page=20"
-    const val EXPERIMENTAL_RELEASE_URL = "https://riteshp2001.github.io/mpvRx/experimental.json"
+    // No EXPERIMENTAL_RELEASE_URL: mpvmx has no experimental feed, and the
+    // old upstream mpvRx URL was removed so it can never be fetched.
     const val LEGACY_IGNORED_VERSION_KEY = "ignored_version"
     const val PART_SUFFIX = ".part"
     const val LOCAL_HASH_LENGTH = 12

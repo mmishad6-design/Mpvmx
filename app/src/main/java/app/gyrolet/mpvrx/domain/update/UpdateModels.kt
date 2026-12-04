@@ -18,9 +18,16 @@ enum class AppUpdateChannel {
   EXPERIMENTAL,
   ;
 
+  /**
+   * The Experimental channel has no mpvmx feed, so it must never be offered
+   * or selected. The enum value stays for stored-preference compatibility.
+   */
+  val isSelectable: Boolean get() = this != EXPERIMENTAL
+
   companion object {
     fun fromStoredValue(value: String?): AppUpdateChannel =
-      entries.firstOrNull { channel -> channel.name.equals(value, ignoreCase = true) } ?: STABLE
+      entries.firstOrNull { channel -> channel.name.equals(value, ignoreCase = true) }
+        ?.takeIf { it.isSelectable } ?: STABLE
   }
 }
 
