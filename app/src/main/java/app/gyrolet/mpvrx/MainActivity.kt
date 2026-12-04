@@ -384,7 +384,7 @@ open class MainActivity : AppCompatActivity() {
                     modifier = Modifier.size(104.dp),
                   )
                   Text(
-                    text = "MISHAD",
+                    text = "mpvMx",
                     color = Color.White,
                     fontSize = 25.sp,
                     fontWeight = FontWeight.SemiBold,

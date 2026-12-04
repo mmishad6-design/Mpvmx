@@ -3,15 +3,15 @@ title: Google Cast
 description: Send compatible local files and remote streams to Chromecast and Cast-enabled displays.
 ---
 
-mpvmx uses the Google Cast framework and Google's Default Media Receiver. The Cast button exposes discovered Chromecast and Cast-enabled displays.
+mpvMx uses the Google Cast framework and Google's Default Media Receiver. The Cast button exposes discovered Chromecast and Cast-enabled displays.
 
 ## What transfers
 
-When a Cast session starts, mpvmx transfers the title, duration, play state, and current playback position. Notification, lock-screen, receiver-volume, and reconnect controls are provided through the Cast SDK. Ending the session can restore local playback near the receiver's latest position.
+When a Cast session starts, mpvMx transfers the title, duration, play state, and current playback position. Notification, lock-screen, receiver-volume, and reconnect controls are provided through the Cast SDK. Ending the session can restore local playback near the receiver's latest position.
 
 ## Local files
 
-For `file://` and `content://` media, mpvmx exposes a temporary tokenized HTTP endpoint on the local network. It supports byte-range requests and CORS headers so the receiver can seek.
+For `file://` and `content://` media, mpvMx exposes a temporary tokenized HTTP endpoint on the local network. It supports byte-range requests and CORS headers so the receiver can seek.
 
 Both devices must be able to reach each other on the local network. Guest isolation, client isolation, VPN routing, or a restrictive firewall can block local casting even when discovery succeeds.
 

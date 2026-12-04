@@ -1,4 +1,4 @@
-# mpvmx website
+# mpvMx website
 
 The product site and documentation are built with [Blume](https://useblume.dev/).
 

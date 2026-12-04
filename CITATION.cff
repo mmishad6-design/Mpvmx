@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use Mpvmx, please cite the project using the metadata below."
+message: "If you use mpvMx, please cite the project using the metadata below."
 type: software
-title: "Mpvmx (MISHAD EDITION)"
+title: "mpvMx (MISHAD EDITION)"
 abstract: "An open-source Android media player with video playback and music features."
 authors:
   - family-names: "Mishad"

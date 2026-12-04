@@ -1,22 +1,22 @@
-# Mpvmx credits and citation information
+# mpvMx credits and citation information
 
-Mpvmx (MISHAD EDITION) is an open-source Android media player. It builds on prior open-source work and third-party projects; their copyright notices and license terms must remain respected.
+mpvMx (MISHAD EDITION) is an open-source Android media player. It builds on prior open-source work and third-party projects; their copyright notices and license terms must remain respected.
 
-## Citing Mpvmx
+## Citing mpvMx
 
-When mentioning, reviewing, or building on Mpvmx, link to the [Mpvmx repository](https://github.com/mmishad6-design/Mpvmx). Include the release tag or commit you used so others can identify the same version.
+When mentioning, reviewing, or building on mpvMx, link to the [mpvMx repository](https://github.com/mmishad6-design/Mpvmx). Include the release tag or commit you used so others can identify the same version.
 
 Suggested plain-text reference:
 
 ```text
-Mishad and Mpvmx contributors. Mpvmx (MISHAD EDITION) — Android media player.
+Mishad and mpvMx contributors. mpvMx (MISHAD EDITION) — Android media player.
 https://github.com/mmishad6-design/Mpvmx
 Version: <release tag or commit hash>
 ```
 
 ## Upstream and open-source acknowledgments
 
-Mpvmx contains adapted work originating from the [mpvRx project](https://github.com/Riteshp2001/mpvRx) and other open-source projects. This upstream attribution is retained here so the original work and its contributors are not misrepresented or deprived of credit.
+mpvMx contains adapted work originating from the [mpvRx project](https://github.com/Riteshp2001/mpvRx) and other open-source projects. This upstream attribution is retained here so the original work and its contributors are not misrepresented or deprived of credit.
 
 The groups below organize project credits; they are not an exhaustive dependency inventory or a claim that every project is bundled in the app.
 
@@ -54,7 +54,7 @@ The groups below organize project credits; they are not an exhaustive dependency
 |---|---|
 | [SunnyVishnu3](https://github.com/SunnyVishnu3) | `yt-dlp` native integration and SDK 29+ bypass logic |
 
-Thank you to everyone contributing code, translations, documentation, bug reports, and testing. The [Mpvmx contributor history](https://github.com/mmishad6-design/Mpvmx/graphs/contributors) records contributions to this repository.
+Thank you to everyone contributing code, translations, documentation, bug reports, and testing. The [mpvMx contributor history](https://github.com/mmishad6-design/Mpvmx/graphs/contributors) records contributions to this repository.
 
 ## Keeping credits accurate
 

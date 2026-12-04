@@ -5,7 +5,7 @@ description: Control rotation, keep media playing outside the player, and unders
 
 ## Orientation modes
 
-mpvmx exposes eight orientation choices:
+mpvMx exposes eight orientation choices:
 
 | Mode | Behavior |
 | --- | --- |
@@ -24,7 +24,7 @@ Per-video orientation memory can restore a media-specific choice the next time t
 
 Background playback keeps the active queue alive when you return to browser screens or leave the foreground. Audio and video share one persistent playback session, so changing tabs should not create a second queue.
 
-When background playback has no visible video surface, mpvmx stops video decoding
+When background playback has no visible video surface, mpvMx stops video decoding
 and rendering while keeping audio playback running. Returning to the player restores
 the selected video track after the new surface is ready. A visible mini-player or
 PiP window continues to show video. Paused playback stays paused across these handoffs.
@@ -33,7 +33,7 @@ Restoring video may require reading data around a keyframe. Slow or non-seekable
 network streams can still buffer during recovery; disabling video decoding does not
 necessarily stop video data from being read from a shared audio/video container.
 
-Android may require notification permission for transport controls. Aggressive vendor battery optimization can still stop long-running background work; exempt mpvmx only when the device actually interrupts playback.
+Android may require notification permission for transport controls. Aggressive vendor battery optimization can still stop long-running background work; exempt mpvMx only when the device actually interrupts playback.
 
 ## Picture-in-picture
 
@@ -41,7 +41,7 @@ PiP places video in Android's floating player while another app is active. Expan
 
 If PiP does not appear:
 
-1. Confirm Android allows PiP for mpvmx.
+1. Confirm Android allows PiP for mpvMx.
 2. Confirm a video, rather than audio-only media, is active.
 3. Disable custom window or orientation overrides temporarily.
 4. Check whether the device vendor blocks PiP in battery or multitasking settings.
