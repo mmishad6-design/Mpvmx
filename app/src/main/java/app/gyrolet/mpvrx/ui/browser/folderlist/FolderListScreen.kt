@@ -117,6 +117,7 @@ import app.gyrolet.mpvrx.ui.browser.components.BrowserBottomBar
 import app.gyrolet.mpvrx.ui.browser.components.rememberBrowserBottomBarBackdrop
 import app.gyrolet.mpvrx.ui.browser.components.BrowserTopBar
 import app.gyrolet.mpvrx.ui.browser.components.mediaItemMotion
+import app.gyrolet.mpvrx.ui.update.UpdateViewModel
 import app.gyrolet.mpvrx.ui.browser.components.ExpressiveScrollBar
 import app.gyrolet.mpvrx.ui.browser.components.fastScrollGlyph
 import app.gyrolet.mpvrx.ui.browser.dialogs.DeleteConfirmationDialog
@@ -157,6 +158,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -208,6 +210,22 @@ object FolderListScreen : Screen {
         key = if (audioOnly) "MusicListViewModel" else "FolderListViewModel",
         factory = FolderListViewModel.factory(context.applicationContext as android.app.Application, audioOnly),
       )
+    // Shared activity-scoped update ViewModel (same instance MainActivity and
+    // About show the update sheet from). Null when the updater is disabled.
+    val updateViewModel: UpdateViewModel? =
+      if (BuildConfig.ENABLE_UPDATE_FEATURE) {
+        viewModel(context as androidx.activity.ComponentActivity)
+      } else {
+        null
+      }
+    val fallbackHasUpdateAvailable = remember { MutableStateFlow(false) }
+    val hasUpdateAvailable by
+      (updateViewModel?.hasUpdateAvailable ?: fallbackHasUpdateAvailable).collectAsState()
+    // Silent badge check once when Home appears; tapping the button itself
+    // runs the manual check (with sheet / "no update") instead.
+    LaunchedEffect(updateViewModel) {
+      updateViewModel?.refreshUpdateAvailable()
+    }
     val browserPreferences = koinInject<BrowserPreferences>()
     val gesturePreferences = koinInject<GesturePreferences>()
     val foldersPreferences = koinInject<FoldersPreferences>()
@@ -731,6 +749,14 @@ object FolderListScreen : Screen {
                 internalIsSearching = !internalIsSearching
                 if (!internalIsSearching) internalSearchQuery = ""
               },
+              // Home only (not Music, not embedded): update button, left of search.
+              onUpdateClick =
+                if (audioOnly || embedded) {
+                  null
+                } else {
+                  updateViewModel?.let { vm -> { vm.checkForUpdate(manual = true) } }
+                },
+              hasUpdateAvailable = hasUpdateAvailable,
               onSettingsClick = {
                 backstack.navigateTo(app.gyrolet.mpvrx.ui.preferences.PreferencesScreen)
               },

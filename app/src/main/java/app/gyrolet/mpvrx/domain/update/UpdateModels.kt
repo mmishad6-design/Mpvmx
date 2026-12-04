@@ -18,9 +18,16 @@ enum class AppUpdateChannel {
   EXPERIMENTAL,
   ;
 
+  /**
+   * The Experimental channel has no mpvmx feed, so it must never be offered
+   * or selected. The enum value stays for stored-preference compatibility.
+   */
+  val isSelectable: Boolean get() = this != EXPERIMENTAL
+
   companion object {
     fun fromStoredValue(value: String?): AppUpdateChannel =
-      entries.firstOrNull { channel -> channel.name.equals(value, ignoreCase = true) } ?: STABLE
+      entries.firstOrNull { channel -> channel.name.equals(value, ignoreCase = true) }
+        ?.takeIf { it.isSelectable } ?: STABLE
   }
 }
 
@@ -97,6 +104,17 @@ data class Release(
     private val BUILD_NUMBER_REGEX = Regex("""\br(\d+)\b""", RegexOption.IGNORE_CASE)
   }
 }
+
+/**
+ * The Cloudflare feed (`mpvmx.pages.dev/api/latest-update`): both channels in
+ * one call, fetched server-side with a token. Either side may be null when
+ * that channel has no release yet.
+ */
+@Serializable
+data class UpdateFeed(
+  @SerialName("stable") val stable: Release? = null,
+  @SerialName("preview") val preview: Release? = null,
+)
 
 @Serializable
 data class Asset(

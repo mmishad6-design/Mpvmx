@@ -95,7 +95,7 @@ object UpdateWork {
   fun selectedChannel(context: Context): AppUpdateChannel {
     val saved = context.getSharedPreferences("mpvrx_prefs", Context.MODE_PRIVATE).getString("app_update_channel", null)
     return saved?.let(AppUpdateChannel::fromStoredValue) ?: when {
-      BuildConfig.IS_EXPERIMENTAL_BUILD -> AppUpdateChannel.EXPERIMENTAL
+      // Experimental has no mpvmx feed; experimental builds fall back to Stable.
       BuildConfig.IS_PREVIEW_BUILD -> AppUpdateChannel.PREVIEW
       else -> AppUpdateChannel.STABLE
     }

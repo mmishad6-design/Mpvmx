@@ -1819,7 +1819,7 @@
   <string name="ui_update_channel_stable_short" translatable="false">Stable</string>
   <string name="ui_update_channel_preview_short" translatable="false">Nightly</string>
   <string name="ui_update_channel_experimental_short" translatable="false">Exp.</string>
-  <string name="ui_update_channels_summary">Stable releases, nightly previews, or experimental CI builds.</string>
+  <string name="ui_update_channels_summary">Stable releases or nightly previews.</string>
   <string name="update_experimental_build_format">Exp. r%1$d</string>
   <string name="update_whats_new">What’s New</string>
   <string name="update_no_release_notes">No release notes provided.</string>
@@ -3015,6 +3015,7 @@
   <string name="update_install_permission">Allow this app to install updates in Android settings, then tap Install again.</string>
   <string name="update_checking_download">Checking downloaded APK…</string>
   <string name="update_check_failed">Could not check for updates. Check your connection or try again later.</string>
+  <string name="update_check_rate_limited">GitHub is rate-limiting update checks right now. Try again in a little while.</string>
   <string name="update_auto_install">Automatically download and install</string>
   <string name="update_auto_install_summary">Download over unmetered networks and install when mpvmx is idle. Android may ask for approval.</string>
   <string name="update_download_and_install">Download and install</string>
