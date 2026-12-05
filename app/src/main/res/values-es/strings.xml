@@ -71,15 +71,8 @@
   <string name="pref_appearance_thumbnail_generation_summary">Elegir cómo se generan las miniaturas, incluida la ilustración incrustada o una posición concreta del fotograma</string>
   <string name="pref_appearance_thumbnail_generation_change_title">¿Cambiar la estrategia de miniaturas?</string>
   <string name="pref_appearance_thumbnail_generation_change_summary">Esto borrará las miniaturas en caché. Las nuevas miniaturas se generarán con la estrategia seleccionada a medida que navegues.</string>
-  <string name="pref_appearance_thumbnail_quality_title">Calidad de las miniaturas</string>
-  <string name="pref_appearance_thumbnail_quality_summary">Resolución máxima de miniatura: %1$d px. Una calidad mayor usa más almacenamiento y puede tardar más en generarse.</string>
   <string name="pref_appearance_thumbnail_position_title">Posición del fotograma de la miniatura</string>
   <string name="pref_appearance_thumbnail_position_summary">Capturar el fotograma en el %1$d%% del vídeo</string>
-  <string name="pref_appearance_thumbnail_parallelism_title">Núcleos para miniaturas</string>
-  <string name="pref_appearance_thumbnail_parallelism_auto">Automático (%1$d de %2$d)</string>
-  <string name="pref_appearance_thumbnail_parallelism_value">%1$d de %2$d</string>
-  <string name="pref_appearance_thumbnail_parallelism_dialog_summary">Cuántas miniaturas se generan a la vez. Más es más rápido, pero usa más memoria y batería y puede entrecortar el desplazamiento. Automático elige un valor seguro para este dispositivo.</string>
-  <string name="pref_appearance_thumbnail_parallelism_warning">Supera los %1$d recomendados para este dispositivo. Redúcelo si las listas van lentas o la app se cierra en segundo plano.</string>
   <string name="pref_appearance_show_network_thumbnails_title">Mostrar miniaturas de red (experimental)</string>
   <string name="pref_appearance_show_network_thumbnails_summary">Generar miniaturas para transmisiones de red (puede aumentar el uso de datos en redes móviles)</string>
   <string name="pref_nav_network_title">Mostrar pestaña Red</string>
@@ -2650,9 +2643,6 @@ Reinicia la aplicación para que se apliquen todos los cambios.</string>
   <string name="thumbnail_info_strategy">Selección de fotograma o carátula</string>
   <string name="thumbnail_strategy_artwork">Carátula del álbum</string>
   <string name="thumbnail_strategy_android">Fotograma seleccionado por Android</string>
-  <string name="thumbnail_info_quality">Calidad configurada</string>
-  <string name="thumbnail_info_maximum">Límite de tamaño configurado</string>
-  <string name="thumbnail_maximum_value">Hasta %1$d píxeles en el lado más largo</string>
   <string name="thumbnail_info_dimensions">Dimensiones reales de la imagen</string>
   <string name="thumbnail_dimensions_value">%1$d × %2$d píxeles</string>
   <string name="thumbnail_info_format">Formato de la imagen en caché</string>

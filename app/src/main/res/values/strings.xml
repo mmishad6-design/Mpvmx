@@ -109,15 +109,8 @@
   <string name="pref_appearance_thumbnail_generation_summary">Choose how thumbnails are generated, including embedded artwork or a specific frame position</string>
   <string name="pref_appearance_thumbnail_generation_change_title">Change thumbnail strategy?</string>
   <string name="pref_appearance_thumbnail_generation_change_summary">This will clear cached thumbnails. New thumbnails will be generated with the selected strategy as you browse.</string>
-  <string name="pref_appearance_thumbnail_quality_title">Thumbnail quality</string>
-  <string name="pref_appearance_thumbnail_quality_summary">Maximum thumbnail resolution: %1$d px. Higher quality uses more storage and may generate more slowly.</string>
   <string name="pref_appearance_thumbnail_position_title">Thumbnail frame position</string>
   <string name="pref_appearance_thumbnail_position_summary">Capture the frame at %1$d%% of the video</string>
-  <string name="pref_appearance_thumbnail_parallelism_title">Thumbnail processing cores</string>
-  <string name="pref_appearance_thumbnail_parallelism_auto">Auto (%1$d of %2$d)</string>
-  <string name="pref_appearance_thumbnail_parallelism_value">%1$d of %2$d</string>
-  <string name="pref_appearance_thumbnail_parallelism_dialog_summary">How many thumbnails are created at the same time. More is faster but uses more memory and battery and can make scrolling stutter. Auto picks a safe value for this device.</string>
-  <string name="pref_appearance_thumbnail_parallelism_warning">Higher than the %1$d recommended for this device. Lower it if lists lag or the app is closed in the background.</string>
   <string name="pref_appearance_show_network_thumbnails_title">Show network thumbnails (Experimental)</string>
   <string name="pref_appearance_show_network_thumbnails_summary">Generate thumbnails for network streams (May increase data usage on mobile networks)</string>
   <string name="pref_nav_music_title">Show Music tab</string>
@@ -3001,9 +2994,6 @@
   <string name="thumbnail_strategy_artwork">Album artwork</string>
   <string name="thumbnail_strategy_auto">MediaStore first, then Native fallback</string>
   <string name="thumbnail_strategy_android">Android-selected frame</string>
-  <string name="thumbnail_info_quality">Configured quality</string>
-  <string name="thumbnail_info_maximum">Configured size limit</string>
-  <string name="thumbnail_maximum_value">Up to %1$d px on the longest side</string>
   <string name="thumbnail_info_dimensions">Actual image dimensions</string>
   <string name="thumbnail_dimensions_value">%1$d × %2$d px</string>
   <string name="thumbnail_info_format">Cached image format</string>
