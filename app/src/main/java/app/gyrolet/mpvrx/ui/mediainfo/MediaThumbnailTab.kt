@@ -67,7 +67,6 @@ internal fun MediaThumbnailTab(video: Video, onValue: (String, String) -> Unit) 
   val preferences = koinInject<BrowserPreferences>()
   val generator by preferences.thumbnailGenerator.collectAsState()
   val revision by repository.cacheRevision.collectAsState()
-  val quality by preferences.thumbnailQuality.collectAsState()
   val mode by preferences.thumbnailMode.collectAsState()
   val position by preferences.thumbnailFramePosition.collectAsState()
   var inspection by remember(video) { mutableStateOf<ThumbnailInspection?>(null) }
@@ -95,7 +94,7 @@ internal fun MediaThumbnailTab(video: Video, onValue: (String, String) -> Unit) 
     }
   }
 
-  LaunchedEffect(video, generator, quality, mode, position, revision) { refresh(generate = false) }
+  LaunchedEffect(video, generator, mode, position, revision) { refresh(generate = false) }
 
   val info = inspection
   val status = stringResource(
@@ -127,8 +126,6 @@ internal fun MediaThumbnailTab(video: Video, onValue: (String, String) -> Unit) 
           else -> info.mode.displayName
         },
       )
-      add(stringResource(R.string.thumbnail_info_quality) to info.quality.displayName)
-      add(stringResource(R.string.thumbnail_info_maximum) to stringResource(R.string.thumbnail_maximum_value, info.quality.maxSizePx))
       add(
         stringResource(R.string.thumbnail_info_dimensions) to
           if (info.width != null && info.height != null) {

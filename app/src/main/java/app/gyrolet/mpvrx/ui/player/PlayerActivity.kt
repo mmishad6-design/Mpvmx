@@ -4708,6 +4708,9 @@ class PlayerActivity :
     if (durationSecs > 0 && positionSecs < durationSecs - 2) return
     if (fileName.isNotBlank()) saveVideoPlaybackState(fileName, immediate = true)
 
+    // Music sleep timer: pause at the end of the song instead of repeating or advancing.
+    if (MusicSleepTimer.handleEndOfSong(PlaybackSession.state.value.generation)) return
+
     val isAudiobook = PlaybackSession.state.value.currentItem?.audiobook != null
     if (AudiobookPlayback.handleEndOfFile()) return
     val repeatMode = if (isAudiobook) RepeatMode.OFF else viewModel.repeatMode.value
@@ -5525,6 +5528,12 @@ class PlayerActivity :
         duration = duration.toInt(),
         isPositionRestorePending =
           PlaybackSession.isPositionRestorePending(PlaybackSession.state.value.activeGeneration),
+        isAudio =
+          when (PlaybackSession.state.value.currentItem?.declaredMediaKind()) {
+            DeclaredPlaybackMediaKind.AUDIO -> true
+            DeclaredPlaybackMediaKind.VIDEO -> false
+            else -> viewModel.isAudioOnly.value || isCurrentMediaKnownAudio()
+          },
         playbackSpeed = PlaybackSession.getPropertyDouble("speed") ?: DEFAULT_PLAYBACK_SPEED,
         videoZoom = PlaybackSession.videoZoom.value,
         sid = player.sid,
@@ -7197,12 +7206,16 @@ private suspend fun restorePlaybackPosition(state: PlaybackStateEntity?, loadGen
         }
         TvPlayerRemoteAction.SEEK_BACKWARD -> {
           consumedTvRemoteKeys += keyCode
-          viewModel.seekFromTvRemote(-tvScrubStepSeconds(event?.repeatCount ?: 0))
+          viewModel.seekFromTvRemote(
+            -tvScrubStepSeconds(event?.repeatCount ?: 0, gesturePreferences.tvSeekDuration.get()),
+          )
           return true
         }
         TvPlayerRemoteAction.SEEK_FORWARD -> {
           consumedTvRemoteKeys += keyCode
-          viewModel.seekFromTvRemote(tvScrubStepSeconds(event?.repeatCount ?: 0))
+          viewModel.seekFromTvRemote(
+            tvScrubStepSeconds(event?.repeatCount ?: 0, gesturePreferences.tvSeekDuration.get()),
+          )
           return true
         }
         TvPlayerRemoteAction.TOGGLE_PLAYBACK -> {

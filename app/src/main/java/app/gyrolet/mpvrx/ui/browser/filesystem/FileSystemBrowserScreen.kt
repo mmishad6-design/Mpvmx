@@ -331,6 +331,7 @@ fun FileSystemBrowserScreen(path: String? = null) {
           totalSize = folder.totalSize,
           totalDuration = folder.totalDuration,
           lastModified = folder.lastModified / 1000,
+          isHidden = folder.isHidden,
         )
       }
     },
@@ -1434,7 +1435,6 @@ private fun FileSystemBrowserContent(
   val showExtensionField by browserPreferences.showExtensionField.collectAsState()
   val showDurationField by browserPreferences.showDurationField.collectAsState()
   val centerGridTitles by browserPreferences.centerGridTitles.collectAsState()
-  val thumbnailQuality by browserPreferences.thumbnailQuality.collectAsState()
   val thumbnailGenerator by browserPreferences.thumbnailGenerator.collectAsState()
   val swipeLeft by browserPreferences.videoSwipeLeft.collectAsState()
   val swipeRight by browserPreferences.videoSwipeRight.collectAsState()
@@ -1454,7 +1454,6 @@ private fun FileSystemBrowserContent(
       showDurationField,
       centerGridTitles,
       showCodecSupportIndicator,
-      thumbnailQuality,
       thumbnailGenerator,
       swipeLeft,
       swipeRight,
@@ -1475,7 +1474,6 @@ private fun FileSystemBrowserContent(
         showExtensionField = showExtensionField,
         showDurationField = showDurationField && !archiveMode,
         centerGridTitles = centerGridTitles,
-        thumbnailQuality = thumbnailQuality,
         thumbnailGenerator = thumbnailGenerator,
         swipeLeft = swipeLeft,
         swipeRight = swipeRight,
@@ -1654,6 +1652,7 @@ private fun FileSystemBrowserContent(
                       totalSize = folder.totalSize,
                       totalDuration = folder.totalDuration,
                       lastModified = folder.lastModified / 1000,
+                      isHidden = folder.isHidden,
                     )
 
                   FolderCard(
@@ -1781,6 +1780,7 @@ private fun FileSystemBrowserContent(
                     totalSize = folder.totalSize,
                     totalDuration = folder.totalDuration,
                     lastModified = folder.lastModified / 1000,
+                    isHidden = folder.isHidden,
                   )
 
                 FolderCard(
@@ -1923,7 +1923,6 @@ private fun FileSystemSearchContent(
   val showExtensionField by browserPreferences.showExtensionField.collectAsState()
   val showDurationField by browserPreferences.showDurationField.collectAsState()
   val centerGridTitles by browserPreferences.centerGridTitles.collectAsState()
-  val thumbnailQuality by browserPreferences.thumbnailQuality.collectAsState()
   val thumbnailGenerator by browserPreferences.thumbnailGenerator.collectAsState()
   val swipeLeft by browserPreferences.videoSwipeLeft.collectAsState()
   val swipeRight by browserPreferences.videoSwipeRight.collectAsState()
@@ -1943,7 +1942,6 @@ private fun FileSystemSearchContent(
       showDurationField,
       centerGridTitles,
       showCodecSupportIndicator,
-      thumbnailQuality,
       thumbnailGenerator,
       swipeLeft,
       swipeRight,
@@ -1964,7 +1962,6 @@ private fun FileSystemSearchContent(
         showExtensionField = showExtensionField,
         showDurationField = showDurationField && !archiveMode,
         centerGridTitles = centerGridTitles,
-        thumbnailQuality = thumbnailQuality,
         thumbnailGenerator = thumbnailGenerator,
         swipeLeft = swipeLeft,
         swipeRight = swipeRight,
@@ -2120,6 +2117,7 @@ private fun FileSystemSearchContent(
                       totalSize = folder.totalSize,
                       totalDuration = folder.totalDuration,
                       lastModified = folder.lastModified / 1000,
+                      isHidden = folder.isHidden,
                     )
 
                   FolderCard(
@@ -2208,6 +2206,7 @@ private fun FileSystemSearchContent(
                     totalSize = folder.totalSize,
                     totalDuration = folder.totalDuration,
                     lastModified = folder.lastModified / 1000,
+                    isHidden = folder.isHidden,
                   )
 
                 FolderCard(

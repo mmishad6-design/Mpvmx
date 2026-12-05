@@ -109,15 +109,8 @@
   <string name="pref_appearance_thumbnail_generation_summary">Choose how thumbnails are generated, including embedded artwork or a specific frame position</string>
   <string name="pref_appearance_thumbnail_generation_change_title">Change thumbnail strategy?</string>
   <string name="pref_appearance_thumbnail_generation_change_summary">This will clear cached thumbnails. New thumbnails will be generated with the selected strategy as you browse.</string>
-  <string name="pref_appearance_thumbnail_quality_title">Thumbnail quality</string>
-  <string name="pref_appearance_thumbnail_quality_summary">Maximum thumbnail resolution: %1$d px. Higher quality uses more storage and may generate more slowly.</string>
   <string name="pref_appearance_thumbnail_position_title">Thumbnail frame position</string>
   <string name="pref_appearance_thumbnail_position_summary">Capture the frame at %1$d%% of the video</string>
-  <string name="pref_appearance_thumbnail_parallelism_title">Thumbnail processing cores</string>
-  <string name="pref_appearance_thumbnail_parallelism_auto">Auto (%1$d of %2$d)</string>
-  <string name="pref_appearance_thumbnail_parallelism_value">%1$d of %2$d</string>
-  <string name="pref_appearance_thumbnail_parallelism_dialog_summary">How many thumbnails are created at the same time. More is faster but uses more memory and battery and can make scrolling stutter. Auto picks a safe value for this device.</string>
-  <string name="pref_appearance_thumbnail_parallelism_warning">Higher than the %1$d recommended for this device. Lower it if lists lag or the app is closed in the background.</string>
   <string name="pref_appearance_show_network_thumbnails_title">Show network thumbnails (Experimental)</string>
   <string name="pref_appearance_show_network_thumbnails_summary">Generate thumbnails for network streams (May increase data usage on mobile networks)</string>
   <string name="pref_nav_music_title">Show Music tab</string>
@@ -257,6 +250,9 @@
   <string name="pref_player_orientation_reverse_landscape">Reverse landscape</string>
   <string name="pref_player_orientation_sensor_landscape">Sensor landscape</string>
   <string name="pref_player_save_position_on_quit">Save position on quit</string>
+  <string name="pref_player_watched_threshold_title">Watched threshold</string>
+  <string name="pref_player_watched_threshold_summary">Mark video as watched when playback reaches %d%%</string>
+  <string name="pref_player_watched_threshold_summary_never">Never mark videos as watched automatically</string>
   <string name="pref_player_resume_playback_title">Resume playback</string>
   <string name="pref_player_resume_mode_always">Always resume</string>
   <string name="pref_player_resume_mode_always_summary">Automatically resume from last saved position</string>
@@ -403,6 +399,16 @@
   <string name="pref_audio_channels_stereo_reversed">Reversed Stereo</string>
   <string name="pref_audio_preferred_language">Audio language(s) to be selected by default on a video with multiple audio streams, Two- or three-letter languages codes work. Multiple values can be delimited by comma.</string>
   <string name="pref_audio_volume_boost_cap">Volume boost cap</string>
+  <string name="pref_audio_output_title">Audio output</string>
+  <string name="audio_output_current_device">Current media output</string>
+  <string name="audio_output_device_speakers">Device speakers</string>
+  <string name="audio_output_system_managed">Managed by Android</string>
+  <string name="audio_output_change_device">Change output device</string>
+  <string name="audio_output_android_picker">Choose a device with Android’s media output picker</string>
+  <string name="audio_output_android_settings">Manage connected devices in Android settings</string>
+  <string name="audio_output_picker_unavailable">Could not open Android’s audio output controls.</string>
+  <string name="audio_output_volume_unavailable">Android did not allow changing the media volume.</string>
+  <string name="audio_output_volume_fixed">Adjust volume on the output device.</string>
   <string name="pref_advanced">Advanced</string>
   <string name="pref_advanced_summary">Configuration location, mpv.conf</string>
   <string name="pref_codecs_title">Supported Codecs</string>
@@ -602,6 +608,7 @@
   <string name="timer_picker_enter_timer">Enter time</string>
   <string name="timer_title">Sleep timer</string>
   <string name="timer_remaining">%s remaining</string>
+  <string name="timer_end_of_song">End of song</string>
   <string name="toast_sleep_timer_ended">Sleep timer ended</string>
   <string name="volume_slider_absolute_value" translatable="false">%d</string>
   <string name="github_repo_url" translatable="false">https://github.com/mmishad6-design/Mpvmx</string>
@@ -890,6 +897,7 @@
   <string name="pref_custom_seek_label">Seconds</string>
   <string name="pref_double_tap_seek_area_width_summary">Current: %1$d%%</string>
   <string name="pref_custom_seek_summary_format">Custom (%1$ds)</string>
+  <string name="pref_tv_seek_duration_title">Remote seek duration</string>
 
   <!-- ═══════════════════════════════════════════════════════════ -->
   <!-- Player Controls Sections                                   -->
@@ -1481,6 +1489,7 @@
   <string name="ui_unpin_videos">Unpin videos</string>
   <string name="ui_pinned_video">Pinned video</string>
   <string name="ui_folder">Folder</string>
+  <string name="ui_hidden_folder">Hidden folder (.nomedia)</string>
   <string name="ui_connect_automatically_on_app_launch">Connect automatically on app launch</string>
   <string name="ui_connecting">Connecting</string>
   <string name="ui_browse">Browse</string>
@@ -2986,9 +2995,6 @@
   <string name="thumbnail_strategy_artwork">Album artwork</string>
   <string name="thumbnail_strategy_auto">MediaStore first, then Native fallback</string>
   <string name="thumbnail_strategy_android">Android-selected frame</string>
-  <string name="thumbnail_info_quality">Configured quality</string>
-  <string name="thumbnail_info_maximum">Configured size limit</string>
-  <string name="thumbnail_maximum_value">Up to %1$d px on the longest side</string>
   <string name="thumbnail_info_dimensions">Actual image dimensions</string>
   <string name="thumbnail_dimensions_value">%1$d × %2$d px</string>
   <string name="thumbnail_info_format">Cached image format</string>

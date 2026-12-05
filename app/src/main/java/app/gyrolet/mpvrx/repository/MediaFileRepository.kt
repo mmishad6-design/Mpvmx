@@ -36,6 +36,8 @@ import app.gyrolet.mpvrx.utils.storage.TreeViewScanner
 import app.gyrolet.mpvrx.utils.storage.leafStorageName
 import app.gyrolet.mpvrx.utils.storage.VideoScanUtils
 import app.gyrolet.mpvrx.utils.storage.mediaPathKey
+import app.gyrolet.mpvrx.utils.storage.normalizeStoragePath
+import app.gyrolet.mpvrx.utils.storage.parentStoragePath
 import app.gyrolet.mpvrx.utils.storage.storagePathKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -113,6 +115,37 @@ object MediaFileRepository : KoinComponent {
     Log.d(TAG, "Clearing all caches (FolderViewScanner + TreeViewScanner)")
     FolderViewScanner.clearCache()
     TreeViewScanner.clearCache()
+  }
+
+  private fun storageRootKeys(context: Context): Set<String> =
+    buildSet {
+      storagePathKey(Environment.getExternalStorageDirectory().absolutePath)?.let(::add)
+      StorageVolumeUtils.getExternalStorageVolumes(context).forEach { volume ->
+        storagePathKey(StorageVolumeUtils.getVolumePath(volume))?.let(::add)
+      }
+    }
+
+  /**
+   * Whether a Tree folder is hidden: a dot folder or one holding a hidden marker (.nomedia by
+   * default), or inside one, up to its storage root. [memo] shares ancestor answers across a listing.
+   */
+  private fun isHiddenStoragePath(
+    path: String,
+    markerNames: Set<String>,
+    rootKeys: Set<String>,
+    memo: MutableMap<String, Boolean>,
+  ): Boolean {
+    val normalized = normalizeStoragePath(path) ?: return false
+    val key = storagePathKey(normalized) ?: return false
+    if (key in rootKeys || normalized == "/") return false
+    memo[key]?.let { return it }
+    val directory = File(normalized)
+    val hidden =
+      directory.name.startsWith(".") ||
+        markerNames.any { runCatching { File(directory, it).isFile }.getOrDefault(false) } ||
+        parentStoragePath(normalized)?.let { isHiddenStoragePath(it, markerNames, rootKeys, memo) } == true
+    memo[key] = hidden
+    return hidden
   }
 
   /** Invalidates only the album MediaStore snapshot, preserving tree and filesystem indexes. */
@@ -697,6 +730,18 @@ object MediaFileRepository : KoinComponent {
             newLabelOverrides = newLabelOverrides,
             blacklistedPaths = foldersPreferences.blacklistedFolders.get(),
           )
+        val rootKeys = storageRootKeys(context)
+        val hiddenMemo = hashMapOf<String, Boolean>()
+
+        fun isHiddenFolder(folderPath: String): Boolean =
+          if (BuildConfig.SCOPED_STORAGE_ONLY) {
+            // Tree view has no scoped-tree subsystem (TreeViewScanner has no ExtraFolder
+            // support): granted hidden folders never surface here, and MediaStore never
+            // lists .nomedia folders, so no folder this view can show is hidden.
+            false
+          } else {
+            isHiddenStoragePath(folderPath, scanOptions.normalizedHiddenFolderMarkerNames, rootKeys, hiddenMemo)
+          }
         folders.forEach { folderData ->
           items.add(
             FileSystemItem.Folder(
@@ -708,6 +753,7 @@ object MediaFileRepository : KoinComponent {
               totalDuration = folderData.totalDuration,
               hasSubfolders = folderData.hasSubfolders,
               newCount = folderData.newCount,
+              isHidden = isHiddenFolder(folderData.path),
             ),
           )
         }

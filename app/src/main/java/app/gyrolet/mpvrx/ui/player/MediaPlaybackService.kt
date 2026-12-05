@@ -1203,6 +1203,8 @@ class MediaPlaybackService :
       if (duration > 0.0 && position < duration - 2.0) return
     }
     handledEofGeneration = expectedGeneration
+    // Music sleep timer: pause at the end of the song instead of repeating or advancing.
+    if (MusicSleepTimer.handleEndOfSong(expectedGeneration)) return
     if (AudiobookPlayback.handleEndOfFile()) return
     val queueState = PlaybackSession.queue.value
     val autoplay = queueState.currentItem?.audiobook != null ||
@@ -2090,6 +2092,10 @@ class MediaPlaybackService :
         duration = duration.toInt(),
         isPositionRestorePending =
           PlaybackSession.isPositionRestorePending(PlaybackSession.state.value.activeGeneration),
+        isAudio =
+          PlaybackSession.state.value.currentItem?.let { item ->
+            item.audiobook != null || resolveNotificationIsAudio(item, usesAudioBackgroundPlayback)
+          } ?: notificationIsAudio,
         playbackSpeed = readMpvDouble("speed", oldState?.playbackSpeed ?: DEFAULT_PLAYBACK_STATE_SPEED),
         videoZoom = PlaybackSession.videoZoom.value,
         sid = readMpvTrackId("sid", oldState?.sid ?: -1),

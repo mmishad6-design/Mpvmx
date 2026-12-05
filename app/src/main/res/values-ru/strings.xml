@@ -71,15 +71,8 @@
   <string name="pref_appearance_thumbnail_generation_summary">Выберите способ создания миниатюр: встроенная обложка или кадр в заданной позиции</string>
   <string name="pref_appearance_thumbnail_generation_change_title">Изменить стратегию миниатюр?</string>
   <string name="pref_appearance_thumbnail_generation_change_summary">Кэшированные миниатюры будут удалены. При просмотре будут создаваться новые миниатюры с выбранной стратегией.</string>
-  <string name="pref_appearance_thumbnail_quality_title">Качество миниатюр</string>
-  <string name="pref_appearance_thumbnail_quality_summary">Максимальное разрешение миниатюры: %1$d пкс. Более высокое качество требует больше места и может создаваться медленнее.</string>
   <string name="pref_appearance_thumbnail_position_title">Позиция кадра миниатюры</string>
   <string name="pref_appearance_thumbnail_position_summary">Захватывать кадр на отметке %1$d%% видео</string>
-  <string name="pref_appearance_thumbnail_parallelism_title">Ядра для миниатюр</string>
-  <string name="pref_appearance_thumbnail_parallelism_auto">Авто (%1$d из %2$d)</string>
-  <string name="pref_appearance_thumbnail_parallelism_value">%1$d из %2$d</string>
-  <string name="pref_appearance_thumbnail_parallelism_dialog_summary">Сколько миниатюр создаётся одновременно. Чем больше, тем быстрее, но тем выше расход памяти и батареи, а прокрутка может подтормаживать. Авто выбирает безопасное значение для этого устройства.</string>
-  <string name="pref_appearance_thumbnail_parallelism_warning">Больше рекомендованного для этого устройства (%1$d). Уменьшите, если списки тормозят или приложение закрывается в фоне.</string>
   <string name="pref_appearance_show_network_thumbnails_title">Показывать сетевые миниатюры (экспериментально)</string>
   <string name="pref_appearance_show_network_thumbnails_summary">Создавать миниатюры для сетевых потоков (может увеличить расход мобильного трафика)</string>
   <string name="pref_nav_network_title">Показывать вкладку «Сеть»</string>
@@ -2692,9 +2685,6 @@
   <string name="thumbnail_info_strategy">Выбор кадра или обложки</string>
   <string name="thumbnail_strategy_artwork">Обложка альбома</string>
   <string name="thumbnail_strategy_android">Кадр, выбранный Android</string>
-  <string name="thumbnail_info_quality">Заданное качество</string>
-  <string name="thumbnail_info_maximum">Заданное ограничение размера</string>
-  <string name="thumbnail_maximum_value">До %1$d пикс. по длинной стороне</string>
   <string name="thumbnail_info_dimensions">Фактические размеры изображения</string>
   <string name="thumbnail_dimensions_value">%1$d × %2$d пикс.</string>
   <string name="thumbnail_info_format">Формат кэшированного изображения</string>
