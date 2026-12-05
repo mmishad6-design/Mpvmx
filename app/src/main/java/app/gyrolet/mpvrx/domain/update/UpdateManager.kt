@@ -275,10 +275,17 @@ class UpdateManager(
     return downloadApk(asset, localApkFile(asset))
   }
 
+  // The transitional release ships the new mpvMx-standard- asset alongside a
+  // duplicate app-standard- one, so the updater accepts both prefixes until
+  // the old name is dropped.
+  private fun isStandardUpdateAsset(name: String): Boolean =
+    name.startsWith("app-standard-", ignoreCase = true) ||
+      name.startsWith("mpvMx-standard-", ignoreCase = true)
+
   private fun selectBestApkAsset(assets: List<Asset>): Asset? {
     val compatibleAssets =
       assets.filter { asset ->
-        asset.name.startsWith("app-standard-", ignoreCase = true) &&
+        isStandardUpdateAsset(asset.name) &&
           asset.name.endsWith(".apk", ignoreCase = true) &&
           asset.name.matchesApkVariant(BuildConfig.UPDATE_APK_VARIANT)
       }
@@ -489,7 +496,7 @@ class UpdateManager(
   private fun pruneOtherDownloads(keep: Set<String>) {
     File(context.externalCacheDir ?: context.cacheDir, "updates").listFiles()?.forEach { file ->
       val isUpdateDownload =
-        file.name.startsWith("app-standard-", ignoreCase = true) &&
+        isStandardUpdateAsset(file.name) &&
           (file.name.endsWith(".apk") || file.name.endsWith(PART_SUFFIX))
       if (isUpdateDownload && file.name !in keep) file.delete()
     }

@@ -146,7 +146,7 @@ android {
       dimension = "distribution"
       buildConfigField("boolean", "IS_PLAY_STORE_BUILD", "false")
       // In-app updates are on for standard only: the Play Store forbids
-      // self-updating APKs, and stable/preview releases publish app-standard-*
+      // self-updating APKs, and stable/preview releases publish mpvMx-standard-*
       // assets only, so noVulkan/fongmi could never match an update asset.
       buildConfigField("boolean", "ENABLE_UPDATE_FEATURE", "true")
       buildConfigField("String", "UPDATE_APK_VARIANT", "\"standard\"")
@@ -331,6 +331,10 @@ androidComponents {
   }
 
   onVariants { variant ->
+    val isStandardFlavor =
+      variant.productFlavors.any { (dimension, flavor) ->
+        dimension == "distribution" && flavor == "standard"
+      }
     val isUniversalOnly =
       variant.productFlavors.any { (dimension, flavor) ->
         dimension == "distribution" && flavor in universalOnlyDistributions
@@ -378,6 +382,21 @@ androidComponents {
         })
       } else {
         output.versionCode.set(channelVersionCode * 10 + (abiCodes[abi] ?: 0))
+      }
+
+      // APK file name carries the brand: mpvMx-standard-<abi>-<buildType>.apk.
+      // Only the standard flavor is renamed: noVulkan/fongmi/playstore outputs
+      // keep the AGP default name, and Play Store bundles are untouched.
+      // A single-ABI rebuild (-PtargetAbi) has no ABI filter and splits are off,
+      // so it is the standalone intermediate, not the universal APK.
+      if (isStandardFlavor && !isPlayStoreRelease && !isBundleBuild) {
+        output.outputFileName.set(
+          when {
+            abi != null -> "mpvMx-standard-$abi-${variant.buildType}.apk"
+            !targetAbiProp.isNullOrBlank() -> "mpvMx-standard-${variant.buildType}.apk"
+            else -> "mpvMx-standard-universal-${variant.buildType}.apk"
+          },
+        )
       }
     }
   }
