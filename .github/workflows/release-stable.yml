@@ -128,8 +128,8 @@ jobs:
         run: |
           set -euo pipefail
           out='app/build/outputs/apk/standard/release'
-          old_apk="${RUNNER_TEMP}/mpvmx-stable-3.0.2.5-arm64.apk"
-          curl -fsSL 'https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.5/app-standard-arm64-v8a-release.apk' -o "$old_apk"
+          old_apk="${RUNNER_TEMP}/mpvmx-stable-3.0.2.6-arm64.apk"
+          curl -fsSL 'https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.6/app-standard-arm64-v8a-release.apk' -o "$old_apk"
           apksigner="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)/apksigner"
           old_output="$("$apksigner" verify --print-certs "$old_apk" 2>&1)"
           new_output="$("$apksigner" verify --print-certs "$out/mpvMx-standard-arm64-v8a-release.apk" 2>&1)"
@@ -142,15 +142,36 @@ jobs:
           echo "Current APK certificate SHA-256: $new_cert"
           echo "Configured keystore certificate SHA-256: $keystore_cert"
           if [ -z "$old_cert" ] || [ -z "$new_cert" ] || [ "$old_cert" != "$new_cert" ]; then
-            echo "::error::Signing certificate does not match Stable 3.0.2.5. In-place update compatibility is not verified; refusing to publish."
+            echo "::error::Signing certificate does not match Stable 3.0.2.6. In-place update compatibility is not verified; refusing to publish."
             exit 1
           fi
-          echo "Signing certificate matches Stable 3.0.2.5."
+          echo "Signing certificate matches Stable 3.0.2.6."
+
+      - name: Duplicate Stable APKs under the previous app-standard- names
+        shell: bash
+        run: |
+          set -euo pipefail
+          out='app/build/outputs/apk/standard/release'
+          # Transitional release: ship the new mpvMx-standard- names alongside
+          # duplicates under the previous app-standard- names, so updaters and
+          # direct links using the old name keep working for one release.
+          # The next release will ship mpvMx-standard- names only.
+          for apk in "$out"/mpvMx-standard-*.apk; do
+            base="$(basename "$apk")"
+            cp "$apk" "$out/app-standard-${base#mpvMx-standard-}"
+          done
+          count="$(find "$out" -maxdepth 1 -type f -name '*.apk' | wc -l)"
+          if [ "$count" -ne 12 ]; then
+            echo "::error::Expected 6 mpvMx-standard- APKs and 6 app-standard- duplicates; found $count."
+            exit 1
+          fi
+          (cd "$out" && sha256sum *.apk > SHA256SUMS.txt)
+          find "$out" -maxdepth 1 -type f -name '*.apk' -printf '%f\n' | sort
 
       - name: Upload Stable APKs as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mpvmx-stable-3.0.2.6-apks
+          name: mpvMx-stable-3.0.2.7-apks
           path: app/build/outputs/apk/standard/release/*
           if-no-files-found: error
           retention-days: 30
@@ -159,15 +180,23 @@ jobs:
         if: github.event_name == 'push' || inputs.publish_release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.0.2.6
-          name: mpvmx 3.0.2.6 Stable
+          tag_name: v3.0.2.7
+          name: mpvMx 3.0.2.7 Stable
           prerelease: false
           generate_release_notes: false
           body: |
-            ## What's new in mpvmx 3.0.2.6
+            ## What's new in mpvMx 3.0.2.7
 
-            - **Share button:** Share what you're watching or listening to — or share mpvmx itself — from the player and the About screen.
-            - **Fixed freezing on VP9 videos:** Videos that froze on Android TV boxes (like Mi Box 4) now play, falling back to software decoding when the hardware decoder stalls.
+            - **In-app updates:** Check for updates from the Home screen and download the new version without leaving the app.
+            - **Hidden-folder badge:** Folders with a .nomedia file now show an eye-off badge.
+            - **TV remote seek duration:** Choose the D-pad seek step on Android TV (1–120 seconds).
+            - **Watched threshold:** Choose how much of a video counts as watched, and songs no longer get marked watched.
+            - **Audio output:** Switch the output device (speakers, Bluetooth) from the audio player.
+            - **Sharper thumbnails:** Thumbnails are now full quality and load on up to 8 cores.
+            - **Music sleep timer:** New 5-minute preset, a timer button in Up Next, and stop at the end of the song.
+            - **New name, mpvMx:** The app and its APK files are now named mpvMx.
+
+            This release ships both mpvMx-standard- and app-standard- APKs. The next release will ship mpvMx-standard- APKs only.
 
             Full changelog: https://github.com/mmishad6-design/Mpvmx/blob/main/CHANGELOG.md
           files: app/build/outputs/apk/standard/release/*.apk
