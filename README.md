@@ -72,17 +72,17 @@
 
 <div align="center">
 
-### 📥 mpvMx Stable — v3.0.2.6
+### 📥 mpvMx Stable — v3.0.2.7
 
-**Latest stable release · 3 December 2026 · Downloaded 1,100+ times**
+**Latest stable release · 6 December 2026 · Downloaded 1,600+ times**
 
-[![Download APK for Android](https://img.shields.io/badge/Download-APK_for_Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.6/app-standard-arm64-v8a-release.apk)
+[![Download APK for Android](https://img.shields.io/badge/Download-APK_for_Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.7/mpvMx-standard-arm64-v8a-release.apk)
 
-**[⬇️ Download ARM64-v8a APK (recommended)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.6/app-standard-arm64-v8a-release.apk)** — for most modern Android phones
+**[⬇️ Download ARM64-v8a APK (recommended)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.7/mpvMx-standard-arm64-v8a-release.apk)** — for most modern Android phones
 
 **[All releases &amp; other APKs](https://github.com/mmishad6-design/Mpvmx/releases)** — including the Universal APK
 
-<sub>ARM64-v8a is recommended for most modern phones. The Universal APK supports the architectures included in that build. Review the <a href="https://github.com/mmishad6-design/Mpvmx/releases/tag/v3.0.2.6">release notes</a> and <a href="CHANGELOG.md">CHANGELOG.md</a> before installing an update.</sub>
+<sub>ARM64-v8a is recommended for most modern phones. The Universal APK supports the architectures included in that build. Review the <a href="https://github.com/mmishad6-design/Mpvmx/releases/tag/v3.0.2.7">release notes</a> and <a href="CHANGELOG.md">CHANGELOG.md</a> before installing an update.</sub>
 
 </div>
 
