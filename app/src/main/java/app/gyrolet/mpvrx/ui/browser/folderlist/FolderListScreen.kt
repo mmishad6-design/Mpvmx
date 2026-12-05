@@ -336,6 +336,7 @@ object FolderListScreen : Screen {
                   videoCount = folder.videoCount,
                   totalSize = folder.totalSize,
                   totalDuration = folder.totalDuration,
+                  isHidden = folder.isHidden,
                 )
               }
               val matchingAudioFiles = app.gyrolet.mpvrx.repository.MediaFileRepository
@@ -1828,6 +1829,7 @@ private fun SearchResultsContent(
         totalSize = folder.totalSize,
         totalDuration = folder.totalDuration,
         lastModified = folder.lastModified,
+        isHidden = folder.isHidden,
       )
     }
   val videos = searchResults.filterIsInstance<FileSystemItem.VideoFile>().map { it.video }
@@ -2080,6 +2082,7 @@ private suspend fun searchFoldersAndVideos(
               videoCount = item.videoCount,
               totalSize = item.totalSize,
               totalDuration = item.totalDuration,
+              isHidden = item.isHidden,
             ),
           )
         }
