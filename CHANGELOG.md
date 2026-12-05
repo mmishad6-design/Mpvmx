@@ -4,6 +4,20 @@ These notes are written in plain English and focus on what changed for real use.
 
 ## Unreleased
 
+## 3.0.2.7
+
+**Release date:** December 6, 2026
+
+- **In-app updates:** Check for updates from the Home screen and download the new version without leaving the app.
+- **Renamed to mpvMx:** The app's display name and APK file names now use mpvMx instead of mpvmx.
+- **Hidden-folder badge:** Folders with a .nomedia file now show an eye-off badge on the folder image and as the first chip.
+- **TV remote seek duration:** Choose the D-pad seek step on Android TV, from 1 to 120 seconds.
+- **Watched threshold:** Choose how much of a video counts as watched; songs no longer get marked as watched.
+- **Audio output:** Switch the output device (speakers, Bluetooth, USB, HDMI) from the audio player, with a volume slider.
+- **Sharper thumbnails:** Thumbnails are now full quality and load on up to 8 cores.
+- **Music sleep timer:** A new 5-minute preset, a timer button in Up Next, and an option to stop at the end of the song.
+- **Dual APK names for this release:** This release ships both mpvMx-standard- and app-standard- APK files. The next release will ship mpvMx-standard- files only.
+
 ## 3.0.2.6
 
 **Release date:** December 3, 2026
