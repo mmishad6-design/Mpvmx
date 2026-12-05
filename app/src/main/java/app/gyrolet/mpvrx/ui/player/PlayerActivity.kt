@@ -5525,6 +5525,12 @@ class PlayerActivity :
         duration = duration.toInt(),
         isPositionRestorePending =
           PlaybackSession.isPositionRestorePending(PlaybackSession.state.value.activeGeneration),
+        isAudio =
+          when (PlaybackSession.state.value.currentItem?.declaredMediaKind()) {
+            DeclaredPlaybackMediaKind.AUDIO -> true
+            DeclaredPlaybackMediaKind.VIDEO -> false
+            else -> viewModel.isAudioOnly.value || isCurrentMediaKnownAudio()
+          },
         playbackSpeed = PlaybackSession.getPropertyDouble("speed") ?: DEFAULT_PLAYBACK_SPEED,
         videoZoom = PlaybackSession.videoZoom.value,
         sid = player.sid,

@@ -30,6 +30,7 @@ internal data class PlaybackStateSnapshot(
   val audioDelayMs: Int,
   val externalSubtitles: String,
   val isPositionRestorePending: Boolean = false,
+  val isAudio: Boolean = false,
 )
 
 internal object PlaybackStatePersistence {
@@ -64,7 +65,7 @@ internal object PlaybackStatePersistence {
       timeRemaining = timeRemaining,
       externalSubtitles = snapshot.externalSubtitles,
       hasBeenWatched =
-        isWatched(
+        !snapshot.isAudio && isWatched(
           oldState = oldState,
           currentPosition = snapshot.currentPosition,
           lastPosition = lastPosition,
