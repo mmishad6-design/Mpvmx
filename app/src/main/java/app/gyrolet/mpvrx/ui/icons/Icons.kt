@@ -170,6 +170,7 @@ object Icons {
     val Mic by lazy(LazyThreadSafetyMode.NONE) { AppIcon(MaterialSymbols.RoundedFilled.Mic) }
     val Person by lazy(LazyThreadSafetyMode.NONE) { AppIcon(MaterialSymbols.RoundedFilled.Person) }
     val MonetizationOn by lazy(LazyThreadSafetyMode.NONE) { AppIcon(MaterialSymbols.RoundedFilled.Monetization_on) }
+    val MoonStars by lazy(LazyThreadSafetyMode.NONE) { AppIcon(MaterialSymbols.RoundedFilled.Moon_stars) }
     val MoreTime by lazy(LazyThreadSafetyMode.NONE) { AppIcon(MaterialSymbols.RoundedFilled.More_time) }
     val MoreVert by lazy(LazyThreadSafetyMode.NONE) { AppIcon(MaterialSymbols.RoundedFilled.More_vert) }
     val MenuBook by lazy(LazyThreadSafetyMode.NONE) { AppIcon(MaterialSymbols.RoundedFilled.Menu_book) }
@@ -422,6 +423,7 @@ object Icons {
     val Mic get() = Shared.Mic
     val Person get() = Shared.Person
     val MonetizationOn get() = Shared.MonetizationOn
+    val MoonStars get() = Shared.MoonStars
     val MoreTime get() = Shared.MoreTime
     val MoreVert get() = Shared.MoreVert
     val MenuBook get() = Shared.MenuBook

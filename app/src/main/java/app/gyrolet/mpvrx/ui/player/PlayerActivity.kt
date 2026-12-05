@@ -4708,6 +4708,9 @@ class PlayerActivity :
     if (durationSecs > 0 && positionSecs < durationSecs - 2) return
     if (fileName.isNotBlank()) saveVideoPlaybackState(fileName, immediate = true)
 
+    // Music sleep timer: pause at the end of the song instead of repeating or advancing.
+    if (MusicSleepTimer.handleEndOfSong(PlaybackSession.state.value.generation)) return
+
     val isAudiobook = PlaybackSession.state.value.currentItem?.audiobook != null
     if (AudiobookPlayback.handleEndOfFile()) return
     val repeatMode = if (isAudiobook) RepeatMode.OFF else viewModel.repeatMode.value

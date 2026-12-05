@@ -637,6 +637,7 @@ fun PlayerSheets(
             isSwipeActive = isPlaylistSwipeActive,
             swipeOffset = playlistSwipeOffset,
             isAudioOnly = isAudioOnly,
+            onOpenSleepTimer = if (isAudioOnly) ({ onShowSheet(Sheets.MusicSleepTimer) }) else null,
           )
         }
       }

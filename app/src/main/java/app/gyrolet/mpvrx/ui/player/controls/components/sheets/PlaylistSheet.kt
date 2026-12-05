@@ -71,6 +71,7 @@ import app.gyrolet.mpvrx.domain.media.model.Video
 import app.gyrolet.mpvrx.domain.thumbnail.ThumbnailRepository
 import app.gyrolet.mpvrx.preferences.preference.collectAsState
 import app.gyrolet.mpvrx.presentation.components.PlayerSheet
+import app.gyrolet.mpvrx.presentation.components.PlayerSheetAction
 import app.gyrolet.mpvrx.presentation.components.RemoteImage
 import app.gyrolet.mpvrx.ui.browser.dialogs.AddToPlaylistDialog
 import app.gyrolet.mpvrx.ui.liquidglass.LocalPlayerGlassSurfaceActive
@@ -274,6 +275,7 @@ fun PlaylistSheet(
   isSwipeActive: Boolean = false,
   swipeOffset: Float = 0f,
   isAudioOnly: Boolean = false,
+  onOpenSleepTimer: (() -> Unit)? = null,
   modifier: Modifier = Modifier,
 ) {
   val configuration = LocalConfiguration.current
@@ -404,6 +406,14 @@ fun PlaylistSheet(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
           ) {
+            onOpenSleepTimer?.let {
+              PlayerSheetAction(
+                Icons.RoundedFilled.MoonStars,
+                stringResource(R.string.timer_title),
+                it,
+              )
+            }
+
             IconButton(
               onClick = { showAddToPlaylistDialog = true },
             ) {

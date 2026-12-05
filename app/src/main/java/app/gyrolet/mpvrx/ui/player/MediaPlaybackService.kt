@@ -1203,6 +1203,8 @@ class MediaPlaybackService :
       if (duration > 0.0 && position < duration - 2.0) return
     }
     handledEofGeneration = expectedGeneration
+    // Music sleep timer: pause at the end of the song instead of repeating or advancing.
+    if (MusicSleepTimer.handleEndOfSong(expectedGeneration)) return
     if (AudiobookPlayback.handleEndOfFile()) return
     val queueState = PlaybackSession.queue.value
     val autoplay = queueState.currentItem?.audiobook != null ||

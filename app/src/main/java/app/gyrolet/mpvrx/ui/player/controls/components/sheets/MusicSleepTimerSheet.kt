@@ -39,8 +39,9 @@ import androidx.compose.ui.res.stringResource
 @Composable
 internal fun MusicSleepTimerSheet(onDismiss: () -> Unit) {
   val timer by MusicSleepTimer.timer.collectAsStateWithLifecycle()
+  val sleepAtSongEnd by MusicSleepTimer.sleepAtSongEnd.collectAsStateWithLifecycle()
   var customMinutes by remember { mutableStateOf("90") }
-  val presets = listOf(15, 30, 45, 60)
+  val presets = listOf(5, 15, 30, 45, 60)
 
   PlayerSheet(
     onDismissRequest = onDismiss,
@@ -50,17 +51,19 @@ internal fun MusicSleepTimerSheet(onDismiss: () -> Unit) {
       modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-      if (timer != null) {
-        val seconds = timer!!.remainingSeconds
-        Text(
-          text = stringResource(
-            R.string.music_sleep_timer_remaining,
-            seconds / 60,
-            seconds % 60,
-          ),
-          style = MaterialTheme.typography.titleMedium,
-          color = MaterialTheme.colorScheme.primary,
-        )
+      if (timer != null || sleepAtSongEnd) {
+        if (timer != null) {
+          val seconds = timer!!.remainingSeconds
+          Text(
+            text = stringResource(
+              R.string.music_sleep_timer_remaining,
+              seconds / 60,
+              seconds % 60,
+            ),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+          )
+        }
         Surface(
           modifier = Modifier.fillMaxWidth().clickable {
             MusicSleepTimer.clearTimer()
@@ -98,6 +101,25 @@ internal fun MusicSleepTimerSheet(onDismiss: () -> Unit) {
             style = MaterialTheme.typography.bodyLarge,
           )
         }
+      }
+      Surface(
+        modifier = Modifier.fillMaxWidth().clickable {
+          if (sleepAtSongEnd) {
+            MusicSleepTimer.clearTimer()
+          } else {
+            MusicSleepTimer.startSleepTimerAtSongEnd()
+          }
+          onDismiss()
+        },
+        shape = RoundedCornerShape(14.dp),
+        color = if (sleepAtSongEnd)
+          MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+      ) {
+        Text(
+          text = stringResource(R.string.timer_end_of_song),
+          modifier = Modifier.padding(16.dp),
+          style = MaterialTheme.typography.bodyLarge,
+        )
       }
       Row(
         modifier = Modifier.fillMaxWidth(),
