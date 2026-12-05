@@ -137,6 +137,7 @@ import app.gyrolet.mpvrx.ui.player.controls.components.withTabularDigits
 import app.gyrolet.mpvrx.ui.player.controls.components.rememberSmoothedPositionMs
 import app.gyrolet.mpvrx.ui.player.controls.components.AnimatedLyricWord
 import app.gyrolet.mpvrx.ui.player.controls.components.hasRtlDirection
+import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioOutputGlyph
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.PlaylistItem
 import sh.calvin.reorderable.ReorderableCollectionItemScope
 import sh.calvin.reorderable.ReorderableItem
@@ -2521,7 +2522,7 @@ fun AudioPlayerControls(
         val isLyricsActive = if (showLandscapeSidePanel) tabletDualPaneTab == 1 else showInPlaceLyrics
         val isQueueActive = if (showLandscapeSidePanel) tabletDualPaneTab == 0 else sheetShown == Sheets.Playlist
         val barHeight = if (isShortLandscape) 38.dp else if (isCompactLandscape) 42.dp else 50.dp
-        val centerCount = if (isAudiobook) 4 else 6
+        val centerCount = if (isAudiobook) 4 else 7
         BoxWithConstraints(Modifier.fillMaxWidth()) {
           val endWidth = minOf(barHeight, maxWidth * 0.15f)
           val outerSpacing = if (maxWidth < 280.dp) 4.dp else 8.dp
@@ -2661,7 +2662,20 @@ fun AudioPlayerControls(
                 }
                 if (!isAudiobook) {
                   ExpressiveConnectedBarButton(
-                    index = 4, itemCount = centerCount, height = barHeight, selected = musicSleepTimer != null,
+                    index = 4, itemCount = centerCount, height = barHeight, selected = sheetShown == Sheets.AudioOutput,
+                    onClick = {
+                      onOpenSheet(Sheets.AudioOutput)
+                      actionHaptics.confirm()
+                    },
+                  ) { tint ->
+                    AudioOutputGlyph(
+                      label = stringResource(R.string.pref_audio_output_title),
+                      tint = tint,
+                      modifier = Modifier.size(iconSize),
+                    )
+                  }
+                  ExpressiveConnectedBarButton(
+                    index = 5, itemCount = centerCount, height = barHeight, selected = musicSleepTimer != null,
                     onClick = { onOpenSheet(Sheets.MusicSleepTimer); actionHaptics.confirm() },
                   ) { tint ->
                     Icon(
@@ -2672,7 +2686,7 @@ fun AudioPlayerControls(
                     )
                   }
                   ExpressiveConnectedBarButton(
-                    index = 5, itemCount = centerCount, height = barHeight, selected = backgroundPlaybackEnabled,
+                    index = 6, itemCount = centerCount, height = barHeight, selected = backgroundPlaybackEnabled,
                     onClick = {
                       val enabled = !audioPreferences.audioBackgroundPlayback.get()
                       val activity = context as? PlayerActivity

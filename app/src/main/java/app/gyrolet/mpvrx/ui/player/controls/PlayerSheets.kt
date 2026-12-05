@@ -46,6 +46,7 @@ import app.gyrolet.mpvrx.ui.player.controls.components.sheets.PostProcessingShee
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AspectRatioSheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioTracksSheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioPropertiesSheet
+import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioOutputSheet
 import app.gyrolet.mpvrx.ui.mediainfo.PlaybackMediaInfoSheet
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.AudioPropertyItem
 import app.gyrolet.mpvrx.ui.player.controls.components.sheets.ChaptersSheet
@@ -676,6 +677,12 @@ fun PlayerSheets(
         onDismissRequest = onDismissRequest,
       )
     }
+
+    Sheets.AudioOutput ->
+      AudioOutputSheet(
+        onDismissRequest = onDismissRequest,
+        onOpenAudioInfo = { onShowSheet(Sheets.AudioProperties) },
+      )
 
     Sheets.AudioProperties -> {
       val playback by app.gyrolet.mpvrx.ui.player.PlaybackSession.state.collectAsState()

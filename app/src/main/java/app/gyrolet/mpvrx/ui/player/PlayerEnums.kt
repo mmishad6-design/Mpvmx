@@ -182,6 +182,7 @@ enum class Sheets {
   AudiobookSleepTimer,
   MusicSleepTimer,
   MediaInfo,
+  AudioOutput,
 }
 
 enum class Panels {
