@@ -316,15 +316,27 @@ const builds = [
           <div class="release-download-panel">
             <div class="release-download-heading">
               <div>
-                <h3>Release-by-release downloads</h3>
+                <h3>Stable releases</h3>
+                <p>Latest stable first.</p>
                 <p id="downloads-updated">Fetching official GitHub release data…</p>
               </div>
               <a class="release-list-link" href={previewUrl} target="_blank" rel="noopener noreferrer">All releases <ExternalLink size={15} /></a>
             </div>
-            <div class="release-download-list" id="release-download-list">
+            <div class="release-download-list" id="release-download-list-stable">
               <div class="release-download-placeholder">Loading release statistics…</div>
             </div>
             <p class="download-stats-footnote">Counts are reported by GitHub for uploaded APK assets. Repeat downloads are counted separately. Statistics are cached for up to 15 minutes.</p>
+          </div>
+          <div class="release-download-panel">
+            <div class="release-download-heading">
+              <div>
+                <h3>Preview releases</h3>
+                <p>Test builds, newest first.</p>
+              </div>
+            </div>
+            <div class="release-download-list" id="release-download-list-preview">
+              <div class="release-download-placeholder">Loading release statistics…</div>
+            </div>
           </div>
         </div>
       </section>
@@ -703,52 +715,69 @@ const builds = [
         const latestNode = document.getElementById("downloads-latest");
         const latestTagNode = document.getElementById("downloads-latest-tag");
         const updatedNode = document.getElementById("downloads-updated");
-        const listNode = document.getElementById("release-download-list");
-        if (!stats || !totalNode || !latestNode || !latestTagNode || !updatedNode || !listNode) return;
+        const stableListNode = document.getElementById("release-download-list-stable");
+        const previewListNode = document.getElementById("release-download-list-preview");
+        if (!stats || !totalNode || !latestNode || !latestTagNode || !updatedNode || !stableListNode || !previewListNode) return;
 
         const apkCount = (release) => (release.assets || [])
           .filter((asset) => asset.name && asset.name.toLowerCase().endsWith(".apk"))
           .reduce((sum, asset) => sum + (Number(asset.download_count) || 0), 0);
 
+        const renderList = (node, releases, { emptyText, markLatest }) => {
+          node.replaceChildren();
+          if (!releases.length) {
+            const empty = document.createElement("div");
+            empty.className = "release-download-placeholder";
+            empty.textContent = emptyText;
+            node.append(empty);
+            return;
+          }
+          releases.forEach((release, index) => {
+            const row = document.createElement("div");
+            row.className = "release-download-row";
+            const info = document.createElement("div");
+            info.className = "release-download-info";
+            const nameRow = document.createElement("div");
+            nameRow.className = "release-download-name";
+            const link = document.createElement("a");
+            link.href = release.html_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = release.name || release.tag_name;
+            nameRow.append(link);
+            if (markLatest && index === 0) {
+              const badge = document.createElement("span");
+              badge.className = "release-latest-badge";
+              badge.textContent = "Latest";
+              nameRow.append(badge);
+            }
+            const meta = document.createElement("span");
+            const date = release.published_at ? new Date(release.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : release.tag_name;
+            meta.textContent = `${release.tag_name} · ${date}`;
+            const count = document.createElement("strong");
+            count.className = "release-download-count";
+            count.textContent = numberFormat.format(release.apkDownloads);
+            info.append(nameRow, meta);
+            row.append(info, count);
+            node.append(row);
+          });
+        };
+
         const render = (releases, fromCache = false) => {
           const withApks = releases.filter((release) => !release.draft)
             .map((release) => ({ ...release, apkDownloads: apkCount(release) }))
             .filter((release) => (release.assets || []).some((asset) => asset.name?.toLowerCase().endsWith(".apk")));
+          const stables = withApks.filter((release) => !release.prerelease);
+          const previews = withApks.filter((release) => release.prerelease);
           const total = withApks.reduce((sum, release) => sum + release.apkDownloads, 0);
           const latest = withApks.find((release) => !release.prerelease) || withApks[0];
           totalNode.textContent = numberFormat.format(total);
           latestNode.textContent = latest ? numberFormat.format(latest.apkDownloads) : "0";
           latestTagNode.textContent = latest ? `${latest.name || latest.tag_name} · ${latest.tag_name}` : "No published APK release found";
-          updatedNode.textContent = fromCache ? "Showing recently cached statistics" : `Updated just now · ${withApks.length} releases`;
-          listNode.replaceChildren();
-
-          if (!withApks.length) {
-            const empty = document.createElement("div");
-            empty.className = "release-download-placeholder";
-            empty.textContent = "No APK release assets were found yet.";
-            listNode.append(empty);
-          } else {
-            for (const release of withApks) {
-              const row = document.createElement("div");
-              row.className = "release-download-row";
-              const info = document.createElement("div");
-              info.className = "release-download-info";
-              const link = document.createElement("a");
-              link.href = release.html_url;
-              link.target = "_blank";
-              link.rel = "noopener noreferrer";
-              link.textContent = release.name || release.tag_name;
-              const meta = document.createElement("span");
-              const date = release.published_at ? new Date(release.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : release.tag_name;
-              meta.textContent = `${release.tag_name} · ${date}`;
-              const count = document.createElement("strong");
-              count.className = "release-download-count";
-              count.textContent = numberFormat.format(release.apkDownloads);
-              info.append(link, meta);
-              row.append(info, count);
-              listNode.append(row);
-            }
-          }
+          const counts = `${stables.length} stable · ${previews.length} preview`;
+          updatedNode.textContent = fromCache ? `Showing recently cached statistics · ${counts}` : `Updated just now · ${counts}`;
+          renderList(stableListNode, stables, { emptyText: "No stable releases yet.", markLatest: true });
+          renderList(previewListNode, previews, { emptyText: "No preview releases yet.", markLatest: false });
           stats.setAttribute("aria-busy", "false");
         };
 
@@ -772,11 +801,13 @@ const builds = [
           .catch(() => {
             if (!cached) {
               updatedNode.textContent = "Statistics are temporarily unavailable.";
-              listNode.replaceChildren();
-              const fallback = document.createElement("div");
-              fallback.className = "release-download-placeholder";
-              fallback.textContent = "Download statistics could not be loaded right now. Please try again shortly or view the official Releases page.";
-              listNode.append(fallback);
+              for (const node of [stableListNode, previewListNode]) {
+                node.replaceChildren();
+                const fallback = document.createElement("div");
+                fallback.className = "release-download-placeholder";
+                fallback.textContent = "Download statistics could not be loaded right now. Please try again shortly or view the official Releases page.";
+                node.append(fallback);
+              }
               stats.setAttribute("aria-busy", "false");
             }
           });
@@ -2449,6 +2480,7 @@ const builds = [
   .download-stat-value { color: var(--text-primary); font-family: "Space Grotesk", sans-serif; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
   .download-stat-note { color: var(--text-muted); font-size: 0.82rem; }
   .release-download-panel { max-width: 900px; margin: 0 auto; padding: 26px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--bg-base); }
+  .release-download-panel + .release-download-panel { margin-top: 24px; }
   .release-download-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
   .release-download-heading h3 { color: var(--text-primary); font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; }
   .release-download-heading p { margin-top: 4px; color: var(--text-muted); font-size: 0.8rem; }
@@ -2460,6 +2492,8 @@ const builds = [
   .release-download-info a:hover { color: var(--accent-teal-bright); }
   .release-download-info span { color: var(--text-muted); font-size: 0.76rem; }
   .release-download-count { flex-shrink: 0; color: var(--accent-teal-bright); font-family: "Space Grotesk", sans-serif; font-size: 1.08rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .release-download-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .release-latest-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-bright)); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; flex-shrink: 0; }
   .release-download-placeholder { padding: 22px 0; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.9rem; }
   .download-stats-footnote { margin-top: 18px; color: var(--text-muted); font-size: 0.76rem; line-height: 1.5; }
   @media (max-width: 640px) { .download-stats-grid { grid-template-columns: 1fr; } .release-download-panel { padding: 20px 16px; } .release-download-heading { align-items: flex-start; } }
