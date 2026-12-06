@@ -13,6 +13,7 @@ import {
   Folder,
   Gauge,
   Heart,
+  Info,
   Layers3,
   Music2,
   Play,
@@ -313,6 +314,10 @@ const builds = [
               <span class="download-stat-note" id="downloads-latest-tag">Waiting for GitHub…</span>
             </article>
           </div>
+          <div class="release-recommendation" role="note">
+            <Info size={17} strokeWidth={2.2} />
+            <p>We recommend installing the latest stable version for everyday use. Preview builds are test versions — try them only if you want to test upcoming features early.</p>
+          </div>
           <div class="release-download-panel">
             <div class="release-download-heading">
               <div>
@@ -337,6 +342,7 @@ const builds = [
             <div class="release-download-list" id="release-download-list-preview">
               <div class="release-download-placeholder">Loading release statistics…</div>
             </div>
+            <button type="button" class="release-view-all" id="release-preview-toggle" aria-expanded="false" hidden>View all previews</button>
           </div>
         </div>
       </section>
@@ -717,7 +723,31 @@ const builds = [
         const updatedNode = document.getElementById("downloads-updated");
         const stableListNode = document.getElementById("release-download-list-stable");
         const previewListNode = document.getElementById("release-download-list-preview");
-        if (!stats || !totalNode || !latestNode || !latestTagNode || !updatedNode || !stableListNode || !previewListNode) return;
+        const previewToggle = document.getElementById("release-preview-toggle");
+        if (!stats || !totalNode || !latestNode || !latestTagNode || !updatedNode || !stableListNode || !previewListNode || !previewToggle) return;
+
+        const PREVIEW_LIMIT = 8;
+        let previewExpanded = false;
+
+        const applyPreviewLimit = () => {
+          const rows = [...previewListNode.querySelectorAll(".release-download-row")];
+          if (rows.length <= PREVIEW_LIMIT) {
+            previewToggle.hidden = true;
+            for (const row of rows) row.classList.remove("release-download-row-hidden");
+            return;
+          }
+          previewToggle.hidden = false;
+          previewToggle.setAttribute("aria-expanded", String(previewExpanded));
+          previewToggle.textContent = previewExpanded ? "Show fewer" : `View all ${rows.length} previews`;
+          rows.forEach((row, index) => {
+            row.classList.toggle("release-download-row-hidden", !previewExpanded && index >= PREVIEW_LIMIT);
+          });
+        };
+
+        previewToggle.addEventListener("click", () => {
+          previewExpanded = !previewExpanded;
+          applyPreviewLimit();
+        });
 
         const apkCount = (release) => (release.assets || [])
           .filter((asset) => asset.name && asset.name.toLowerCase().endsWith(".apk"))
@@ -778,6 +808,8 @@ const builds = [
           updatedNode.textContent = fromCache ? `Showing recently cached statistics · ${counts}` : `Updated just now · ${counts}`;
           renderList(stableListNode, stables, { emptyText: "No stable releases yet.", markLatest: true });
           renderList(previewListNode, previews, { emptyText: "No preview releases yet.", markLatest: false });
+          previewExpanded = false;
+          applyPreviewLimit();
           stats.setAttribute("aria-busy", "false");
         };
 
@@ -801,6 +833,7 @@ const builds = [
           .catch(() => {
             if (!cached) {
               updatedNode.textContent = "Statistics are temporarily unavailable.";
+              previewToggle.hidden = true;
               for (const node of [stableListNode, previewListNode]) {
                 node.replaceChildren();
                 const fallback = document.createElement("div");
@@ -2493,7 +2526,13 @@ const builds = [
   .release-download-info span { color: var(--text-muted); font-size: 0.76rem; }
   .release-download-count { flex-shrink: 0; color: var(--accent-teal-bright); font-family: "Space Grotesk", sans-serif; font-size: 1.08rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .release-download-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
-  .release-latest-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-bright)); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; flex-shrink: 0; }
+  .release-latest-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #22c55e; color: #052e16; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; flex-shrink: 0; }
+  .release-download-row-hidden { display: none; }
+  .release-view-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 9px 16px; border: 1px solid var(--border-medium); border-radius: 999px; background: transparent; color: var(--text-primary); font-family: "Space Grotesk", sans-serif; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+  .release-view-all:hover { border-color: var(--accent-teal-bright); color: var(--accent-teal-bright); }
+  .release-recommendation { display: flex; align-items: flex-start; gap: 10px; max-width: 900px; margin: 0 auto 24px; padding: 14px 18px; border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px; background: rgba(34, 197, 94, 0.08); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+  .release-recommendation svg { flex-shrink: 0; margin-top: 2px; color: #22c55e; }
+  .release-recommendation p { margin: 0; }
   .release-download-placeholder { padding: 22px 0; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.9rem; }
   .download-stats-footnote { margin-top: 18px; color: var(--text-muted); font-size: 0.76rem; line-height: 1.5; }
   @media (max-width: 640px) { .download-stats-grid { grid-template-columns: 1fr; } .release-download-panel { padding: 20px 16px; } .release-download-heading { align-items: flex-start; } }
