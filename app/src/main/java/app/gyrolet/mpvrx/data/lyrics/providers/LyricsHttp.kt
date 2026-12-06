@@ -46,7 +46,7 @@ internal val lyricsJson =
     isLenient = true
   }
 
-internal val LYRICS_AGENT = "mpvmx/${BuildConfig.VERSION_NAME} (https://github.com/mmishad6-design/Mpvmx)"
+internal val LYRICS_AGENT = "mpvmx/${BuildConfig.VERSION_NAME} (https://github.com/mmishad6-design/mpvMx)"
 
 private const val TIMEOUT_SECONDS = 6L
 
