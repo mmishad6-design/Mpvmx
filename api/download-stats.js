@@ -1,5 +1,5 @@
 const GITHUB_RELEASES_URL =
-  "https://api.github.com/repos/mmishad6-design/Mpvmx/releases?per_page=100";
+  "https://api.github.com/repos/mmishad6-design/mpvMx/releases?per_page=100";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
