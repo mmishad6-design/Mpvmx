@@ -12,7 +12,7 @@ export default defineConfig({
   banner: {
     content: "mpvMx — MISHAD EDITION",
     link: {
-      href: "https://github.com/mmishad6-design/Mpvmx/releases/latest",
+      href: "https://github.com/mmishad6-design/mpvMx/releases/latest",
       text: "Download Stable",
     },
   },
@@ -22,10 +22,10 @@ export default defineConfig({
   navigation: {
     actions: [
       { href: "/docs", label: "Docs" },
-      { href: "https://github.com/mmishad6-design/Mpvmx/releases", label: "Releases" },
+      { href: "https://github.com/mmishad6-design/mpvMx/releases", label: "Releases" },
     ],
     cta: {
-      href: "https://github.com/mmishad6-design/Mpvmx/releases/latest",
+      href: "https://github.com/mmishad6-design/mpvMx/releases/latest",
       label: "Download mpvMx",
     },
     repo: true,
@@ -51,7 +51,7 @@ export default defineConfig({
   },
   github: {
     owner: "mmishad6-design",
-    repo: "Mpvmx",
+    repo: "mpvMx",
     branch: "main",
     dir: "website/content",
   },
@@ -76,7 +76,7 @@ export default defineConfig({
       operatingSystem: "Android",
       price: 0,
       sameAs: [
-        "https://github.com/mmishad6-design/Mpvmx",
+        "https://github.com/mmishad6-design/mpvMx",
         "https://github.com/mmishad6-design",
       ],
     },

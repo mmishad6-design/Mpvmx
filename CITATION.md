@@ -4,13 +4,13 @@ mpvMx (MISHAD EDITION) is an open-source Android media player. It builds on prio
 
 ## Citing mpvMx
 
-When mentioning, reviewing, or building on mpvMx, link to the [mpvMx repository](https://github.com/mmishad6-design/Mpvmx). Include the release tag or commit you used so others can identify the same version.
+When mentioning, reviewing, or building on mpvMx, link to the [mpvMx repository](https://github.com/mmishad6-design/mpvMx). Include the release tag or commit you used so others can identify the same version.
 
 Suggested plain-text reference:
 
 ```text
 Mishad and mpvMx contributors. mpvMx (MISHAD EDITION) — Android media player.
-https://github.com/mmishad6-design/Mpvmx
+https://github.com/mmishad6-design/mpvMx
 Version: <release tag or commit hash>
 ```
 
@@ -54,12 +54,12 @@ The groups below organize project credits; they are not an exhaustive dependency
 |---|---|
 | [SunnyVishnu3](https://github.com/SunnyVishnu3) | `yt-dlp` native integration and SDK 29+ bypass logic |
 
-Thank you to everyone contributing code, translations, documentation, bug reports, and testing. The [mpvMx contributor history](https://github.com/mmishad6-design/Mpvmx/graphs/contributors) records contributions to this repository.
+Thank you to everyone contributing code, translations, documentation, bug reports, and testing. The [mpvMx contributor history](https://github.com/mmishad6-design/mpvMx/graphs/contributors) records contributions to this repository.
 
 ## Keeping credits accurate
 
 Preserve upstream copyright and license notices when adapting code or assets. These acknowledgments supplement, rather than replace, the [project license](LICENSE) and notices accompanying third-party work.
 
-If a credit is missing or incorrect, [open an issue](https://github.com/mmishad6-design/Mpvmx/issues/new) or a pull request with the relevant source link and the attribution to add or correct.
+If a credit is missing or incorrect, [open an issue](https://github.com/mmishad6-design/mpvMx/issues/new) or a pull request with the relevant source link and the attribution to add or correct.
 
 [Back to the README](README.md#acknowledgments)

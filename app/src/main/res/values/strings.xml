@@ -611,7 +611,7 @@
   <string name="timer_end_of_song">End of song</string>
   <string name="toast_sleep_timer_ended">Sleep timer ended</string>
   <string name="volume_slider_absolute_value" translatable="false">%d</string>
-  <string name="github_repo_url" translatable="false">https://github.com/mmishad6-design/Mpvmx</string>
+  <string name="github_repo_url" translatable="false">https://github.com/mmishad6-design/mpvMx</string>
   <string name="mpvmx_website_url" translatable="false">https://mpvmx.vercel.app</string>
   <string name="share_mpvmx">Share mpvMx</string>
   <string name="share_now_playing">Share what\'s playing</string>

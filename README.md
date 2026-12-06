@@ -13,8 +13,8 @@
   <p><em>Powered by mpv. Customized and maintained by Mishad.</em></p>
 
   <p>
-    <a href="https://github.com/mmishad6-design/Mpvmx/releases"><img src="https://img.shields.io/github/v/release/mmishad6-design/Mpvmx?label=Stable%20release&logo=github" alt="Latest stable release"></a>
-    <a href="https://github.com/mmishad6-design/Mpvmx/releases"><img src="https://img.shields.io/github/downloads/mmishad6-design/Mpvmx/total?logo=github" alt="Total downloads"></a>
+    <a href="https://github.com/mmishad6-design/mpvMx/releases"><img src="https://img.shields.io/github/v/release/mmishad6-design/mpvMx?label=Stable%20release&logo=github" alt="Latest stable release"></a>
+    <a href="https://github.com/mmishad6-design/mpvMx/releases"><img src="https://img.shields.io/github/downloads/mmishad6-design/mpvMx/total?logo=github" alt="Total downloads"></a>
     <a href="https://mpvmx.vercel.app"><img src="https://img.shields.io/badge/Website-mpvmx.vercel.app-7C3AED?logo=vercel&logoColor=white" alt="Website"></a>
     <img src="https://img.shields.io/badge/Android-Player-3DDC84?logo=android&logoColor=white" alt="Android player">
     <img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue" alt="AGPL license">
@@ -76,13 +76,13 @@
 
 **Latest stable release · 6 December 2026 · Downloaded 1,600+ times**
 
-[![Download APK for Android](https://img.shields.io/badge/Download-APK_for_Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.7/mpvMx-standard-arm64-v8a-release.apk)
+[![Download APK for Android](https://img.shields.io/badge/Download-APK_for_Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mmishad6-design/mpvMx/releases/download/v3.0.2.7/mpvMx-standard-arm64-v8a-release.apk)
 
-**[⬇️ Download ARM64-v8a APK (recommended)](https://github.com/mmishad6-design/Mpvmx/releases/download/v3.0.2.7/mpvMx-standard-arm64-v8a-release.apk)** — for most modern Android phones
+**[⬇️ Download ARM64-v8a APK (recommended)](https://github.com/mmishad6-design/mpvMx/releases/download/v3.0.2.7/mpvMx-standard-arm64-v8a-release.apk)** — for most modern Android phones
 
-**[All releases &amp; other APKs](https://github.com/mmishad6-design/Mpvmx/releases)** — including the Universal APK
+**[All releases &amp; other APKs](https://github.com/mmishad6-design/mpvMx/releases)** — including the Universal APK
 
-<sub>ARM64-v8a is recommended for most modern phones. The Universal APK supports the architectures included in that build. Review the <a href="https://github.com/mmishad6-design/Mpvmx/releases/tag/v3.0.2.7">release notes</a> and <a href="CHANGELOG.md">CHANGELOG.md</a> before installing an update.</sub>
+<sub>ARM64-v8a is recommended for most modern phones. The Universal APK supports the architectures included in that build. Review the <a href="https://github.com/mmishad6-design/mpvMx/releases/tag/v3.0.2.7">release notes</a> and <a href="CHANGELOG.md">CHANGELOG.md</a> before installing an update.</sub>
 
 </div>
 
@@ -243,7 +243,7 @@ The mpvMx project has multiple web deployment addresses. The primary public webs
 | Vercel deployment (Mishad) | [mishad-mpvmx.vercel.app](https://mishad-mpvmx.vercel.app) |
 | Vercel deployment (MPVMX) | [mpvmx.vercel.app](https://mpvmx.vercel.app) |
 
-For the official project source, releases and issue tracking, visit the [mpvMx GitHub repository](https://github.com/mmishad6-design/Mpvmx).
+For the official project source, releases and issue tracking, visit the [mpvMx GitHub repository](https://github.com/mmishad6-design/mpvMx).
 
 ## Project &amp; Credits
 
@@ -256,7 +256,7 @@ mpvMx is a customized community fork of [mpvRx](https://github.com/Riteshp2001/m
 - **Contact:** [Telegram @xyz9825](https://t.me/xyz9825)
 - **Official channel:** [@mpvMx](https://t.me/mpvmx)
 - **Community group:** [@mpvmxofficial](https://t.me/mpvmxofficial)
-- **Source code:** [mmishad6-design/Mpvmx](https://github.com/mmishad6-design/Mpvmx)
+- **Source code:** [mmishad6-design/mpvMx](https://github.com/mmishad6-design/mpvMx)
 - **Upstream project:** [Riteshp2001/mpvRx](https://github.com/Riteshp2001/mpvRx)
 
 Upstream copyright notices, license terms and required attributions are retained. See [CITATION.md](CITATION.md) for acknowledgments and [LICENSE](LICENSE) for the full GNU Affero General Public License.
@@ -302,7 +302,7 @@ Upstream copyright notices, license terms and required attributions are retained
 ./gradlew :app:assembleStandardDebug
 ```
 
-For automated builds and release artifacts, visit [GitHub Actions](https://github.com/mmishad6-design/Mpvmx/actions).
+For automated builds and release artifacts, visit [GitHub Actions](https://github.com/mmishad6-design/mpvMx/actions).
 
 ## License
 

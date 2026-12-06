@@ -21,7 +21,7 @@
 // Upstream failure -> 503 { error, upstreamStatus } (never the raw token).
 
 const GITHUB_RELEASES_URL =
-  "https://api.github.com/repos/mmishad6-design/Mpvmx/releases?per_page=100";
+  "https://api.github.com/repos/mmishad6-design/mpvMx/releases?per_page=100";
 
 function toRelease(release) {
   return {

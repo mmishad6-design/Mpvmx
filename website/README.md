@@ -26,7 +26,7 @@ The production site is written to `dist/`.
 
 ## Vercel
 
-Import `mmishad6-design/Mpvmx` into Vercel with the repository root as the Root
+Import `mmishad6-design/mpvMx` into Vercel with the repository root as the Root
 Directory. The repository-level `vercel.json` installs this workspace, builds
 Blume, and publishes `website/dist` automatically.
 

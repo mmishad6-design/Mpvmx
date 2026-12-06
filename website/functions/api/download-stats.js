@@ -21,7 +21,7 @@
 //     to the repo.
 
 const GITHUB_RELEASES_URL =
-  "https://api.github.com/repos/mmishad6-design/Mpvmx/releases?per_page=100";
+  "https://api.github.com/repos/mmishad6-design/mpvMx/releases?per_page=100";
 
 export async function onRequestGet(context) {
   try {
