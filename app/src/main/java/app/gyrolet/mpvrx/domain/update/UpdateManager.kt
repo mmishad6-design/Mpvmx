@@ -533,8 +533,8 @@ class UpdateManager(
   private companion object {
     const val TAG = "UpdateManager"
     const val UPDATE_FEED_URL = "https://mpvmx.pages.dev/api/latest-update"
-    const val STABLE_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/Mpvmx/releases/latest"
-    const val PREVIEW_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/Mpvmx/releases?per_page=20"
+    const val STABLE_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/mpvMx/releases/latest"
+    const val PREVIEW_RELEASE_URL = "https://api.github.com/repos/mmishad6-design/mpvMx/releases?per_page=20"
     // No EXPERIMENTAL_RELEASE_URL: mpvmx has no experimental feed, and the
     // old upstream URL was removed so it can never be fetched.
     const val LEGACY_IGNORED_VERSION_KEY = "ignored_version"
