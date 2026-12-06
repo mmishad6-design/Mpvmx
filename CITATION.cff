@@ -5,7 +5,7 @@ title: "mpvMx (MISHAD EDITION)"
 abstract: "An open-source Android media player with video playback and music features."
 authors:
   - family-names: "Mishad"
-repository-code: "https://github.com/mmishad6-design/Mpvmx"
+repository-code: "https://github.com/mmishad6-design/mpvMx"
 url: "https://mpvmx.vercel.app"
 license: AGPL-3.0-or-later
 keywords:
