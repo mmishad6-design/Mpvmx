@@ -16,7 +16,7 @@ Do not send the keystore or passwords in chat, email, issues, or commits.
 
 ## 2. Add these four GitHub Actions repository secrets
 
-Open **Settings → Secrets and variables → Actions → New repository secret** in the `mmishad6-design/Mpvmx` repository.
+Open **Settings → Secrets and variables → Actions → New repository secret** in the `mmishad6-design/mpvMx` repository.
 
 | Secret name | Value |
 | --- | --- |
